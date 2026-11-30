@@ -1,0 +1,1780 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#060b19">
+  <title>GRIYO KANGBAS — kangbas.my.id</title>
+  <meta name="description" content="Griyo Kangbas (kangbas.my.id) — Ruang karya digital dengan Alat Konten YouTube Gratis Kangbas dan Brangkas Pro.">
+  <meta property="og:title" content="GRIYO KANGBAS — kangbas.my.id">
+  <meta property="og:description" content="Portal kreatif Griyo Kangbas: Alat Konten YouTube Gratis Kangbas dan Brangkas Pro.">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-deep: #050914;
+      --bg-navy: #0a1226;
+      --bg-royal: #122144;
+      --surface-card: rgba(13, 22, 44, 0.84);
+      --surface-elevated: rgba(18, 30, 58, 0.94);
+      --surface-input: rgba(7, 13, 28, 0.85);
+      --border-subtle: rgba(148, 163, 184, 0.16);
+      --border-focus: rgba(96, 165, 250, 0.55);
+      --text-primary: #f8fafc;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+      --accent-blue: #2563eb;
+      --accent-blue-hover: #1d4ed8;
+      --accent-blue-soft: rgba(37, 99, 235, 0.16);
+      --accent-emerald: #059669;
+      --accent-emerald-hover: #047857;
+      --accent-emerald-soft: rgba(5, 150, 105, 0.16);
+      --accent-gold: #f59e0b;
+      --radius-lg: 22px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: "DM Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background-color: var(--bg-deep);
+      background-image:
+        radial-gradient(ellipse 80% 50% at 50% -10%, rgba(37, 99, 235, 0.24) 0%, transparent 65%),
+        radial-gradient(circle at 85% 25%, rgba(14, 165, 233, 0.10) 0%, transparent 45%),
+        radial-gradient(circle at 15% 75%, rgba(16, 185, 129, 0.08) 0%, transparent 45%),
+        linear-gradient(180deg, #0b1530 0%, #070d1e 48%, #040711 100%);
+      background-attachment: fixed;
+      color: var(--text-primary);
+      line-height: 1.6;
+      letter-spacing: 0.01em;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Ambient glow layer */
+    .ambient-glow {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .ambient-orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(90px);
+      opacity: 0.35;
+      will-change: transform;
+    }
+
+    .ambient-orb-1 {
+      width: 480px;
+      height: 480px;
+      top: -160px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: radial-gradient(circle, rgba(59, 130, 246, 0.45), transparent 70%);
+    }
+
+    .ambient-orb-2 {
+      width: 360px;
+      height: 360px;
+      bottom: 8%;
+      right: -100px;
+      background: radial-gradient(circle, rgba(16, 185, 129, 0.22), transparent 70%);
+    }
+
+    /* Top Bar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      background: rgba(6, 11, 25, 0.78);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .topbar-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .brand-link {
+      font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+      text-decoration: none;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .nav-link {
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 500;
+      white-space: nowrap;
+      flex-shrink: 0;
+      padding: 6px 2px;
+      border-bottom: 2px solid transparent;
+      transition: color 0.18s var(--ease-out), border-color 0.18s var(--ease-out);
+      background: none;
+      border-top: 0;
+      border-left: 0;
+      border-right: 0;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .nav-link:hover,
+    .nav-link.aktif {
+      color: var(--text-primary);
+      border-bottom-color: #60a5fa;
+    }
+
+    /* Main Container */
+    .container {
+      position: relative;
+      z-index: 1;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 40px 20px 64px;
+    }
+
+    /* Hero Header */
+    .header {
+      text-align: center;
+      max-width: 720px;
+      margin: 0 auto 38px;
+    }
+
+    .domain-kicker {
+      font-size: 13px;
+      font-weight: 600;
+      color: #93c5fd;
+      margin-bottom: 12px;
+      letter-spacing: 0.03em;
+    }
+
+    .domain-kicker span.sep {
+      margin: 0 8px;
+      color: var(--text-muted);
+    }
+
+    h1 {
+      font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+      font-size: clamp(32px, 5vw, 52px);
+      font-weight: 800;
+      line-height: 1.12;
+      letter-spacing: -0.03em;
+      margin-bottom: 14px;
+      text-wrap: balance;
+      background: linear-gradient(180deg, #ffffff 0%, #cbd5e1 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .subtitle {
+      font-size: 16px;
+      color: var(--text-secondary);
+      max-width: 600px;
+      margin: 0 auto;
+      line-height: 1.65;
+    }
+
+    /* Room Cards Grid */
+    .grid-kamar {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px;
+      align-items: stretch;
+    }
+
+    .card {
+      position: relative;
+      background: var(--surface-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 24px;
+      backdrop-filter: blur(14px);
+      box-shadow: 0 20px 48px rgba(0, 0, 0, 0.34);
+      transition: transform 0.22s var(--ease-out), border-color 0.22s var(--ease-out), box-shadow 0.22s var(--ease-out);
+      overflow: hidden;
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at top right, rgba(59, 130, 246, 0.10), transparent 55%);
+      pointer-events: none;
+    }
+
+    .card.card-brangkas::before {
+      background: radial-gradient(circle at top right, rgba(16, 185, 129, 0.10), transparent 55%);
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(96, 165, 250, 0.45);
+      box-shadow: 0 26px 56px rgba(2, 6, 23, 0.55);
+    }
+
+    .card.card-brangkas:hover {
+      border-color: rgba(52, 211, 153, 0.45);
+    }
+
+    .card-top {
+      position: relative;
+      z-index: 1;
+    }
+
+    .card-header-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+
+    .card-icon-wrap {
+      width: 56px;
+      height: 56px;
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      background: rgba(37, 99, 235, 0.16);
+      border: 1px solid rgba(96, 165, 250, 0.28);
+      flex-shrink: 0;
+    }
+
+    .card-brangkas .card-icon-wrap {
+      background: rgba(5, 150, 105, 0.16);
+      border-color: rgba(52, 211, 153, 0.28);
+    }
+
+    .card-room-num {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+      letter-spacing: 0.04em;
+    }
+
+    .card-title {
+      font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+      font-size: clamp(19px, 2.2vw, 22px);
+      font-weight: 800;
+      line-height: 1.28;
+      letter-spacing: -0.01em;
+      color: var(--text-primary);
+    }
+
+    .card-author {
+      margin-top: 6px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      color: #93c5fd;
+    }
+
+    .card-desc {
+      margin-top: 14px;
+      font-size: 15px;
+      color: var(--text-secondary);
+      line-height: 1.65;
+    }
+
+    .card-bottom {
+      position: relative;
+      z-index: 1;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+      min-height: 48px;
+      padding: 13px 20px;
+      border-radius: 13px;
+      border: 1px solid rgba(147, 197, 253, 0.25);
+      text-decoration: none;
+      font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+      font-weight: 700;
+      font-size: 14px;
+      letter-spacing: 0.02em;
+      color: #ffffff;
+      background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+      cursor: pointer;
+      box-shadow: 0 8px 22px rgba(37, 99, 235, 0.28);
+      transition: transform 0.16s var(--ease-out), box-shadow 0.18s var(--ease-out), filter 0.18s var(--ease-out);
+    }
+
+    .btn:hover {
+      filter: brightness(1.08);
+      box-shadow: 0 12px 28px rgba(37, 99, 235, 0.42);
+      transform: translateY(-1px);
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-hijau {
+      border-color: rgba(110, 231, 183, 0.25);
+      background: linear-gradient(135deg, #059669 0%, #047857 100%);
+      box-shadow: 0 8px 22px rgba(5, 150, 105, 0.28);
+    }
+
+    .btn-hijau:hover {
+      box-shadow: 0 12px 28px rgba(5, 150, 105, 0.42);
+    }
+
+    .link-info {
+      margin-top: 12px;
+      font-size: 12px;
+      color: var(--text-muted);
+      text-align: center;
+      word-break: break-word;
+    }
+
+    /* Active Workspace Panels */
+    .ruang-panel {
+      display: none;
+      margin-top: 30px;
+      background: var(--surface-elevated);
+      border: 1px solid rgba(96, 165, 250, 0.32);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+      animation: panelMasuk 0.28s var(--ease-out);
+    }
+
+    .ruang-panel.panel-brangkas {
+      border-color: rgba(52, 211, 153, 0.32);
+    }
+
+    .ruang-panel.aktif {
+      display: block;
+    }
+
+    @keyframes panelMasuk {
+      from {
+        opacity: 0;
+        transform: translateY(14px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .panel-topbar {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      padding-bottom: 20px;
+      margin-bottom: 22px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .ruang-title {
+      font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+      font-size: clamp(20px, 2.5vw, 25px);
+      font-weight: 800;
+      color: var(--text-primary);
+      line-height: 1.25;
+    }
+
+    .panel-submeta {
+      margin-top: 5px;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .panel-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      min-height: 42px;
+      padding: 9px 16px;
+      border-radius: 11px;
+      border: 1px solid var(--border-subtle);
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text-primary);
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      font-family: inherit;
+      white-space: nowrap;
+      transition: background 0.18s var(--ease-out), border-color 0.18s var(--ease-out), transform 0.15s var(--ease-out);
+    }
+
+    .btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.12);
+      border-color: rgba(148, 163, 184, 0.4);
+    }
+
+    .btn-secondary:active {
+      transform: scale(0.97);
+    }
+
+    .ruang-isi {
+      font-size: 15px;
+      color: var(--text-secondary);
+      line-height: 1.65;
+      margin-bottom: 22px;
+    }
+
+    /* YouTube Creator Tools Workspace */
+    .yt-tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      padding: 6px;
+      background: rgba(5, 9, 20, 0.65);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      margin-bottom: 22px;
+    }
+
+    .yt-tab-btn {
+      flex: 1 1 180px;
+      min-height: 42px;
+      padding: 9px 14px;
+      border: 0;
+      border-radius: 10px;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 13px;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      transition: background 0.18s var(--ease-out), color 0.18s var(--ease-out);
+      white-space: nowrap;
+    }
+
+    .yt-tab-btn:hover {
+      color: var(--text-primary);
+    }
+
+    .yt-tab-btn.aktif {
+      background: var(--accent-blue);
+      color: #ffffff;
+    }
+
+    .yt-tool-pane {
+      display: none;
+    }
+
+    .yt-tool-pane.aktif {
+      display: block;
+    }
+
+    .tool-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    .tool-label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      margin-bottom: 8px;
+    }
+
+    .tool-input,
+    .tool-select,
+    .tool-textarea {
+      width: 100%;
+      background: var(--surface-input);
+      border: 1px solid var(--border-subtle);
+      border-radius: 11px;
+      padding: 12px 14px;
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 14px;
+      line-height: 1.5;
+      outline: none;
+      transition: border-color 0.18s var(--ease-out), box-shadow 0.18s var(--ease-out);
+    }
+
+    .tool-input:focus,
+    .tool-select:focus,
+    .tool-textarea:focus {
+      border-color: var(--border-focus);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.18);
+    }
+
+    .tool-textarea {
+      min-height: 140px;
+      resize: vertical;
+    }
+
+    .tool-btn-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 14px;
+    }
+
+    .btn-tool-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 10px 18px;
+      border-radius: 11px;
+      border: 0;
+      background: var(--accent-blue);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.18s var(--ease-out), transform 0.15s var(--ease-out);
+    }
+
+    .btn-tool-primary:hover {
+      background: var(--accent-blue-hover);
+    }
+
+    .btn-tool-primary:active {
+      transform: scale(0.98);
+    }
+
+    .result-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .result-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: rgba(7, 13, 28, 0.72);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .result-text {
+      font-size: 14px;
+      color: var(--text-primary);
+      line-height: 1.45;
+      word-break: break-word;
+    }
+
+    .btn-copy-mini {
+      flex-shrink: 0;
+      min-height: 36px;
+      padding: 6px 12px;
+      border-radius: 9px;
+      border: 1px solid var(--border-subtle);
+      background: rgba(255, 255, 255, 0.06);
+      color: #93c5fd;
+      font-size: 12px;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      transition: background 0.16s ease, color 0.16s ease;
+    }
+
+    .btn-copy-mini:hover {
+      background: rgba(37, 99, 235, 0.25);
+      color: #ffffff;
+    }
+
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 16px;
+    }
+
+    .stat-box {
+      padding: 14px;
+      border-radius: 12px;
+      background: rgba(7, 13, 28, 0.72);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .stat-val {
+      font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+      font-size: 20px;
+      font-weight: 800;
+      color: #93c5fd;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .stat-lbl {
+      margin-top: 4px;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .saved-ideas-list {
+      margin-top: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .saved-idea-card {
+      padding: 14px;
+      border-radius: 12px;
+      background: rgba(7, 13, 28, 0.72);
+      border: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .saved-idea-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .saved-idea-body {
+      margin-top: 4px;
+      font-size: 13px;
+      color: var(--text-secondary);
+      white-space: pre-wrap;
+    }
+
+    /* Brangkas Pro Frame */
+    .drive-frame-wrap {
+      width: 100%;
+      height: 580px;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid var(--border-subtle);
+      background: #060a14;
+      position: relative;
+    }
+
+    .drive-frame {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
+    }
+
+    .frame-note {
+      margin-top: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .frame-note a {
+      color: #6ee7b7;
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .frame-note a:hover {
+      text-decoration: underline;
+    }
+
+    /* Footer */
+    .footer {
+      text-align: center;
+      margin-top: 52px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border-subtle);
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .footer a {
+      color: #93c5fd;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .footer a:hover {
+      text-decoration: underline;
+    }
+
+    /* Welcome Modal */
+    #kangbas-welcome-modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(3, 6, 15, 0.82);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 9999;
+      padding: 16px;
+      transition: opacity 0.25s var(--ease-out);
+    }
+
+    #kangbas-welcome-modal.tersembunyi {
+      display: none;
+    }
+
+    .modal-box {
+      background: linear-gradient(180deg, #101b36 0%, #0a1226 100%);
+      color: var(--text-primary);
+      border: 1px solid rgba(147, 197, 253, 0.24);
+      border-radius: 24px;
+      max-width: 440px;
+      width: 100%;
+      max-height: 90dvh;
+      overflow-y: auto;
+      padding: 30px 24px;
+      text-align: center;
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.65);
+      animation: muncul 0.42s var(--ease-out);
+    }
+
+    @keyframes muncul {
+      from {
+        opacity: 0;
+        transform: translateY(18px) scale(0.96);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .modal-emoji {
+      width: 64px;
+      height: 64px;
+      margin: 0 auto 14px;
+      border-radius: 18px;
+      background: rgba(37, 99, 235, 0.16);
+      border: 1px solid rgba(147, 197, 253, 0.25);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 32px;
+    }
+
+    .modal-title {
+      font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+      font-size: 22px;
+      font-weight: 800;
+      margin-bottom: 12px;
+      letter-spacing: -0.02em;
+    }
+
+    .modal-text {
+      font-size: 15px;
+      line-height: 1.85;
+      color: var(--text-secondary);
+      margin-bottom: 22px;
+      padding: 14px 16px;
+      border-radius: 14px;
+      background: rgba(5, 9, 20, 0.45);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .modal-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .btn-masuk {
+      width: 100%;
+      min-height: 48px;
+      background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+      color: #ffffff;
+      border: 1px solid rgba(147, 197, 253, 0.3);
+      padding: 13px 20px;
+      border-radius: 13px;
+      cursor: pointer;
+      font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      transition: filter 0.18s var(--ease-out), transform 0.15s var(--ease-out);
+    }
+
+    .btn-masuk:hover {
+      filter: brightness(1.08);
+    }
+
+    .btn-masuk:active {
+      transform: scale(0.98);
+    }
+
+    .is-hidden {
+      display: none !important;
+    }
+
+    .mt-12 {
+      margin-top: 12px;
+    }
+
+    .mt-14 {
+      margin-top: 14px;
+    }
+
+    .empty-note {
+      color: var(--text-muted);
+    }
+
+    .sr-copy-area {
+      position: fixed;
+      left: -9999px;
+      top: 0;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    /* Focus Ring */
+    button:focus-visible,
+    a:focus-visible,
+    input:focus-visible,
+    textarea:focus-visible,
+    select:focus-visible {
+      outline: 2px solid #60a5fa;
+      outline-offset: 2px;
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 820px) {
+      .grid-kamar,
+      .tool-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .nav-links {
+        display: none;
+      }
+    }
+
+    @media (max-width: 540px) {
+      .topbar-inner {
+        padding: 12px 16px;
+      }
+
+      .container {
+        padding: 26px 16px 44px;
+      }
+
+      .card {
+        padding: 22px 18px;
+      }
+
+      .ruang-panel {
+        padding: 20px 16px;
+      }
+
+      .stats-row {
+        grid-template-columns: 1fr;
+      }
+
+      .drive-frame-wrap {
+        height: 460px;
+      }
+
+      .modal-box {
+        padding: 24px 18px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="ambient-glow" aria-hidden="true">
+    <div class="ambient-orb ambient-orb-1"></div>
+    <div class="ambient-orb ambient-orb-2"></div>
+  </div>
+
+  <!-- Top Navigation Bar -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="#beranda" id="nav-brand" class="brand-link">GRIYO KANGBAS</a>
+
+      <nav class="nav-links" aria-label="Navigasi Utama">
+        <button type="button" class="nav-link aktif" id="nav-beranda">Beranda</button>
+        <button type="button" class="nav-link" id="nav-alat-konten">Alat Konten</button>
+        <button type="button" class="nav-link" id="nav-brangkas">Brangkas Pro</button>
+      </nav>
+    </div>
+  </header>
+
+  <div class="container" id="beranda">
+    <header class="header">
+      <div class="domain-kicker">
+        <span>https://kangbas.my.id</span>
+        <span class="sep" aria-hidden="true">·</span>
+        <span>Griyo Utama</span>
+      </div>
+      <h1>GRIYO KANGBAS</h1>
+      <p class="subtitle">
+        Assalamualaikum, sugeng rawuh teng Griyo Kangbas.
+        Pilih ruang kerja digital untuk berkarya dan mengelola file penting Anda dengan nyaman.
+      </p>
+    </header>
+
+    <audio id="audio-sambutan" preload="auto">
+      <source src="/assets/aistudio/suara__e93b2b26.mp3" type="audio/mpeg">
+      <source src="sambutan-kangbas.wav" type="audio/wav">
+    </audio>
+
+    <!-- Dua Kamar Utama -->
+    <main class="grid-kamar">
+      <!-- KAMAR PERTAMA -->
+      <section class="card" aria-labelledby="judul-kamar-1">
+        <div class="card-top">
+          <div class="card-header-row">
+            <div class="card-icon-wrap" aria-hidden="true">🎨</div>
+            <div class="card-room-num">Kamar 01</div>
+          </div>
+          <h2 id="judul-kamar-1" class="card-title">
+            🎨 ALAT KONTEN YOUTUBE GRATIS KANGBAS
+          </h2>
+          <div class="card-author">BY KANGBAS</div>
+          <p class="card-desc">
+            Temukan berbagai alat kreatif gratis untuk membuat konten YouTube,
+            mengolah ide, dan menghasilkan karya digital dengan lebih mudah.
+          </p>
+        </div>
+        <div class="card-bottom">
+          <a href="#alat-konten-panel" id="buka-alat-konten" class="btn">
+            BUKA ALAT KONTEN →
+          </a>
+          <div class="link-info">kangbas.my.id · Ruang Kreatif YouTube</div>
+        </div>
+      </section>
+
+      <!-- KAMAR KEDUA -->
+      <section class="card card-brangkas" aria-labelledby="judul-kamar-2">
+        <div class="card-top">
+          <div class="card-header-row">
+            <div class="card-icon-wrap" aria-hidden="true">🔐</div>
+            <div class="card-room-num">Kamar 02</div>
+          </div>
+          <h2 id="judul-kamar-2" class="card-title">
+            🔐 BRANGKAS PRO
+          </h2>
+          <p class="card-desc">
+            Tempat penyimpanan digital untuk file, foto, video, dan berbagai
+            kebutuhan penting Anda. Simpan dengan rapi, akses kapan saja.
+          </p>
+        </div>
+        <div class="card-bottom">
+          <a href="#brangkas-panel" id="buka-brangkas" class="btn btn-hijau">
+            BUKA BRANGKAS PRO →
+          </a>
+          <div class="link-info">https://drive.kangbas.my.id</div>
+        </div>
+      </section>
+    </main>
+
+    <!-- PANEL KAMAR PERTAMA: ALAT KONTEN YOUTUBE GRATIS KANGBAS -->
+    <section id="alat-konten-panel" class="ruang-panel" aria-live="polite" aria-labelledby="panel-judul-1">
+      <div class="panel-topbar">
+        <div>
+          <h2 id="panel-judul-1" class="ruang-title">
+            🎨 ALAT KONTEN YOUTUBE GRATIS KANGBAS
+          </h2>
+          <div class="panel-submeta">
+            BY KANGBAS · Ruang Kerja Kreatif di kangbas.my.id
+          </div>
+        </div>
+        <div class="panel-actions">
+          <button type="button" class="btn-secondary" id="tutup-alat-konten">
+            ← Kembali ke Beranda
+          </button>
+        </div>
+      </div>
+
+      <p class="ruang-isi">
+        Selamat berkarya di ruang <strong>Alat Konten YouTube Gratis Kangbas</strong>.
+        Gunakan alat bantu di bawah ini untuk merancang judul menarik, mengukur durasi naskah voice-over,
+        dan menyimpan catatan ide konten secara langsung tanpa keluar dari halaman utama.
+      </p>
+
+      <div class="yt-tabs" role="tablist" aria-label="Pilihan Alat Konten YouTube">
+        <button type="button" class="yt-tab-btn aktif" data-tab="tab-judul" role="tab" aria-selected="true">
+          Ide Judul &amp; Tag
+        </button>
+        <button type="button" class="yt-tab-btn" data-tab="tab-naskah" role="tab" aria-selected="false">
+          Hitung Durasi Naskah
+        </button>
+        <button type="button" class="yt-tab-btn" data-tab="tab-catatan" role="tab" aria-selected="false">
+          Catatan Ide Konten
+        </button>
+      </div>
+
+      <!-- Tool 1: Ide Judul & Tag -->
+      <div id="tab-judul" class="yt-tool-pane aktif">
+        <div class="tool-grid">
+          <div>
+            <label for="input-topik" class="tool-label">Topik atau Tema Video YouTube</label>
+            <input
+              type="text"
+              id="input-topik"
+              class="tool-input"
+              placeholder="Contoh: Tutorial Edit Video HP Pemula"
+              value="Tutorial Edit Video HP Pemula"
+            >
+            <div class="mt-14">
+              <label for="input-gaya" class="tool-label">Gaya Konten</label>
+              <select id="input-gaya" class="tool-select">
+                <option value="edukasi">Edukasi &amp; Tutorial</option>
+                <option value="cerita">Cerita &amp; Pengalaman</option>
+                <option value="review">Review &amp; Rekomendasi</option>
+                <option value="shorts">YouTube Shorts Cepat</option>
+              </select>
+            </div>
+            <div class="tool-btn-row">
+              <button type="button" id="btn-buat-judul" class="btn-tool-primary">
+                Buat Ide Judul &amp; Hashtag
+              </button>
+            </div>
+          </div>
+
+          <div>
+            <div class="tool-label">Hasil Rekomendasi Siap Salin</div>
+            <div id="hasil-judul-list" class="result-list"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tool 2: Hitung Durasi Naskah -->
+      <div id="tab-naskah" class="yt-tool-pane">
+        <label for="input-naskah" class="tool-label">
+          Tulis atau Tempel Naskah Voice Over / Skrip Video
+        </label>
+        <textarea
+          id="input-naskah"
+          class="tool-textarea"
+          placeholder="Tulis naskah video Anda di sini untuk menghitung estimasi durasi baca..."
+        >Assalamualaikum sedulur semua. Di video kali ini kita akan belajar cara membuat konten YouTube yang rapi dan menarik hanya bermodal HP. Pastikan tonton sampai selesai agar langkahnya tidak terlewat.</textarea>
+
+        <div class="stats-row">
+          <div class="stat-box">
+            <div class="stat-val" id="stat-kata">0</div>
+            <div class="stat-lbl">Jumlah Kata</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-val" id="stat-karakter">0</div>
+            <div class="stat-lbl">Jumlah Karakter</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-val" id="stat-durasi">0 dtk</div>
+            <div class="stat-lbl">Estimasi Durasi (±130 kata/menit)</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tool 3: Catatan Ide Konten -->
+      <div id="tab-catatan" class="yt-tool-pane">
+        <div class="tool-grid">
+          <div>
+            <label for="catatan-judul" class="tool-label">Judul Rencana Video</label>
+            <input type="text" id="catatan-judul" class="tool-input" placeholder="Masukkan rencana judul...">
+            <div class="mt-12">
+              <label for="catatan-isi" class="tool-label">Poin Penting / Hook / Deskripsi</label>
+              <textarea id="catatan-isi" class="tool-textarea" placeholder="Catat alur pembuka, isi utama, dan ajakan subscribe..."></textarea>
+            </div>
+            <div class="tool-btn-row">
+              <button type="button" id="btn-simpan-catatan" class="btn-tool-primary">
+                Simpan Catatan Ide
+              </button>
+            </div>
+          </div>
+
+          <div>
+            <div class="tool-label">Daftar Ide Tersimpan (Lokal di Perangkat)</div>
+            <div id="daftar-catatan" class="saved-ideas-list"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PANEL KAMAR KEDUA: BRANGKAS PRO -->
+    <section id="brangkas-panel" class="ruang-panel panel-brangkas" aria-live="polite" aria-labelledby="panel-judul-2">
+      <div class="panel-topbar">
+        <div>
+          <h2 id="panel-judul-2" class="ruang-title">🔐 BRANGKAS PRO</h2>
+          <div class="panel-submeta">
+            Sumber Layanan: https://drive.kangbas.my.id
+          </div>
+        </div>
+        <div class="panel-actions">
+          <button type="button" class="btn-secondary" id="muat-ulang-brangkas">
+            ↻ Muat Ulang
+          </button>
+          <a href="https://drive.kangbas.my.id" target="_blank" rel="noopener noreferrer" class="btn-secondary">
+            ↗ Buka Tab Penuh
+          </a>
+          <button type="button" class="btn-secondary" id="tutup-brangkas">
+            ← Kembali ke Beranda
+          </button>
+        </div>
+      </div>
+
+      <p class="ruang-isi">
+        Menampilkan <strong>Brangkas Pro</strong> langsung di dalam halaman
+        <strong>Griyo Kangbas</strong>. Simpan dan kelola file, foto, video, maupun dokumen penting Anda dengan aman.
+      </p>
+
+      <div class="drive-frame-wrap">
+        <iframe
+          id="brangkas-iframe"
+          class="drive-frame"
+          data-src="https://drive.kangbas.my.id"
+          title="Brangkas Pro — drive.kangbas.my.id"
+          loading="lazy"
+          allow="clipboard-read; clipboard-write; fullscreen">
+        </iframe>
+      </div>
+
+      <div class="frame-note">
+        <span>Jika browser membatasi tampilan iframe atau proses login, silakan buka langsung melalui tab baru.</span>
+        <a href="https://drive.kangbas.my.id" target="_blank" rel="noopener noreferrer">
+          Akses https://drive.kangbas.my.id →
+        </a>
+      </div>
+    </section>
+
+    <footer class="footer">
+      © Griyo Kangbas — <a href="https://kangbas.my.id" target="_blank" rel="noopener noreferrer">https://kangbas.my.id</a>
+    </footer>
+  </div>
+
+  <!-- POPUP SAMBUTAN -->
+  <div id="kangbas-welcome-modal" role="dialog" aria-modal="true" aria-labelledby="modal-judul-sambutan">
+    <div class="modal-box">
+      <div class="modal-emoji" aria-hidden="true">🏡</div>
+      <h2 id="modal-judul-sambutan" class="modal-title">
+        Assalamualaikum, Sugeng Rawuh!
+      </h2>
+      <p class="modal-text">
+        Assalamualaikum...<br>
+        Sugeng rawuh teng Griyo Kangbas.<br>
+        Monggo, silakan buat karya njenengan.<br>
+        Mugo-mugo berkah... Aamiin. 🤲
+      </p>
+      <div class="modal-actions">
+        <button type="button" id="btn-tutup-sapaan" class="btn-masuk">
+          Masuk ke Griyo Kangbas →
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+  (function () {
+    "use strict";
+
+    // Naskah sambutan resmi sesuai ketentuan
+    var kalimatSapaan = [
+      "Assalamualaikum...",
+      "Sugeng rawuh teng Griyo Kangbas.",
+      "Monggo, silakan buat karya njenengan.",
+      "Mugo-mugo berkah... Aamiin."
+    ];
+
+    // Elemen DOM Utama
+    var modal = document.getElementById("kangbas-welcome-modal");
+    var btnTutupSapaan = document.getElementById("btn-tutup-sapaan");
+
+    // Elemen Navigasi & Kamar
+    var navBrand = document.getElementById("nav-brand");
+    var navBeranda = document.getElementById("nav-beranda");
+    var navAlatKonten = document.getElementById("nav-alat-konten");
+    var navBrangkas = document.getElementById("nav-brangkas");
+
+    var bukaAlatKonten = document.getElementById("buka-alat-konten");
+    var tutupAlatKonten = document.getElementById("tutup-alat-konten");
+    var alatKontenPanel = document.getElementById("alat-konten-panel");
+
+    var bukaBrangkas = document.getElementById("buka-brangkas");
+    var tutupBrangkas = document.getElementById("tutup-brangkas");
+    var muatUlangBrangkas = document.getElementById("muat-ulang-brangkas");
+    var brangkasPanel = document.getElementById("brangkas-panel");
+    var iframe = document.getElementById("brangkas-iframe");
+
+    // Elemen Audio Sambutan (Putar 1 Kali Saja)
+    var audioEl = document.getElementById("audio-sambutan");
+    var synth = window.speechSynthesis || null;
+    var sedangBicara = false;
+    var sudahDiputarSekali = false;
+    var audioFileTersedia = true;
+    var timerBicara = null;
+    var sesiBicaraId = 0;
+
+    // Pilih suara wanita Bahasa Indonesia untuk fallback jika audio file tidak tersedia
+    function pilihSuaraWanita() {
+      if (!synth) return null;
+      var voices = synth.getVoices() || [];
+      var suaraIndonesia = voices.filter(function (v) {
+        return v.lang && v.lang.toLowerCase().indexOf("id") === 0;
+      });
+      if (suaraIndonesia.length > 0) {
+        return (
+          suaraIndonesia.find(function (v) {
+            return /female|woman|wanita|gadis|damayanti|siti|google/i.test(v.name) &&
+              !/male|pria|laki|ardi/i.test(v.name);
+          }) ||
+          suaraIndonesia.find(function (v) {
+            return /google/i.test(v.name);
+          }) ||
+          suaraIndonesia[0]
+        );
+      }
+      return (
+        voices.find(function (v) {
+          return /female|woman/i.test(v.name);
+        }) ||
+        voices[0] ||
+        null
+      );
+    }
+
+    function putarSpeechSynthesis() {
+      if (!synth || sudahDiputarSekali || sedangBicara) {
+        return;
+      }
+
+      sesiBicaraId++;
+      var sesiIni = sesiBicaraId;
+      sedangBicara = true;
+      var indeks = 0;
+
+      function ucapkanBaris() {
+        if (sesiIni !== sesiBicaraId) return;
+        if (indeks >= kalimatSapaan.length) {
+          sedangBicara = false;
+          sudahDiputarSekali = true;
+          return;
+        }
+
+        var suara = pilihSuaraWanita();
+        var ucapan = new SpeechSynthesisUtterance(kalimatSapaan[indeks]);
+        ucapan.lang = suara ? suara.lang : "id-ID";
+        if (suara) {
+          ucapan.voice = suara;
+        }
+        ucapan.rate = 0.88;
+        ucapan.pitch = 1.12;
+        ucapan.volume = 1;
+
+        ucapan.onstart = function () {
+          sudahDiputarSekali = true;
+        };
+
+        ucapan.onend = function () {
+          if (sesiIni !== sesiBicaraId) return;
+          indeks++;
+          timerBicara = setTimeout(ucapkanBaris, 480);
+        };
+
+        ucapan.onerror = function (event) {
+          if (sesiIni !== sesiBicaraId) return;
+          sedangBicara = false;
+          if (event && event.error === "not-allowed") {
+            sudahDiputarSekali = false;
+          }
+        };
+
+        try {
+          synth.speak(ucapan);
+        } catch (e) {
+          sedangBicara = false;
+        }
+      }
+
+      ucapkanBaris();
+    }
+
+    // Putar audio sambutan maksimal 1 kali saja
+    function putarSambutanSekali() {
+      if (sudahDiputarSekali || sedangBicara) {
+        return;
+      }
+
+      if (audioEl && audioFileTersedia) {
+        sedangBicara = true;
+        var janjiPlay;
+        try {
+          audioEl.currentTime = 0;
+          janjiPlay = audioEl.play();
+        } catch (err) {
+          sedangBicara = false;
+          audioFileTersedia = false;
+          putarSpeechSynthesis();
+          return;
+        }
+
+        if (janjiPlay && typeof janjiPlay.then === "function") {
+          janjiPlay
+            .then(function () {
+              sudahDiputarSekali = true;
+            })
+            .catch(function (err) {
+              sedangBicara = false;
+              if (err && err.name === "NotAllowedError") {
+                sudahDiputarSekali = false;
+              } else {
+                audioFileTersedia = false;
+                putarSpeechSynthesis();
+              }
+            });
+        }
+      } else {
+        putarSpeechSynthesis();
+      }
+    }
+
+    if (audioEl) {
+      audioEl.addEventListener("ended", function () {
+        sedangBicara = false;
+        sudahDiputarSekali = true;
+      });
+
+      audioEl.addEventListener("error", function () {
+        audioFileTersedia = false;
+      });
+    }
+
+    if (synth) {
+      synth.onvoiceschanged = function () {
+        pilihSuaraWanita();
+      };
+      synth.getVoices();
+    }
+
+    // Coba putar 1 kali saat halaman siap
+    function cobaAutoplay() {
+      if (sudahDiputarSekali || sedangBicara) {
+        return;
+      }
+      if (!audioFileTersedia) {
+        putarSpeechSynthesis();
+        return;
+      }
+      if (window.fetch) {
+        fetch("/assets/aistudio/suara__e93b2b26.mp3", { method: "HEAD" })
+          .then(function (res) {
+            var ct = (res.headers.get("content-type") || "").toLowerCase();
+            if (res.ok && (ct.indexOf("audio/") !== -1 || ct.indexOf("octet-stream") !== -1)) {
+              audioFileTersedia = true;
+              putarSambutanSekali();
+            } else {
+              return fetch("sambutan-kangbas.wav", { method: "HEAD" }).then(function (wavRes) {
+                var wct = (wavRes.headers.get("content-type") || "").toLowerCase();
+                if (wavRes.ok && wct.indexOf("audio/") !== -1) {
+                  audioFileTersedia = true;
+                  putarSambutanSekali();
+                } else {
+                  audioFileTersedia = false;
+                  putarSpeechSynthesis();
+                }
+              });
+            }
+          })
+          .catch(function () {
+            audioFileTersedia = false;
+            putarSpeechSynthesis();
+          });
+      } else {
+        putarSambutanSekali();
+      }
+    }
+
+    if (document.readyState === "complete") {
+      setTimeout(cobaAutoplay, 500);
+    } else {
+      window.addEventListener("load", function () {
+        setTimeout(cobaAutoplay, 500);
+      }, { once: true });
+    }
+
+    // Jika autoplay diblokir browser, putar 1 kali saat masuk ke halaman utama
+    btnTutupSapaan.addEventListener("click", function () {
+      modal.classList.add("tersembunyi");
+      putarSambutanSekali();
+    });
+
+    document.addEventListener("pointerdown", function () {
+      if (!sudahDiputarSekali && !sedangBicara) {
+        putarSambutanSekali();
+      }
+    }, { once: true });
+
+    // Tutup modal jika tekan Escape
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && !modal.classList.contains("tersembunyi")) {
+        modal.classList.add("tersembunyi");
+      }
+    });
+
+    // Navigasi & Pengelolaan Kamar
+    function setNavAktif(targetBtn) {
+      [navBeranda, navAlatKonten, navBrangkas].forEach(function (btn) {
+        if (btn) btn.classList.remove("aktif");
+      });
+      if (targetBtn) targetBtn.classList.add("aktif");
+    }
+
+    function tampilkanBeranda() {
+      alatKontenPanel.classList.remove("aktif");
+      brangkasPanel.classList.remove("aktif");
+      setNavAktif(navBeranda);
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function tampilkanAlatKonten() {
+      brangkasPanel.classList.remove("aktif");
+      alatKontenPanel.classList.add("aktif");
+      setNavAktif(navAlatKonten);
+      alatKontenPanel.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    function tampilkanBrangkasPro() {
+      alatKontenPanel.classList.remove("aktif");
+      if (!iframe.getAttribute("src")) {
+        iframe.setAttribute("src", iframe.getAttribute("data-src"));
+      }
+      brangkasPanel.classList.add("aktif");
+      setNavAktif(navBrangkas);
+      brangkasPanel.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    bukaAlatKonten.addEventListener("click", function (e) {
+      e.preventDefault();
+      tampilkanAlatKonten();
+    });
+
+    tutupAlatKonten.addEventListener("click", tampilkanBeranda);
+
+    bukaBrangkas.addEventListener("click", function (e) {
+      e.preventDefault();
+      tampilkanBrangkasPro();
+    });
+
+    tutupBrangkas.addEventListener("click", tampilkanBeranda);
+
+    muatUlangBrangkas.addEventListener("click", function () {
+      var targetUrl = iframe.getAttribute("data-src") || "https://drive.kangbas.my.id";
+      iframe.setAttribute("src", targetUrl);
+    });
+
+    navBrand.addEventListener("click", function (e) {
+      e.preventDefault();
+      tampilkanBeranda();
+    });
+    navBeranda.addEventListener("click", tampilkanBeranda);
+    navAlatKonten.addEventListener("click", tampilkanAlatKonten);
+    navBrangkas.addEventListener("click", tampilkanBrangkasPro);
+
+    // =========================================================
+    // FITUR RUANG KERJA: ALAT KONTEN YOUTUBE GRATIS KANGBAS
+    // =========================================================
+
+    // 1. Tab Switching
+    var tabButtons = document.querySelectorAll(".yt-tab-btn");
+    var tabPanes = document.querySelectorAll(".yt-tool-pane");
+
+    tabButtons.forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var targetId = btn.getAttribute("data-tab");
+        tabButtons.forEach(function (b) {
+          b.classList.remove("aktif");
+          b.setAttribute("aria-selected", "false");
+        });
+        tabPanes.forEach(function (p) {
+          p.classList.remove("aktif");
+        });
+        btn.classList.add("aktif");
+        btn.setAttribute("aria-selected", "true");
+        var pane = document.getElementById(targetId);
+        if (pane) pane.classList.add("aktif");
+      });
+    });
+
+    // 2. Generator Ide Judul & Hashtag YouTube
+    var inputTopik = document.getElementById("input-topik");
+    var inputGaya = document.getElementById("input-gaya");
+    var btnBuatJudul = document.getElementById("btn-buat-judul");
+    var hasilJudulList = document.getElementById("hasil-judul-list");
+
+    function salinTeks(teks, tombol) {
+      function tandaiBerhasil() {
+        var asal = tombol.textContent;
+        tombol.textContent = "Tersalin ✓";
+        setTimeout(function () {
+          tombol.textContent = asal;
+        }, 1400);
+      }
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(teks).then(tandaiBerhasil).catch(function () {
+          salinFallback(teks, tandaiBerhasil);
+        });
+      } else {
+        salinFallback(teks, tandaiBerhasil);
+      }
+    }
+
+    function salinFallback(teks, callback) {
+      var area = document.createElement("textarea");
+      area.value = teks;
+      area.setAttribute("readonly", "");
+      area.className = "sr-copy-area";
+      document.body.appendChild(area);
+      area.select();
+      try {
+        document.execCommand("copy");
+        if (callback) callback();
+      } catch (e) {}
+      document.body.removeChild(area);
+    }
+
+    function buatRekomendasiJudul() {
+      var topik = (inputTopik.value || "").trim() || "Membuat Konten YouTube";
+      var gaya = inputGaya.value;
+      var daftar = [];
+
+      if (gaya === "edukasi") {
+        daftar = [
+          "Cara Mudah " + topik + " dari Nol Sampai Mahir",
+          "Panduan Lengkap " + topik + " untuk Pemula (Langsung Praktik)",
+          "5 Kesalahan Umum Saat " + topik + " dan Solusinya",
+          "#" + topik.replace(/[^a-zA-Z0-9]/g, "") + " #TutorialYouTube #GriyoKangbas #KreatorPemula"
+        ];
+      } else if (gaya === "cerita") {
+        daftar = [
+          "Pengalaman Nyata " + topik + " — Pelajaran Penting yang Jarang Dibahas",
+          "Awalnya Ragu, Ternyata Begini Hasil " + topik,
+          "Cerita di Balik " + topik + " yang Wajib Anda Ketahui",
+          "#" + topik.replace(/[^a-zA-Z0-9]/g, "") + " #CeritaKreator #GriyoKangbas"
+        ];
+      } else if (gaya === "review") {
+        daftar = [
+          "Review Jujur " + topik + ": Kelebihan, Kekurangan & Kesimpulan",
+          "Apakah " + topik + " Masih Layak Dicoba Tahun Ini?",
+          "Perbandingan Lengkap Sebelum Anda Memilih " + topik,
+          "#" + topik.replace(/[^a-zA-Z0-9]/g, "") + " #ReviewJujur #GriyoKangbas"
+        ];
+      } else {
+        daftar = [
+          "Trik Cepat " + topik + " dalam 60 Detik!",
+          "Wajib Tahu! Rahasia " + topik + " Biar Makin Rapi",
+          "Jangan Lewatkan Langkah Ini Saat " + topik + " #Shorts",
+          "#Shorts #YouTubeShorts #" + topik.replace(/[^a-zA-Z0-9]/g, "") + " #GriyoKangbas"
+        ];
+      }
+
+      hasilJudulList.innerHTML = "";
+      daftar.forEach(function (teks) {
+        var row = document.createElement("div");
+        row.className = "result-item";
+
+        var span = document.createElement("div");
+        span.className = "result-text";
+        span.textContent = teks;
+
+        var copyBtn = document.createElement("button");
+        copyBtn.type = "button";
+        copyBtn.className = "btn-copy-mini";
+        copyBtn.textContent = "Salin";
+        copyBtn.addEventListener("click", function () {
+          salinTeks(teks, copyBtn);
+        });
+
+        row.appendChild(span);
+        row.appendChild(copyBtn);
+        hasilJudulList.appendChild(row);
+      });
+    }
+
+    btnBuatJudul.addEventListener("click", buatRekomendasiJudul);
+    buatRekomendasiJudul();
+
+    // 3. Penghitung Durasi Naskah Voice Over
+    var inputNaskah = document.getElementById("input-naskah");
+    var statKata = document.getElementById("stat-kata");
+    var statKarakter = document.getElementById("stat-karakter");
+    var statDurasi = document.getElementById("stat-durasi");
+
+    function hitungNaskah() {
+      var teks = (inputNaskah.value || "").trim();
+      var kata = teks ? teks.split(/\s+/).length : 0;
+      var karakter = (inputNaskah.value || "").length;
+      var totalDetik = Math.round((kata / 130) * 60);
+      var menit = Math.floor(totalDetik / 60);
+      var detik = totalDetik % 60;
+
+      statKata.textContent = String(kata);
+      statKarakter.textContent = String(karakter);
+      statDurasi.textContent = menit > 0
+        ? menit + " mnt " + detik + " dtk"
+        : detik + " dtk";
+    }
+
+    inputNaskah.addEventListener("input", hitungNaskah);
+    hitungNaskah();
+
+    // 4. Catatan Ide Konten (LocalStorage)
+    var STORAGE_KEY = "griyo_kangbas_ide_youtube_v1";
+    var catatanJudul = document.getElementById("catatan-judul");
+    var catatanIsi = document.getElementById("catatan-isi");
+    var btnSimpanCatatan = document.getElementById("btn-simpan-catatan");
+    var daftarCatatanEl = document.getElementById("daftar-catatan");
+
+    function muatCatatan() {
+      try {
+        var raw = localStorage.getItem(STORAGE_KEY);
+        return raw ? JSON.parse(raw) : [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function simpanDaftarCatatan(data) {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+      } catch (e) {}
+    }
+
+    function renderCatatan() {
+      var list = muatCatatan();
+      daftarCatatanEl.innerHTML = "";
+
+      if (list.length === 0) {
+        var kosong = document.createElement("div");
+        kosong.className = "result-item";
+        var teksKosong = document.createElement("div");
+        teksKosong.className = "result-text empty-note";
+        teksKosong.textContent = "Belum ada catatan ide tersimpan. Tambahkan ide video pertama Anda di sebelah kiri.";
+        kosong.appendChild(teksKosong);
+        daftarCatatanEl.appendChild(kosong);
+        return;
+      }
+
+      list.forEach(function (item, idx) {
+        var card = document.createElement("div");
+        card.className = "saved-idea-card";
+
+        var kiri = document.createElement("div");
+        var jdl = document.createElement("div");
+        jdl.className = "saved-idea-title";
+        jdl.textContent = item.judul;
+
+        var isi = document.createElement("div");
+        isi.className = "saved-idea-body";
+        isi.textContent = item.isi || "(Tanpa catatan tambahan)";
+
+        kiri.appendChild(jdl);
+        kiri.appendChild(isi);
+
+        var hapusBtn = document.createElement("button");
+        hapusBtn.type = "button";
+        hapusBtn.className = "btn-copy-mini";
+        hapusBtn.textContent = "Hapus";
+        hapusBtn.addEventListener("click", function () {
+          var terbaru = muatCatatan();
+          terbaru.splice(idx, 1);
+          simpanDaftarCatatan(terbaru);
+          renderCatatan();
+        });
+
+        card.appendChild(kiri);
+        card.appendChild(hapusBtn);
+        daftarCatatanEl.appendChild(card);
+      });
+    }
+
+    btnSimpanCatatan.addEventListener("click", function () {
+      var jdl = (catatanJudul.value || "").trim();
+      var isi = (catatanIsi.value || "").trim();
+      if (!jdl) {
+        catatanJudul.focus();
+        return;
+      }
+      var list = muatCatatan();
+      list.unshift({ judul: jdl, isi: isi });
+      simpanDaftarCatatan(list);
+      catatanJudul.value = "";
+      catatanIsi.value = "";
+      renderCatatan();
+    });
+
+    renderCatatan();
+  })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,6 @@
+{
+  "name": "Griyo Kangbas",
+  "description": "Portal kreatif Griyo Kangbas (kangbas.my.id) — Alat Konten YouTube Gratis Kangbas dan Brangkas Pro.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
