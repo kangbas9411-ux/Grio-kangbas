@@ -105,10 +105,9 @@
       position: sticky;
       top: 0;
       z-index: 50;
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      background: rgba(6, 11, 25, 0.78);
+      background: #060b19;
       border-bottom: 1px solid var(--border-subtle);
+      box-shadow: 0 8px 24px rgba(2, 6, 23, 0.45);
     }
 
     .topbar-inner {
@@ -237,16 +236,39 @@
       overflow: hidden;
     }
 
+    .card-bg-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      opacity: 0.45;
+      transition: transform 0.38s var(--ease-out), opacity 0.28s var(--ease-out);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .card:hover .card-bg-img {
+      transform: scale(1.04);
+      opacity: 0.56;
+    }
+
     .card::before {
       content: "";
       position: absolute;
       inset: 0;
-      background: radial-gradient(circle at top right, rgba(59, 130, 246, 0.10), transparent 55%);
+      z-index: 0;
+      background:
+        linear-gradient(180deg, rgba(7, 13, 30, 0.70) 0%, rgba(7, 13, 30, 0.54) 46%, rgba(5, 10, 22, 0.90) 100%),
+        radial-gradient(circle at top right, rgba(59, 130, 246, 0.14), transparent 55%);
       pointer-events: none;
     }
 
     .card.card-brangkas::before {
-      background: radial-gradient(circle at top right, rgba(16, 185, 129, 0.10), transparent 55%);
+      background:
+        linear-gradient(180deg, rgba(5, 13, 26, 0.70) 0%, rgba(5, 13, 26, 0.52) 46%, rgba(4, 10, 20, 0.90) 100%),
+        radial-gradient(circle at top right, rgba(16, 185, 129, 0.14), transparent 55%);
     }
 
     .card:hover {
@@ -293,8 +315,9 @@
     .card-room-num {
       font-size: 12px;
       font-weight: 600;
-      color: var(--text-muted);
+      color: var(--text-secondary);
       letter-spacing: 0.04em;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.75);
     }
 
     .card-title {
@@ -304,6 +327,7 @@
       line-height: 1.28;
       letter-spacing: -0.01em;
       color: var(--text-primary);
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.78);
     }
 
     .card-author {
@@ -312,13 +336,15 @@
       font-weight: 700;
       letter-spacing: 0.12em;
       color: #93c5fd;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.8);
     }
 
     .card-desc {
       margin-top: 14px;
       font-size: 15px;
-      color: var(--text-secondary);
+      color: #e2e8f0;
       line-height: 1.65;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.78);
     }
 
     .card-bottom {
@@ -380,6 +406,7 @@
     .ruang-panel {
       display: none;
       margin-top: 30px;
+      scroll-margin-top: 76px;
       background: var(--surface-elevated);
       border: 1px solid rgba(96, 165, 250, 0.32);
       border-radius: var(--radius-lg);
@@ -699,10 +726,11 @@
       white-space: pre-wrap;
     }
 
-    /* Brangkas Pro Frame */
+    /* Embedded Room Frame */
     .drive-frame-wrap {
       width: 100%;
-      height: 580px;
+      height: min(680px, 75vh);
+      min-height: 480px;
       border-radius: 16px;
       overflow: hidden;
       border: 1px solid var(--border-subtle);
@@ -728,14 +756,33 @@
       color: var(--text-muted);
     }
 
-    .frame-note a {
-      color: #6ee7b7;
-      font-weight: 600;
-      text-decoration: none;
+    .extra-tools-box {
+      margin-top: 22px;
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      background: rgba(5, 9, 20, 0.45);
+      padding: 14px 16px;
     }
 
-    .frame-note a:hover {
-      text-decoration: underline;
+    .extra-tools-summary {
+      cursor: pointer;
+      font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      color: #93c5fd;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .extra-tools-summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .extra-tools-content {
+      margin-top: 18px;
     }
 
     /* Footer */
@@ -932,7 +979,8 @@
       }
 
       .drive-frame-wrap {
-        height: 460px;
+        height: 70dvh;
+        min-height: 440px;
       }
 
       .modal-box {
@@ -964,8 +1012,8 @@
 
       <nav class="nav-links" aria-label="Navigasi Utama">
         <button type="button" class="nav-link aktif" id="nav-beranda">Beranda</button>
-        <a href="https://alat-konten-yt-kangbas.kangbas9411.workers.dev" target="_blank" rel="noopener noreferrer" class="nav-link" id="nav-alat-konten">Alat Konten</a>
-        <a href="https://berangkas-drive.kangbas9411.workers.dev" target="_blank" rel="noopener noreferrer" class="nav-link" id="nav-brangkas">Brangkas Pro</a>
+        <button type="button" class="nav-link" id="nav-alat-konten">Alat Konten</button>
+        <button type="button" class="nav-link" id="nav-brangkas">Brangkas Pro</button>
       </nav>
     </div>
   </header>
@@ -993,6 +1041,13 @@
     <main class="grid-kamar">
       <!-- KAMAR PERTAMA -->
       <section class="card" aria-labelledby="judul-kamar-1">
+        <img
+          src="/src/assets/images/youtube_key_bg_1796004152159.jpg"
+          alt=""
+          aria-hidden="true"
+          class="card-bg-img"
+          referrerpolicy="no-referrer"
+        >
         <div class="card-top">
           <div class="card-header-row">
             <div class="card-icon-wrap" aria-hidden="true">🎨</div>
@@ -1008,15 +1063,21 @@
           </p>
         </div>
         <div class="card-bottom">
-          <a href="https://alat-konten-yt-kangbas.kangbas9411.workers.dev" target="_blank" rel="noopener noreferrer" id="buka-alat-konten" class="btn">
+          <button type="button" id="buka-alat-konten" class="btn">
             BUKA ALAT KONTEN →
-          </a>
-          <div class="link-info">https://alat-konten-yt-kangbas.kangbas9411.workers.dev</div>
+          </button>
         </div>
       </section>
 
       <!-- KAMAR KEDUA -->
       <section class="card card-brangkas" aria-labelledby="judul-kamar-2">
+        <img
+          src="/src/assets/images/brangkas_chain_bg_1796004152540.jpg"
+          alt=""
+          aria-hidden="true"
+          class="card-bg-img"
+          referrerpolicy="no-referrer"
+        >
         <div class="card-top">
           <div class="card-header-row">
             <div class="card-icon-wrap" aria-hidden="true">🔐</div>
@@ -1031,10 +1092,9 @@
           </p>
         </div>
         <div class="card-bottom">
-          <a href="https://berangkas-drive.kangbas9411.workers.dev" target="_blank" rel="noopener noreferrer" id="buka-brangkas" class="btn btn-hijau">
+          <button type="button" id="buka-brangkas" class="btn btn-hijau">
             BUKA BRANGKAS PRO →
-          </a>
-          <div class="link-info">https://berangkas-drive.kangbas9411.workers.dev</div>
+          </button>
         </div>
       </section>
     </main>
@@ -1047,13 +1107,13 @@
             🎨 ALAT KONTEN YOUTUBE GRATIS KANGBAS
           </h2>
           <div class="panel-submeta">
-            BY KANGBAS · https://alat-konten-yt-kangbas.kangbas9411.workers.dev
+            BY KANGBAS · Ruang Kerja Terpadu di Griyo Kangbas
           </div>
         </div>
         <div class="panel-actions">
-          <a href="https://alat-konten-yt-kangbas.kangbas9411.workers.dev" target="_blank" rel="noopener noreferrer" class="btn-secondary">
-            ↗ Buka Aplikasi Penuh
-          </a>
+          <button type="button" class="btn-secondary" id="muat-ulang-alat-konten">
+            ↻ Muat Ulang
+          </button>
           <button type="button" class="btn-secondary" id="tutup-alat-konten">
             ← Kembali ke Beranda
           </button>
@@ -1061,108 +1121,125 @@
       </div>
 
       <p class="ruang-isi">
-        Selamat berkarya di ruang <strong>Alat Konten YouTube Gratis Kangbas</strong>.
-        Gunakan alat bantu di bawah ini untuk merancang judul menarik, mengukur durasi naskah voice-over,
-        dan menyimpan catatan ide konten secara langsung tanpa keluar dari halaman utama.
+        Menampilkan ruang kerja <strong>Alat Konten YouTube Gratis Kangbas</strong> langsung di dalam halaman
+        <strong>Griyo Kangbas</strong> agar Anda tetap nyaman berkarya tanpa meninggalkan halaman ini.
       </p>
 
-      <div class="yt-tabs" role="tablist" aria-label="Pilihan Alat Konten YouTube">
-        <button type="button" class="yt-tab-btn aktif" data-tab="tab-judul" role="tab" aria-selected="true">
-          Ide Judul &amp; Tag
-        </button>
-        <button type="button" class="yt-tab-btn" data-tab="tab-naskah" role="tab" aria-selected="false">
-          Hitung Durasi Naskah
-        </button>
-        <button type="button" class="yt-tab-btn" data-tab="tab-catatan" role="tab" aria-selected="false">
-          Catatan Ide Konten
-        </button>
+      <div class="drive-frame-wrap">
+        <iframe
+          id="alat-konten-iframe"
+          class="drive-frame"
+          title="Alat Konten YouTube Gratis Kangbas"
+          loading="lazy"
+          allow="clipboard-read; clipboard-write; fullscreen">
+        </iframe>
       </div>
 
-      <!-- Tool 1: Ide Judul & Tag -->
-      <div id="tab-judul" class="yt-tool-pane aktif">
-        <div class="tool-grid">
-          <div>
-            <label for="input-topik" class="tool-label">Topik atau Tema Video YouTube</label>
-            <input
-              type="text"
-              id="input-topik"
-              class="tool-input"
-              placeholder="Contoh: Tutorial Edit Video HP Pemula"
-              value="Tutorial Edit Video HP Pemula"
-            >
-            <div class="mt-14">
-              <label for="input-gaya" class="tool-label">Gaya Konten</label>
-              <select id="input-gaya" class="tool-select">
-                <option value="edukasi">Edukasi &amp; Tutorial</option>
-                <option value="cerita">Cerita &amp; Pengalaman</option>
-                <option value="review">Review &amp; Rekomendasi</option>
-                <option value="shorts">YouTube Shorts Cepat</option>
-              </select>
-            </div>
-            <div class="tool-btn-row">
-              <button type="button" id="btn-buat-judul" class="btn-tool-primary">
-                Buat Ide Judul &amp; Hashtag
-              </button>
+      <details class="extra-tools-box">
+        <summary class="extra-tools-summary">
+          <span>✨ Alat Bantu Cepat Tambahan (Judul, Durasi Naskah &amp; Catatan Ide)</span>
+          <span>▾</span>
+        </summary>
+        <div class="extra-tools-content">
+          <div class="yt-tabs" role="tablist" aria-label="Pilihan Alat Konten YouTube">
+            <button type="button" class="yt-tab-btn aktif" data-tab="tab-judul" role="tab" aria-selected="true">
+              Ide Judul &amp; Tag
+            </button>
+            <button type="button" class="yt-tab-btn" data-tab="tab-naskah" role="tab" aria-selected="false">
+              Hitung Durasi Naskah
+            </button>
+            <button type="button" class="yt-tab-btn" data-tab="tab-catatan" role="tab" aria-selected="false">
+              Catatan Ide Konten
+            </button>
+          </div>
+
+          <!-- Tool 1: Ide Judul & Tag -->
+          <div id="tab-judul" class="yt-tool-pane aktif">
+            <div class="tool-grid">
+              <div>
+                <label for="input-topik" class="tool-label">Topik atau Tema Video YouTube</label>
+                <input
+                  type="text"
+                  id="input-topik"
+                  class="tool-input"
+                  placeholder="Contoh: Tutorial Edit Video HP Pemula"
+                  value="Tutorial Edit Video HP Pemula"
+                >
+                <div class="mt-14">
+                  <label for="input-gaya" class="tool-label">Gaya Konten</label>
+                  <select id="input-gaya" class="tool-select">
+                    <option value="edukasi">Edukasi &amp; Tutorial</option>
+                    <option value="cerita">Cerita &amp; Pengalaman</option>
+                    <option value="review">Review &amp; Rekomendasi</option>
+                    <option value="shorts">YouTube Shorts Cepat</option>
+                  </select>
+                </div>
+                <div class="tool-btn-row">
+                  <button type="button" id="btn-buat-judul" class="btn-tool-primary">
+                    Buat Ide Judul &amp; Hashtag
+                  </button>
+                </div>
+              </div>
+
+              <div>
+                <div class="tool-label">Hasil Rekomendasi Siap Salin</div>
+                <div id="hasil-judul-list" class="result-list"></div>
+              </div>
             </div>
           </div>
 
-          <div>
-            <div class="tool-label">Hasil Rekomendasi Siap Salin</div>
-            <div id="hasil-judul-list" class="result-list"></div>
+          <!-- Tool 2: Hitung Durasi Naskah -->
+          <div id="tab-naskah" class="yt-tool-pane">
+            <label for="input-naskah" class="tool-label">
+              Tulis atau Tempel Naskah Voice Over / Skrip Video
+            </label>
+            <textarea
+              id="input-naskah"
+              class="tool-textarea"
+              placeholder="Tulis naskah video Anda di sini untuk menghitung estimasi durasi baca..."
+            >Assalamualaikum sedulur semua. Di video kali ini kita akan belajar cara membuat konten YouTube yang rapi dan menarik hanya bermodal HP. Pastikan tonton sampai selesai agar langkahnya tidak terlewat.</textarea>
+
+            <div class="stats-row">
+              <div class="stat-box">
+                <div class="stat-val" id="stat-kata">0</div>
+                <div class="stat-lbl">Jumlah Kata</div>
+              </div>
+              <div class="stat-box">
+                <div class="stat-val" id="stat-karakter">0</div>
+                <div class="stat-lbl">Jumlah Karakter</div>
+              </div>
+              <div class="stat-box">
+                <div class="stat-val" id="stat-durasi">0 dtk</div>
+                <div class="stat-lbl">Estimasi Durasi (±130 kata/menit)</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tool 3: Catatan Ide Konten -->
+          <div id="tab-catatan" class="yt-tool-pane">
+            <div class="tool-grid">
+              <div>
+                <label for="catatan-judul" class="tool-label">Judul Rencana Video</label>
+                <input type="text" id="catatan-judul" class="tool-input" placeholder="Masukkan rencana judul...">
+                <div class="mt-12">
+                  <label for="catatan-isi" class="tool-label">Poin Penting / Hook / Deskripsi</label>
+                  <textarea id="catatan-isi" class="tool-textarea" placeholder="Catat alur pembuka, isi utama, dan ajakan subscribe..."></textarea>
+                </div>
+                <div class="tool-btn-row">
+                  <button type="button" id="btn-simpan-catatan" class="btn-tool-primary">
+                    Simpan Catatan Ide
+                  </button>
+                </div>
+              </div>
+
+              <div>
+                <div class="tool-label">Daftar Ide Tersimpan (Lokal di Perangkat)</div>
+                <div id="daftar-catatan" class="saved-ideas-list"></div>
+              </div>
+            </div>
           </div>
         </div>
-      </div>
-
-      <!-- Tool 2: Hitung Durasi Naskah -->
-      <div id="tab-naskah" class="yt-tool-pane">
-        <label for="input-naskah" class="tool-label">
-          Tulis atau Tempel Naskah Voice Over / Skrip Video
-        </label>
-        <textarea
-          id="input-naskah"
-          class="tool-textarea"
-          placeholder="Tulis naskah video Anda di sini untuk menghitung estimasi durasi baca..."
-        >Assalamualaikum sedulur semua. Di video kali ini kita akan belajar cara membuat konten YouTube yang rapi dan menarik hanya bermodal HP. Pastikan tonton sampai selesai agar langkahnya tidak terlewat.</textarea>
-
-        <div class="stats-row">
-          <div class="stat-box">
-            <div class="stat-val" id="stat-kata">0</div>
-            <div class="stat-lbl">Jumlah Kata</div>
-          </div>
-          <div class="stat-box">
-            <div class="stat-val" id="stat-karakter">0</div>
-            <div class="stat-lbl">Jumlah Karakter</div>
-          </div>
-          <div class="stat-box">
-            <div class="stat-val" id="stat-durasi">0 dtk</div>
-            <div class="stat-lbl">Estimasi Durasi (±130 kata/menit)</div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Tool 3: Catatan Ide Konten -->
-      <div id="tab-catatan" class="yt-tool-pane">
-        <div class="tool-grid">
-          <div>
-            <label for="catatan-judul" class="tool-label">Judul Rencana Video</label>
-            <input type="text" id="catatan-judul" class="tool-input" placeholder="Masukkan rencana judul...">
-            <div class="mt-12">
-              <label for="catatan-isi" class="tool-label">Poin Penting / Hook / Deskripsi</label>
-              <textarea id="catatan-isi" class="tool-textarea" placeholder="Catat alur pembuka, isi utama, dan ajakan subscribe..."></textarea>
-            </div>
-            <div class="tool-btn-row">
-              <button type="button" id="btn-simpan-catatan" class="btn-tool-primary">
-                Simpan Catatan Ide
-              </button>
-            </div>
-          </div>
-
-          <div>
-            <div class="tool-label">Daftar Ide Tersimpan (Lokal di Perangkat)</div>
-            <div id="daftar-catatan" class="saved-ideas-list"></div>
-          </div>
-        </div>
-      </div>
+      </details>
     </section>
 
     <!-- PANEL KAMAR KEDUA: BRANGKAS PRO -->
@@ -1171,16 +1248,13 @@
         <div>
           <h2 id="panel-judul-2" class="ruang-title">🔐 BRANGKAS PRO</h2>
           <div class="panel-submeta">
-            Sumber Layanan: https://berangkas-drive.kangbas9411.workers.dev
+            Ruang Penyimpanan Terpadu · Griyo Kangbas
           </div>
         </div>
         <div class="panel-actions">
           <button type="button" class="btn-secondary" id="muat-ulang-brangkas">
             ↻ Muat Ulang
           </button>
-          <a href="https://berangkas-drive.kangbas9411.workers.dev" target="_blank" rel="noopener noreferrer" class="btn-secondary">
-            ↗ Buka Tab Penuh
-          </a>
           <button type="button" class="btn-secondary" id="tutup-brangkas">
             ← Kembali ke Beranda
           </button>
@@ -1196,18 +1270,14 @@
         <iframe
           id="brangkas-iframe"
           class="drive-frame"
-          data-src="https://berangkas-drive.kangbas9411.workers.dev"
-          title="Brangkas Pro — berangkas-drive.kangbas9411.workers.dev"
+          title="Brangkas Pro"
           loading="lazy"
           allow="clipboard-read; clipboard-write; fullscreen">
         </iframe>
       </div>
 
       <div class="frame-note">
-        <span>Jika browser membatasi tampilan iframe atau proses login, silakan buka langsung melalui tab baru.</span>
-        <a href="https://berangkas-drive.kangbas9411.workers.dev" target="_blank" rel="noopener noreferrer">
-          Akses https://berangkas-drive.kangbas9411.workers.dev →
-        </a>
+        <span>Gunakan tombol Muat Ulang di atas apabila tampilan membutuhkan penyegaran.</span>
       </div>
     </section>
 
@@ -1259,15 +1329,21 @@
     var navAlatKonten = document.getElementById("nav-alat-konten");
     var navBrangkas = document.getElementById("nav-brangkas");
 
+    // URL layanan internal (disembunyikan dari tampilan halaman utama)
+    var URL_ALAT_KONTEN = "https://alat-konten-yt-kangbas.kangbas9411.workers.dev";
+    var URL_BRANGKAS_PRO = "https://berangkas-drive.kangbas9411.workers.dev";
+
     var bukaAlatKonten = document.getElementById("buka-alat-konten");
     var tutupAlatKonten = document.getElementById("tutup-alat-konten");
+    var muatUlangAlatKonten = document.getElementById("muat-ulang-alat-konten");
     var alatKontenPanel = document.getElementById("alat-konten-panel");
+    var alatKontenIframe = document.getElementById("alat-konten-iframe");
 
     var bukaBrangkas = document.getElementById("buka-brangkas");
     var tutupBrangkas = document.getElementById("tutup-brangkas");
     var muatUlangBrangkas = document.getElementById("muat-ulang-brangkas");
     var brangkasPanel = document.getElementById("brangkas-panel");
-    var iframe = document.getElementById("brangkas-iframe");
+    var brangkasIframe = document.getElementById("brangkas-iframe");
 
     // Elemen Audio Sambutan (Putar 1 Kali Saja)
     var audioEl = document.getElementById("audio-sambutan");
@@ -1499,12 +1575,42 @@
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
-    tutupAlatKonten.addEventListener("click", tampilkanBeranda);
-    tutupBrangkas.addEventListener("click", tampilkanBeranda);
+    function tampilkanAlatKonten() {
+      brangkasPanel.classList.remove("aktif");
+      alatKontenPanel.classList.add("aktif");
+      setNavAktif(navAlatKonten);
+      if (alatKontenIframe && !alatKontenIframe.getAttribute("src")) {
+        alatKontenIframe.setAttribute("src", URL_ALAT_KONTEN);
+      }
+      alatKontenPanel.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
 
+    function tampilkanBrangkasPro() {
+      alatKontenPanel.classList.remove("aktif");
+      brangkasPanel.classList.add("aktif");
+      setNavAktif(navBrangkas);
+      if (brangkasIframe && !brangkasIframe.getAttribute("src")) {
+        brangkasIframe.setAttribute("src", URL_BRANGKAS_PRO);
+      }
+      brangkasPanel.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    bukaAlatKonten.addEventListener("click", tampilkanAlatKonten);
+    navAlatKonten.addEventListener("click", tampilkanAlatKonten);
+    tutupAlatKonten.addEventListener("click", tampilkanBeranda);
+    muatUlangAlatKonten.addEventListener("click", function () {
+      if (alatKontenIframe) {
+        alatKontenIframe.setAttribute("src", URL_ALAT_KONTEN);
+      }
+    });
+
+    bukaBrangkas.addEventListener("click", tampilkanBrangkasPro);
+    navBrangkas.addEventListener("click", tampilkanBrangkasPro);
+    tutupBrangkas.addEventListener("click", tampilkanBeranda);
     muatUlangBrangkas.addEventListener("click", function () {
-      var targetUrl = iframe.getAttribute("data-src") || "https://berangkas-drive.kangbas9411.workers.dev";
-      iframe.setAttribute("src", targetUrl);
+      if (brangkasIframe) {
+        brangkasIframe.setAttribute("src", URL_BRANGKAS_PRO);
+      }
     });
 
     navBrand.addEventListener("click", function (e) {
