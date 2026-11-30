@@ -964,8 +964,8 @@
 
       <nav class="nav-links" aria-label="Navigasi Utama">
         <button type="button" class="nav-link aktif" id="nav-beranda">Beranda</button>
-        <button type="button" class="nav-link" id="nav-alat-konten">Alat Konten</button>
-        <button type="button" class="nav-link" id="nav-brangkas">Brangkas Pro</button>
+        <a href="https://alat-konten-yt-kangbas.kangbas9411.workers.dev" target="_blank" rel="noopener noreferrer" class="nav-link" id="nav-alat-konten">Alat Konten</a>
+        <a href="https://berangkas-drive.kangbas9411.workers.dev" target="_blank" rel="noopener noreferrer" class="nav-link" id="nav-brangkas">Brangkas Pro</a>
       </nav>
     </div>
   </header>
@@ -1008,10 +1008,10 @@
           </p>
         </div>
         <div class="card-bottom">
-          <a href="#alat-konten-panel" id="buka-alat-konten" class="btn">
+          <a href="https://alat-konten-yt-kangbas.kangbas9411.workers.dev" target="_blank" rel="noopener noreferrer" id="buka-alat-konten" class="btn">
             BUKA ALAT KONTEN →
           </a>
-          <div class="link-info">kangbas.my.id · Ruang Kreatif YouTube</div>
+          <div class="link-info">https://alat-konten-yt-kangbas.kangbas9411.workers.dev</div>
         </div>
       </section>
 
@@ -1031,10 +1031,10 @@
           </p>
         </div>
         <div class="card-bottom">
-          <a href="#brangkas-panel" id="buka-brangkas" class="btn btn-hijau">
+          <a href="https://berangkas-drive.kangbas9411.workers.dev" target="_blank" rel="noopener noreferrer" id="buka-brangkas" class="btn btn-hijau">
             BUKA BRANGKAS PRO →
           </a>
-          <div class="link-info">https://drive.kangbas.my.id</div>
+          <div class="link-info">https://berangkas-drive.kangbas9411.workers.dev</div>
         </div>
       </section>
     </main>
@@ -1047,10 +1047,13 @@
             🎨 ALAT KONTEN YOUTUBE GRATIS KANGBAS
           </h2>
           <div class="panel-submeta">
-            BY KANGBAS · Ruang Kerja Kreatif di kangbas.my.id
+            BY KANGBAS · https://alat-konten-yt-kangbas.kangbas9411.workers.dev
           </div>
         </div>
         <div class="panel-actions">
+          <a href="https://alat-konten-yt-kangbas.kangbas9411.workers.dev" target="_blank" rel="noopener noreferrer" class="btn-secondary">
+            ↗ Buka Aplikasi Penuh
+          </a>
           <button type="button" class="btn-secondary" id="tutup-alat-konten">
             ← Kembali ke Beranda
           </button>
@@ -1168,14 +1171,14 @@
         <div>
           <h2 id="panel-judul-2" class="ruang-title">🔐 BRANGKAS PRO</h2>
           <div class="panel-submeta">
-            Sumber Layanan: https://drive.kangbas.my.id
+            Sumber Layanan: https://berangkas-drive.kangbas9411.workers.dev
           </div>
         </div>
         <div class="panel-actions">
           <button type="button" class="btn-secondary" id="muat-ulang-brangkas">
             ↻ Muat Ulang
           </button>
-          <a href="https://drive.kangbas.my.id" target="_blank" rel="noopener noreferrer" class="btn-secondary">
+          <a href="https://berangkas-drive.kangbas9411.workers.dev" target="_blank" rel="noopener noreferrer" class="btn-secondary">
             ↗ Buka Tab Penuh
           </a>
           <button type="button" class="btn-secondary" id="tutup-brangkas">
@@ -1193,8 +1196,8 @@
         <iframe
           id="brangkas-iframe"
           class="drive-frame"
-          data-src="https://drive.kangbas.my.id"
-          title="Brangkas Pro — drive.kangbas.my.id"
+          data-src="https://berangkas-drive.kangbas9411.workers.dev"
+          title="Brangkas Pro — berangkas-drive.kangbas9411.workers.dev"
           loading="lazy"
           allow="clipboard-read; clipboard-write; fullscreen">
         </iframe>
@@ -1202,8 +1205,8 @@
 
       <div class="frame-note">
         <span>Jika browser membatasi tampilan iframe atau proses login, silakan buka langsung melalui tab baru.</span>
-        <a href="https://drive.kangbas.my.id" target="_blank" rel="noopener noreferrer">
-          Akses https://drive.kangbas.my.id →
+        <a href="https://berangkas-drive.kangbas9411.workers.dev" target="_blank" rel="noopener noreferrer">
+          Akses https://berangkas-drive.kangbas9411.workers.dev →
         </a>
       </div>
     </section>
@@ -1496,39 +1499,11 @@
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
-    function tampilkanAlatKonten() {
-      brangkasPanel.classList.remove("aktif");
-      alatKontenPanel.classList.add("aktif");
-      setNavAktif(navAlatKonten);
-      alatKontenPanel.scrollIntoView({ behavior: "smooth", block: "start" });
-    }
-
-    function tampilkanBrangkasPro() {
-      alatKontenPanel.classList.remove("aktif");
-      if (!iframe.getAttribute("src")) {
-        iframe.setAttribute("src", iframe.getAttribute("data-src"));
-      }
-      brangkasPanel.classList.add("aktif");
-      setNavAktif(navBrangkas);
-      brangkasPanel.scrollIntoView({ behavior: "smooth", block: "start" });
-    }
-
-    bukaAlatKonten.addEventListener("click", function (e) {
-      e.preventDefault();
-      tampilkanAlatKonten();
-    });
-
     tutupAlatKonten.addEventListener("click", tampilkanBeranda);
-
-    bukaBrangkas.addEventListener("click", function (e) {
-      e.preventDefault();
-      tampilkanBrangkasPro();
-    });
-
     tutupBrangkas.addEventListener("click", tampilkanBeranda);
 
     muatUlangBrangkas.addEventListener("click", function () {
-      var targetUrl = iframe.getAttribute("data-src") || "https://drive.kangbas.my.id";
+      var targetUrl = iframe.getAttribute("data-src") || "https://berangkas-drive.kangbas9411.workers.dev";
       iframe.setAttribute("src", targetUrl);
     });
 
@@ -1537,8 +1512,6 @@
       tampilkanBeranda();
     });
     navBeranda.addEventListener("click", tampilkanBeranda);
-    navAlatKonten.addEventListener("click", tampilkanAlatKonten);
-    navBrangkas.addEventListener("click", tampilkanBrangkasPro);
 
     // =========================================================
     // FITUR RUANG KERJA: ALAT KONTEN YOUTUBE GRATIS KANGBAS
