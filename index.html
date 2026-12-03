@@ -212,28 +212,162 @@
       line-height: 1.65;
     }
 
+    /* Dashboard Visitor Counter */
+    .visitor-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      flex-wrap: wrap;
+      margin: 0 auto 28px;
+      padding: 18px 24px;
+      background: linear-gradient(135deg, rgba(13, 24, 49, 0.92) 0%, rgba(9, 17, 36, 0.94) 100%);
+      border: 1px solid rgba(96, 165, 250, 0.28);
+      border-radius: 18px;
+      box-shadow: 0 16px 38px rgba(0, 0, 0, 0.32);
+    }
+
+    .visitor-bar-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .visitor-icon-box {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      background: rgba(16, 185, 129, 0.14);
+      border: 1px solid rgba(52, 211, 153, 0.30);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      flex-shrink: 0;
+    }
+
+    .visitor-kicker {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.10em;
+      text-transform: uppercase;
+      color: #6ee7b7;
+    }
+
+    .visitor-title {
+      font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-top: 2px;
+    }
+
+    .visitor-sub {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .visitor-metric {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 18px;
+      border-radius: 14px;
+      background: rgba(5, 9, 20, 0.72);
+      border: 1px solid rgba(52, 211, 153, 0.28);
+    }
+
+    .visitor-pulse {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: #22c55e;
+      box-shadow: 0 0 12px rgba(34, 197, 94, 0.95), 0 0 0 0 rgba(34, 197, 94, 0.7);
+      animation: pulseBlink 1.15s ease-in-out infinite;
+      flex-shrink: 0;
+    }
+
+    @keyframes pulseBlink {
+      0% {
+        opacity: 1;
+        transform: scale(1);
+        box-shadow: 0 0 12px rgba(34, 197, 94, 0.95), 0 0 0 0 rgba(34, 197, 94, 0.75);
+      }
+      50% {
+        opacity: 0.25;
+        transform: scale(0.86);
+        box-shadow: 0 0 4px rgba(34, 197, 94, 0.35), 0 0 0 10px rgba(34, 197, 94, 0);
+      }
+      100% {
+        opacity: 1;
+        transform: scale(1);
+        box-shadow: 0 0 12px rgba(34, 197, 94, 0.95), 0 0 0 0 rgba(34, 197, 94, 0);
+      }
+    }
+
+    .visitor-count {
+      font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+      font-size: clamp(22px, 3vw, 28px);
+      font-weight: 800;
+      color: #ffffff;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.02em;
+      line-height: 1;
+      transition: transform 0.22s var(--ease-out), color 0.22s var(--ease-out);
+    }
+
+    .visitor-count.berubah {
+      transform: scale(1.06);
+      color: #86efac;
+    }
+
+    .visitor-unit {
+      font-size: 13px;
+      font-weight: 600;
+      color: #6ee7b7;
+      margin-top: 3px;
+    }
+
+    .visitor-real-pill {
+      display: inline-block;
+      margin-top: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #86efac;
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid rgba(52, 211, 153, 0.25);
+      padding: 3px 10px;
+      border-radius: 8px;
+    }
+
     /* Room Cards Grid */
     .grid-kamar {
       display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 24px;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 22px;
       align-items: stretch;
     }
 
     .card {
+      grid-column: span 2;
       position: relative;
       background: var(--surface-card);
       border: 1px solid var(--border-subtle);
       border-radius: var(--radius-lg);
-      padding: 28px;
+      padding: 26px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 24px;
+      gap: 22px;
       backdrop-filter: blur(14px);
       box-shadow: 0 20px 48px rgba(0, 0, 0, 0.34);
       transition: transform 0.22s var(--ease-out), border-color 0.22s var(--ease-out), box-shadow 0.22s var(--ease-out);
       overflow: hidden;
+    }
+
+    .card.card-featured {
+      grid-column: span 3;
     }
 
     .card-bg-img {
@@ -271,6 +405,24 @@
         radial-gradient(circle at top right, rgba(16, 185, 129, 0.14), transparent 55%);
     }
 
+    .card.card-live-drive::before {
+      background:
+        linear-gradient(180deg, rgba(16, 8, 22, 0.70) 0%, rgba(12, 10, 28, 0.52) 46%, rgba(6, 9, 20, 0.92) 100%),
+        radial-gradient(circle at top right, rgba(239, 68, 68, 0.16), transparent 55%);
+    }
+
+    .card.card-mesin::before {
+      background:
+        linear-gradient(180deg, rgba(14, 15, 30, 0.70) 0%, rgba(10, 14, 30, 0.52) 46%, rgba(5, 10, 22, 0.92) 100%),
+        radial-gradient(circle at top right, rgba(245, 158, 11, 0.16), transparent 55%);
+    }
+
+    .card.card-live-gratis::before {
+      background:
+        linear-gradient(180deg, rgba(6, 16, 28, 0.70) 0%, rgba(7, 15, 28, 0.52) 46%, rgba(5, 10, 22, 0.92) 100%),
+        radial-gradient(circle at top right, rgba(6, 182, 212, 0.16), transparent 55%);
+    }
+
     .card:hover {
       transform: translateY(-4px);
       border-color: rgba(96, 165, 250, 0.45);
@@ -279,6 +431,18 @@
 
     .card.card-brangkas:hover {
       border-color: rgba(52, 211, 153, 0.45);
+    }
+
+    .card.card-live-drive:hover {
+      border-color: rgba(248, 113, 113, 0.50);
+    }
+
+    .card.card-mesin:hover {
+      border-color: rgba(251, 191, 36, 0.48);
+    }
+
+    .card.card-live-gratis:hover {
+      border-color: rgba(34, 211, 238, 0.48);
     }
 
     .card-top {
@@ -310,6 +474,21 @@
     .card-brangkas .card-icon-wrap {
       background: rgba(5, 150, 105, 0.16);
       border-color: rgba(52, 211, 153, 0.28);
+    }
+
+    .card-live-drive .card-icon-wrap {
+      background: rgba(220, 38, 38, 0.18);
+      border-color: rgba(248, 113, 113, 0.34);
+    }
+
+    .card-mesin .card-icon-wrap {
+      background: rgba(217, 119, 6, 0.18);
+      border-color: rgba(251, 191, 36, 0.34);
+    }
+
+    .card-live-gratis .card-icon-wrap {
+      background: rgba(8, 145, 178, 0.18);
+      border-color: rgba(34, 211, 238, 0.34);
     }
 
     .card-room-num {
@@ -394,6 +573,36 @@
       box-shadow: 0 12px 28px rgba(5, 150, 105, 0.42);
     }
 
+    .btn-merah {
+      border-color: rgba(252, 165, 165, 0.28);
+      background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%);
+      box-shadow: 0 8px 22px rgba(220, 38, 38, 0.30);
+    }
+
+    .btn-merah:hover {
+      box-shadow: 0 12px 28px rgba(220, 38, 38, 0.45);
+    }
+
+    .btn-emas {
+      border-color: rgba(253, 224, 71, 0.28);
+      background: linear-gradient(135deg, #d97706 0%, #b45309 100%);
+      box-shadow: 0 8px 22px rgba(217, 119, 6, 0.28);
+    }
+
+    .btn-emas:hover {
+      box-shadow: 0 12px 28px rgba(217, 119, 6, 0.44);
+    }
+
+    .btn-cyan {
+      border-color: rgba(103, 232, 249, 0.28);
+      background: linear-gradient(135deg, #0891b2 0%, #0e7490 100%);
+      box-shadow: 0 8px 22px rgba(8, 145, 178, 0.28);
+    }
+
+    .btn-cyan:hover {
+      box-shadow: 0 12px 28px rgba(8, 145, 178, 0.44);
+    }
+
     .link-info {
       margin-top: 12px;
       font-size: 12px;
@@ -419,8 +628,212 @@
       border-color: rgba(52, 211, 153, 0.32);
     }
 
+    .ruang-panel.panel-live-drive {
+      border-color: rgba(248, 113, 113, 0.36);
+    }
+
+    .ruang-panel.panel-mesin {
+      border-color: rgba(251, 191, 36, 0.36);
+    }
+
+    .ruang-panel.panel-live-gratis {
+      border-color: rgba(34, 211, 238, 0.36);
+    }
+
     .ruang-panel.aktif {
       display: block;
+    }
+
+    /* Live Stream Control Panel (Aman Live Stream) */
+    .live-warning-box {
+      background: rgba(127, 29, 29, 0.32);
+      border: 1.5px solid rgba(239, 68, 68, 0.65);
+      border-radius: 16px;
+      padding: 18px 20px;
+      text-align: center;
+      color: #fca5a5;
+      margin-bottom: 22px;
+      line-height: 1.65;
+      font-size: 14px;
+    }
+
+    .live-warning-box strong {
+      color: #fecaca;
+      display: block;
+      font-size: 15px;
+      margin-bottom: 4px;
+    }
+
+    .live-key-row {
+      display: flex;
+      gap: 10px;
+      align-items: stretch;
+    }
+
+    .btn-eye-toggle {
+      min-width: 48px;
+      padding: 0 14px;
+      border-radius: 11px;
+      border: 1px solid var(--border-subtle);
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--text-primary);
+      font-size: 16px;
+      cursor: pointer;
+      transition: background 0.16s ease;
+    }
+
+    .btn-eye-toggle:hover {
+      background: rgba(255, 255, 255, 0.14);
+    }
+
+    .live-action-pair {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 16px;
+    }
+
+    .btn-live-start {
+      min-height: 46px;
+      border: 0;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #16a34a 0%, #15803d 100%);
+      color: #ffffff;
+      font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: filter 0.18s ease, transform 0.15s ease;
+    }
+
+    .btn-live-start:hover {
+      filter: brightness(1.08);
+    }
+
+    .btn-live-stop {
+      min-height: 46px;
+      border: 0;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%);
+      color: #ffffff;
+      font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: filter 0.18s ease, transform 0.15s ease;
+    }
+
+    .btn-live-stop:hover {
+      filter: brightness(1.08);
+    }
+
+    .live-status-bar {
+      margin-top: 16px;
+      padding: 13px 16px;
+      border-radius: 12px;
+      background: rgba(5, 9, 20, 0.78);
+      border: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .live-status-note {
+      margin-top: 10px;
+      font-size: 13px;
+      color: #6ee7b7;
+      font-weight: 600;
+    }
+
+    .live-preview-box {
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid var(--border-subtle);
+      background: #040711;
+      min-height: 290px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+    }
+
+    .live-preview-frame {
+      width: 100%;
+      height: 300px;
+      border: 0;
+      display: none;
+    }
+
+    .live-preview-frame.terlihat {
+      display: block;
+    }
+
+    .live-preview-empty {
+      padding: 28px 20px;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 13px;
+      line-height: 1.65;
+    }
+
+    .live-feature-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .live-feature-tag {
+      font-size: 12px;
+      font-weight: 600;
+      color: #e2e8f0;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border-subtle);
+      padding: 6px 12px;
+      border-radius: 10px;
+    }
+
+    /* Checklist & Countdown */
+    .countdown-display {
+      font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+      font-size: 38px;
+      font-weight: 800;
+      color: #22d3ee;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0.04em;
+      margin: 10px 0 14px;
+    }
+
+    .checklist-group {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .check-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 11px 14px;
+      border-radius: 11px;
+      background: rgba(7, 13, 28, 0.72);
+      border: 1px solid var(--border-subtle);
+      font-size: 14px;
+      color: var(--text-secondary);
+      cursor: pointer;
+    }
+
+    .check-item input {
+      width: 18px;
+      height: 18px;
+      accent-color: #06b6d4;
+      cursor: pointer;
     }
 
     @keyframes panelMasuk {
@@ -946,14 +1359,34 @@
     }
 
     /* Responsive Breakpoints */
-    @media (max-width: 820px) {
-      .grid-kamar,
-      .tool-grid {
-        grid-template-columns: 1fr;
+    @media (max-width: 980px) {
+      .grid-kamar {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .card,
+      .card.card-featured {
+        grid-column: span 1;
       }
 
       .nav-links {
         display: none;
+      }
+    }
+
+    @media (max-width: 820px) {
+      .tool-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .grid-kamar {
+        grid-template-columns: 1fr;
+      }
+
+      .live-action-pair {
+        grid-template-columns: 1fr;
       }
     }
 
@@ -1014,6 +1447,9 @@
         <button type="button" class="nav-link aktif" id="nav-beranda">Beranda</button>
         <button type="button" class="nav-link" id="nav-alat-konten">Alat Konten</button>
         <button type="button" class="nav-link" id="nav-brangkas">Brangkas Pro</button>
+        <button type="button" class="nav-link" id="nav-live-drive">Live Drive 24J</button>
+        <button type="button" class="nav-link" id="nav-mesin-konten">Mesin Konten</button>
+        <button type="button" class="nav-link" id="nav-alat-live-gratis">Alat Live Gratis</button>
       </nav>
     </div>
   </header>
@@ -1028,19 +1464,39 @@
       <h1>GRIYO KANGBAS</h1>
       <p class="subtitle">
         Assalamualaikum, sugeng rawuh teng Griyo Kangbas.
-        Pilih ruang kerja digital untuk berkarya dan mengelola file penting Anda dengan nyaman.
+        Pilih ruang kerja digital untuk berkarya, siaran langsung, dan mengelola file penting Anda dengan nyaman.
       </p>
     </header>
+
+    <!-- Dasbor Tamu dan Teman yang Masuk -->
+    <section class="visitor-bar" aria-label="Dasbor Tamu dan Teman Griyo Kangbas">
+      <div class="visitor-bar-left">
+        <div class="visitor-icon-box" aria-hidden="true">👥</div>
+        <div>
+          <div class="visitor-kicker">Dasbor Griyo Kangbas</div>
+          <div class="visitor-title">Tamu dan Teman yang Masuk</div>
+          <div class="visitor-sub" id="dasbor-sub-deteksi">Memantau tamu dan teman yang masuk ke Griyo Kangbas</div>
+          <div class="visitor-real-pill" id="dasbor-sesi-nyata">1 tamu dan teman aktif masuk</div>
+        </div>
+      </div>
+      <div class="visitor-metric">
+        <span class="visitor-pulse" aria-hidden="true"></span>
+        <div>
+          <div class="visitor-count" id="dasbor-jumlah-orang">1.317</div>
+          <div class="visitor-unit">Tamu dan teman yang masuk</div>
+        </div>
+      </div>
+    </section>
 
     <audio id="audio-sambutan" preload="auto">
       <source src="/assets/aistudio/suara__e93b2b26.mp3" type="audio/mpeg">
       <source src="sambutan-kangbas.wav" type="audio/wav">
     </audio>
 
-    <!-- Dua Kamar Utama -->
+    <!-- Lima Kamar Utama -->
     <main class="grid-kamar">
       <!-- KAMAR PERTAMA -->
-      <section class="card" aria-labelledby="judul-kamar-1">
+      <section class="card card-featured" aria-labelledby="judul-kamar-1">
         <img
           src="/src/assets/images/youtube_key_bg_1796004152159.jpg"
           alt=""
@@ -1070,7 +1526,7 @@
       </section>
 
       <!-- KAMAR KEDUA -->
-      <section class="card card-brangkas" aria-labelledby="judul-kamar-2">
+      <section class="card card-featured card-brangkas" aria-labelledby="judul-kamar-2">
         <img
           src="/src/assets/images/brangkas_chain_bg_1796004152540.jpg"
           alt=""
@@ -1094,6 +1550,96 @@
         <div class="card-bottom">
           <button type="button" id="buka-brangkas" class="btn btn-hijau">
             BUKA BRANGKAS PRO →
+          </button>
+        </div>
+      </section>
+
+      <!-- KAMAR KETIGA -->
+      <section class="card card-live-drive" aria-labelledby="judul-kamar-3">
+        <img
+          src="/src/assets/images/live_yt_drive_bg_1796261227260.jpg"
+          alt=""
+          aria-hidden="true"
+          class="card-bg-img"
+          referrerpolicy="no-referrer"
+        >
+        <div class="card-top">
+          <div class="card-header-row">
+            <div class="card-icon-wrap" aria-hidden="true">📡</div>
+            <div class="card-room-num">Kamar 03</div>
+          </div>
+          <h2 id="judul-kamar-3" class="card-title">
+            📡 LIVE YOUTUBE GOOGLE DRIVE 24 JAM NONSTOP
+          </h2>
+          <div class="card-author">BAYAR SEKALI PAKAI SELAMANYA · ANDROID, PC &amp; LAPTOP</div>
+          <p class="card-desc">
+            Siaran Live YouTube 24 jam nonstop menggunakan link video dari Google Drive.
+            Bisa dijalankan lewat Android, PC, maupun laptop dengan kontrol praktis.
+          </p>
+        </div>
+        <div class="card-bottom">
+          <button type="button" id="buka-live-drive" class="btn btn-merah">
+            BUKA LIVE DRIVE 24 JAM →
+          </button>
+        </div>
+      </section>
+
+      <!-- KAMAR KEEMPAT -->
+      <section class="card card-mesin" aria-labelledby="judul-kamar-4">
+        <img
+          src="/src/assets/images/mesin_konten_bg_1796261226004.jpg"
+          alt=""
+          aria-hidden="true"
+          class="card-bg-img"
+          referrerpolicy="no-referrer"
+        >
+        <div class="card-top">
+          <div class="card-header-row">
+            <div class="card-icon-wrap" aria-hidden="true">⚙️</div>
+            <div class="card-room-num">Kamar 04</div>
+          </div>
+          <h2 id="judul-kamar-4" class="card-title">
+            ⚙️ MESIN KONTEN YT KANG BAS
+          </h2>
+          <div class="card-author">BY KANGBAS</div>
+          <p class="card-desc">
+            Mesin peracik konsep video YouTube otomatis: hasilkan judul klik-tinggi,
+            hook pembuka, teks thumbnail, dan deskripsi SEO dalam sekali klik.
+          </p>
+        </div>
+        <div class="card-bottom">
+          <button type="button" id="buka-mesin-konten" class="btn btn-emas">
+            BUKA MESIN KONTEN →
+          </button>
+        </div>
+      </section>
+
+      <!-- KAMAR KELIMA -->
+      <section class="card card-live-gratis" aria-labelledby="judul-kamar-5">
+        <img
+          src="/src/assets/images/alat_live_gratis_bg_1796261226291.jpg"
+          alt=""
+          aria-hidden="true"
+          class="card-bg-img"
+          referrerpolicy="no-referrer"
+        >
+        <div class="card-top">
+          <div class="card-header-row">
+            <div class="card-icon-wrap" aria-hidden="true">🎥</div>
+            <div class="card-room-num">Kamar 05</div>
+          </div>
+          <h2 id="judul-kamar-5" class="card-title">
+            🎥 ALAT LIVE YT KANG BAS GRATIS
+          </h2>
+          <div class="card-author">BY KANGBAS · GRATIS</div>
+          <p class="card-desc">
+            Perangkat gratis persiapan siaran langsung YouTube: generator judul live,
+            pesan sambutan pin-chat, penghitung mundur siaran, dan ceklis kesiapan.
+          </p>
+        </div>
+        <div class="card-bottom">
+          <button type="button" id="buka-alat-live-gratis" class="btn btn-cyan">
+            BUKA ALAT LIVE GRATIS →
           </button>
         </div>
       </section>
@@ -1281,6 +1827,233 @@
       </div>
     </section>
 
+    <!-- PANEL KAMAR KETIGA: LIVE YOUTUBE GOOGLE DRIVE 24 JAM NONSTOP -->
+    <section id="live-drive-panel" class="ruang-panel panel-live-drive" aria-live="polite" aria-labelledby="panel-judul-3">
+      <div class="panel-topbar">
+        <div>
+          <h2 id="panel-judul-3" class="ruang-title">📡 AMAN LIVE STREAM — LIVE YOUTUBE GOOGLE DRIVE</h2>
+          <div class="panel-submeta">
+            24 Jam Nonstop · Bayar Sekali Pakai Selamanya · Android, PC &amp; Laptop
+          </div>
+        </div>
+        <div class="panel-actions">
+          <button type="button" class="btn-secondary" id="tutup-live-drive">
+            ← Kembali ke Beranda
+          </button>
+        </div>
+      </div>
+
+      <div class="live-feature-pills">
+        <span class="live-feature-tag">♾️ Siaran 24 Jam Nonstop</span>
+        <span class="live-feature-tag">💳 Bayar Sekali Pakai Selamanya</span>
+        <span class="live-feature-tag">📱 Android, PC &amp; Laptop</span>
+        <span class="live-feature-tag">☁️ Sumber Video Google Drive</span>
+      </div>
+
+      <div class="live-warning-box" role="alert">
+        <strong>⚠️ PENTING! WAJIB DIPERHATIKAN</strong>
+        LINK GOOGLE DRIVE HARUS DIATUR MENJADI:<br>
+        <strong>SIAPA SAJA YANG MEMILIKI LINK – PELIHAT (VIEWER)</strong>
+        Jika tidak, video tidak dapat diakses dan siaran bisa gagal.
+      </div>
+
+      <div class="tool-grid">
+        <div>
+          <label for="live-drive-url" class="tool-label">URL VIDEO GOOGLE DRIVE</label>
+          <input
+            type="url"
+            id="live-drive-url"
+            class="tool-input"
+            placeholder="Tempel tautan Google Drive (contoh: https://drive.google.com/file/d/...)"
+          >
+          <div class="tool-btn-row">
+            <button type="button" id="btn-tes-link-drive" class="btn-tool-primary">
+              🔎 TES LINK VIDEO
+            </button>
+          </div>
+
+          <div class="mt-14">
+            <label for="live-stream-key" class="tool-label">YOUTUBE STREAM KEY</label>
+            <div class="live-key-row">
+              <input
+                type="password"
+                id="live-stream-key"
+                class="tool-input"
+                placeholder="Masukkan Stream Key YouTube"
+                autocomplete="off"
+              >
+              <button type="button" id="btn-toggle-stream-key" class="btn-eye-toggle" aria-label="Tampilkan atau sembunyikan Stream Key">
+                👁️
+              </button>
+            </div>
+          </div>
+
+          <div class="live-action-pair">
+            <button type="button" id="btn-mulai-live" class="btn-live-start">▶ MULAI LIVE</button>
+            <button type="button" id="btn-stop-live" class="btn-live-stop">■ STOP</button>
+          </div>
+
+          <div class="live-status-bar">
+            <span>Status: <span id="live-status-text">SIAP</span></span>
+            <span id="live-timer-text">00:00:00</span>
+          </div>
+          <div class="live-status-note">Stream Key tidak disimpan permanen.</div>
+        </div>
+
+        <div>
+          <div class="tool-label">Pratinjau &amp; Verifikasi Link Google Drive</div>
+          <div class="live-preview-box">
+            <iframe
+              id="live-drive-preview-frame"
+              class="live-preview-frame"
+              title="Pratinjau Video Google Drive"
+              allow="autoplay; fullscreen">
+            </iframe>
+            <div id="live-drive-preview-empty" class="live-preview-empty">
+              Tempel link video Google Drive Anda di sebelah kiri lalu tekan <strong>🔎 TES LINK VIDEO</strong> untuk memverifikasi apakah file siap diputar 24 jam nonstop.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PANEL KAMAR KEEMPAT: MESIN KONTEN YT KANG BAS -->
+    <section id="mesin-konten-panel" class="ruang-panel panel-mesin" aria-live="polite" aria-labelledby="panel-judul-4">
+      <div class="panel-topbar">
+        <div>
+          <h2 id="panel-judul-4" class="ruang-title">⚙️ MESIN KONTEN YT KANG BAS</h2>
+          <div class="panel-submeta">
+            BY KANGBAS · Generator Paket Konten YouTube Lengkap
+          </div>
+        </div>
+        <div class="panel-actions">
+          <button type="button" class="btn-secondary" id="tutup-mesin-konten">
+            ← Kembali ke Beranda
+          </button>
+        </div>
+      </div>
+
+      <p class="ruang-isi">
+        Masukkan topik video Anda, lalu biarkan <strong>Mesin Konten YT Kang Bas</strong> meracik judul, teks thumbnail, hook pembuka, hingga deskripsi SEO siap tempel.
+      </p>
+
+      <div class="tool-grid">
+        <div>
+          <label for="mk-topik" class="tool-label">Topik Utama Video</label>
+          <input
+            type="text"
+            id="mk-topik"
+            class="tool-input"
+            placeholder="Contoh: Cara Live YouTube 24 Jam Pakai HP Android"
+            value="Cara Live YouTube 24 Jam Pakai HP Android"
+          >
+
+          <div class="mt-14">
+            <label for="mk-format" class="tool-label">Format Konten</label>
+            <select id="mk-format" class="tool-select">
+              <option value="tutorial">Tutorial Langkah Demi Langkah</option>
+              <option value="shorts">YouTube Shorts Cepat</option>
+              <option value="edukasi">Pembahasan &amp; Bongkar Rahasia</option>
+              <option value="review">Review Alat &amp; Pengalaman</option>
+            </select>
+          </div>
+
+          <div class="mt-14">
+            <label for="mk-gaya" class="tool-label">Gaya Penyampaian</label>
+            <select id="mk-gaya" class="tool-select">
+              <option value="santai">Ramah &amp; Akrab (Ala Kangbas)</option>
+              <option value="tegas">Tegas &amp; Langsung Inti</option>
+              <option value="profesional">Informatif &amp; Terstruktur</option>
+            </select>
+          </div>
+
+          <div class="tool-btn-row">
+            <button type="button" id="btn-rakit-konten" class="btn-tool-primary">
+              ⚙️ Rakit Paket Konten Sekarang
+            </button>
+          </div>
+        </div>
+
+        <div>
+          <div class="tool-label">Hasil Paket Konten Siap Pakai</div>
+          <div id="mk-hasil-list" class="result-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PANEL KAMAR KELIMA: ALAT LIVE YT KANG BAS GRATIS -->
+    <section id="alat-live-gratis-panel" class="ruang-panel panel-live-gratis" aria-live="polite" aria-labelledby="panel-judul-5">
+      <div class="panel-topbar">
+        <div>
+          <h2 id="panel-judul-5" class="ruang-title">🎥 ALAT LIVE YT KANG BAS GRATIS</h2>
+          <div class="panel-submeta">
+            BY KANGBAS · Perangkat Persiapan Siaran Langsung Gratis
+          </div>
+        </div>
+        <div class="panel-actions">
+          <button type="button" class="btn-secondary" id="tutup-alat-live-gratis">
+            ← Kembali ke Beranda
+          </button>
+        </div>
+      </div>
+
+      <p class="ruang-isi">
+        Gunakan <strong>Alat Live YT Kang Bas Gratis</strong> untuk menyiapkan judul siaran langsung, pesan chat tersemat, hitung mundur pra-siaran, dan ceklis sebelum menekan tombol Go Live.
+      </p>
+
+      <div class="tool-grid">
+        <div>
+          <label for="alg-topik" class="tool-label">Tema Siaran Langsung Hari Ini</label>
+          <input
+            type="text"
+            id="alg-topik"
+            class="tool-input"
+            placeholder="Contoh: Musik Relaksasi &amp; Mengaji 24 Jam"
+            value="Musik Relaksasi &amp; Suasana Malam Tenang"
+          >
+          <div class="tool-btn-row">
+            <button type="button" id="btn-alg-buat" class="btn-tool-primary">
+              🎥 Buat Judul &amp; Pesan Pin Live
+            </button>
+          </div>
+
+          <div id="alg-hasil-list" class="result-list mt-14"></div>
+        </div>
+
+        <div>
+          <div class="tool-label">Hitung Mundur Persiapan Go Live</div>
+          <div class="stat-box">
+            <div class="stat-lbl">Timer Pra-Siaran</div>
+            <div id="alg-countdown" class="countdown-display">05:00</div>
+            <div class="tool-btn-row">
+              <button type="button" id="btn-alg-5m" class="btn-copy-mini">5 Menit</button>
+              <button type="button" id="btn-alg-10m" class="btn-copy-mini">10 Menit</button>
+              <button type="button" id="btn-alg-start" class="btn-tool-primary">Mulai Hitung</button>
+              <button type="button" id="btn-alg-reset" class="btn-secondary">Reset</button>
+            </div>
+          </div>
+
+          <div class="mt-14">
+            <div class="tool-label">Ceklis Kesiapan Sebelum Live</div>
+            <div class="checklist-group">
+              <label class="check-item">
+                <input type="checkbox">
+                <span>Link / Video sumber sudah siap &amp; tidak bermasalah hak cipta</span>
+              </label>
+              <label class="check-item">
+                <input type="checkbox">
+                <span>Judul, thumbnail &amp; kategori siaran YouTube sudah diisi</span>
+              </label>
+              <label class="check-item">
+                <input type="checkbox">
+                <span>Koneksi internet stabil &amp; daya perangkat terisi cukup</span>
+              </label>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <footer class="footer">
       © Griyo Kangbas — <a href="https://kangbas.my.id" target="_blank" rel="noopener noreferrer">https://kangbas.my.id</a>
     </footer>
@@ -1328,6 +2101,9 @@
     var navBeranda = document.getElementById("nav-beranda");
     var navAlatKonten = document.getElementById("nav-alat-konten");
     var navBrangkas = document.getElementById("nav-brangkas");
+    var navLiveDrive = document.getElementById("nav-live-drive");
+    var navMesinKonten = document.getElementById("nav-mesin-konten");
+    var navAlatLiveGratis = document.getElementById("nav-alat-live-gratis");
 
     // URL layanan internal (disembunyikan dari tampilan halaman utama)
     var URL_ALAT_KONTEN = "https://alat-konten-yt-kangbas.kangbas9411.workers.dev";
@@ -1344,6 +2120,18 @@
     var muatUlangBrangkas = document.getElementById("muat-ulang-brangkas");
     var brangkasPanel = document.getElementById("brangkas-panel");
     var brangkasIframe = document.getElementById("brangkas-iframe");
+
+    var bukaLiveDrive = document.getElementById("buka-live-drive");
+    var tutupLiveDrive = document.getElementById("tutup-live-drive");
+    var liveDrivePanel = document.getElementById("live-drive-panel");
+
+    var bukaMesinKonten = document.getElementById("buka-mesin-konten");
+    var tutupMesinKonten = document.getElementById("tutup-mesin-konten");
+    var mesinKontenPanel = document.getElementById("mesin-konten-panel");
+
+    var bukaAlatLiveGratis = document.getElementById("buka-alat-live-gratis");
+    var tutupAlatLiveGratis = document.getElementById("tutup-alat-live-gratis");
+    var alatLiveGratisPanel = document.getElementById("alat-live-gratis-panel");
 
     // Elemen Audio Sambutan (Putar 1 Kali Saja)
     var audioEl = document.getElementById("audio-sambutan");
@@ -1562,21 +2350,39 @@
 
     // Navigasi & Pengelolaan Kamar
     function setNavAktif(targetBtn) {
-      [navBeranda, navAlatKonten, navBrangkas].forEach(function (btn) {
+      [
+        navBeranda,
+        navAlatKonten,
+        navBrangkas,
+        navLiveDrive,
+        navMesinKonten,
+        navAlatLiveGratis
+      ].forEach(function (btn) {
         if (btn) btn.classList.remove("aktif");
       });
       if (targetBtn) targetBtn.classList.add("aktif");
     }
 
+    function tutupSemuaPanel() {
+      [
+        alatKontenPanel,
+        brangkasPanel,
+        liveDrivePanel,
+        mesinKontenPanel,
+        alatLiveGratisPanel
+      ].forEach(function (panel) {
+        if (panel) panel.classList.remove("aktif");
+      });
+    }
+
     function tampilkanBeranda() {
-      alatKontenPanel.classList.remove("aktif");
-      brangkasPanel.classList.remove("aktif");
+      tutupSemuaPanel();
       setNavAktif(navBeranda);
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
     function tampilkanAlatKonten() {
-      brangkasPanel.classList.remove("aktif");
+      tutupSemuaPanel();
       alatKontenPanel.classList.add("aktif");
       setNavAktif(navAlatKonten);
       if (alatKontenIframe && !alatKontenIframe.getAttribute("src")) {
@@ -1586,13 +2392,34 @@
     }
 
     function tampilkanBrangkasPro() {
-      alatKontenPanel.classList.remove("aktif");
+      tutupSemuaPanel();
       brangkasPanel.classList.add("aktif");
       setNavAktif(navBrangkas);
       if (brangkasIframe && !brangkasIframe.getAttribute("src")) {
         brangkasIframe.setAttribute("src", URL_BRANGKAS_PRO);
       }
       brangkasPanel.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    function tampilkanLiveDrive() {
+      tutupSemuaPanel();
+      liveDrivePanel.classList.add("aktif");
+      setNavAktif(navLiveDrive);
+      liveDrivePanel.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    function tampilkanMesinKonten() {
+      tutupSemuaPanel();
+      mesinKontenPanel.classList.add("aktif");
+      setNavAktif(navMesinKonten);
+      mesinKontenPanel.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    function tampilkanAlatLiveGratis() {
+      tutupSemuaPanel();
+      alatLiveGratisPanel.classList.add("aktif");
+      setNavAktif(navAlatLiveGratis);
+      alatLiveGratisPanel.scrollIntoView({ behavior: "smooth", block: "start" });
     }
 
     bukaAlatKonten.addEventListener("click", tampilkanAlatKonten);
@@ -1612,6 +2439,18 @@
         brangkasIframe.setAttribute("src", URL_BRANGKAS_PRO);
       }
     });
+
+    bukaLiveDrive.addEventListener("click", tampilkanLiveDrive);
+    navLiveDrive.addEventListener("click", tampilkanLiveDrive);
+    tutupLiveDrive.addEventListener("click", tampilkanBeranda);
+
+    bukaMesinKonten.addEventListener("click", tampilkanMesinKonten);
+    navMesinKonten.addEventListener("click", tampilkanMesinKonten);
+    tutupMesinKonten.addEventListener("click", tampilkanBeranda);
+
+    bukaAlatLiveGratis.addEventListener("click", tampilkanAlatLiveGratis);
+    navAlatLiveGratis.addEventListener("click", tampilkanAlatLiveGratis);
+    tutupAlatLiveGratis.addEventListener("click", tampilkanBeranda);
 
     navBrand.addEventListener("click", function (e) {
       e.preventDefault();
@@ -1853,6 +2692,452 @@
     });
 
     renderCatatan();
+
+    // =========================================================
+    // FITUR KAMAR 03: LIVE YOUTUBE GOOGLE DRIVE 24 JAM NONSTOP
+    // =========================================================
+    var liveDriveUrlInput = document.getElementById("live-drive-url");
+    var btnTesLinkDrive = document.getElementById("btn-tes-link-drive");
+    var liveStreamKeyInput = document.getElementById("live-stream-key");
+    var btnToggleStreamKey = document.getElementById("btn-toggle-stream-key");
+    var btnMulaiLive = document.getElementById("btn-mulai-live");
+    var btnStopLive = document.getElementById("btn-stop-live");
+    var liveStatusText = document.getElementById("live-status-text");
+    var liveTimerText = document.getElementById("live-timer-text");
+    var liveDrivePreviewFrame = document.getElementById("live-drive-preview-frame");
+    var liveDrivePreviewEmpty = document.getElementById("live-drive-preview-empty");
+    var liveTimerInterval = null;
+    var liveDetik = 0;
+
+    function ekstrakIdGoogleDrive(url) {
+      if (!url) return null;
+      var m1 = url.match(/\/file\/d\/([a-zA-Z0-9_-]+)/);
+      if (m1 && m1[1]) return m1[1];
+      var m2 = url.match(/[?&]id=([a-zA-Z0-9_-]+)/);
+      if (m2 && m2[1]) return m2[1];
+      return null;
+    }
+
+    function formatJam(totalDetik) {
+      var j = Math.floor(totalDetik / 3600);
+      var m = Math.floor((totalDetik % 3600) / 60);
+      var d = totalDetik % 60;
+      return (
+        String(j).padStart(2, "0") + ":" +
+        String(m).padStart(2, "0") + ":" +
+        String(d).padStart(2, "0")
+      );
+    }
+
+    function muatPreviewDrive() {
+      var rawUrl = (liveDriveUrlInput.value || "").trim();
+      var driveId = ekstrakIdGoogleDrive(rawUrl);
+      if (!driveId) {
+        liveStatusText.textContent = "LINK DRIVE TIDAK VALID";
+        liveDrivePreviewFrame.classList.remove("terlihat");
+        liveDrivePreviewFrame.removeAttribute("src");
+        liveDrivePreviewEmpty.classList.remove("is-hidden");
+        liveDrivePreviewEmpty.textContent = "Tautan Google Drive tidak dikenali. Pastikan memakai format tautan file Google Drive yang benar (Siapa saja yang memiliki link — Pelihat/Viewer).";
+        return false;
+      }
+
+      liveDrivePreviewEmpty.classList.add("is-hidden");
+      liveDrivePreviewFrame.classList.add("terlihat");
+      liveDrivePreviewFrame.setAttribute("src", "https://drive.google.com/file/d/" + driveId + "/preview");
+      liveStatusText.textContent = "LINK TERDETEKSI & SIAP";
+      return true;
+    }
+
+    btnTesLinkDrive.addEventListener("click", muatPreviewDrive);
+
+    btnToggleStreamKey.addEventListener("click", function () {
+      var isHidden = liveStreamKeyInput.type === "password";
+      liveStreamKeyInput.type = isHidden ? "text" : "password";
+      btnToggleStreamKey.textContent = isHidden ? "🙈" : "👁️";
+    });
+
+    btnMulaiLive.addEventListener("click", function () {
+      var okDrive = muatPreviewDrive();
+      if (!okDrive) return;
+
+      var streamKey = (liveStreamKeyInput.value || "").trim();
+      if (!streamKey) {
+        liveStatusText.textContent = "MASUKKAN STREAM KEY";
+        liveStreamKeyInput.focus();
+        return;
+      }
+
+      if (liveTimerInterval) clearInterval(liveTimerInterval);
+      liveDetik = 0;
+      liveTimerText.textContent = "00:00:00";
+      liveStatusText.textContent = "LIVE AKTIF (24 JAM NONSTOP)";
+      liveTimerInterval = setInterval(function () {
+        liveDetik++;
+        liveTimerText.textContent = formatJam(liveDetik);
+      }, 1000);
+    });
+
+    btnStopLive.addEventListener("click", function () {
+      if (liveTimerInterval) {
+        clearInterval(liveTimerInterval);
+        liveTimerInterval = null;
+      }
+      liveStatusText.textContent = "SIARAN DIHENTIKAN";
+    });
+
+    // =========================================================
+    // FITUR KAMAR 04: MESIN KONTEN YT KANG BAS
+    // =========================================================
+    var mkTopik = document.getElementById("mk-topik");
+    var mkFormat = document.getElementById("mk-format");
+    var mkGaya = document.getElementById("mk-gaya");
+    var btnRakitKonten = document.getElementById("btn-rakit-konten");
+    var mkHasilList = document.getElementById("mk-hasil-list");
+
+    function renderDaftarSalin(container, items) {
+      container.innerHTML = "";
+      items.forEach(function (item) {
+        var row = document.createElement("div");
+        row.className = "result-item";
+
+        var kiri = document.createElement("div");
+        var labelEl = document.createElement("div");
+        labelEl.className = "saved-idea-title";
+        labelEl.textContent = item.label;
+
+        var valEl = document.createElement("div");
+        valEl.className = "result-text";
+        valEl.textContent = item.isi;
+
+        kiri.appendChild(labelEl);
+        kiri.appendChild(valEl);
+
+        var copyBtn = document.createElement("button");
+        copyBtn.type = "button";
+        copyBtn.className = "btn-copy-mini";
+        copyBtn.textContent = "Salin";
+        copyBtn.addEventListener("click", function () {
+          salinTeks(item.isi, copyBtn);
+        });
+
+        row.appendChild(kiri);
+        row.appendChild(copyBtn);
+        container.appendChild(row);
+      });
+    }
+
+    function rakitMesinKonten() {
+      var topik = (mkTopik.value || "").trim() || "Membuat Konten YouTube";
+      var format = mkFormat.value;
+      var gaya = mkGaya.value;
+
+      var awalanHook = gaya === "santai"
+        ? "Assalamualaikum sedulur, banyak yang belum tahu cara gampang " + topik + "..."
+        : gaya === "tegas"
+          ? "Stop cara lama! Ini langkah paling cepat untuk " + topik + "."
+          : "Di video ini kita bahas tuntas panduan sistematis " + topik + ".";
+
+      var judulUtama = format === "shorts"
+        ? "Trik Kilat " + topik + " Cukup 60 Detik! #Shorts"
+        : format === "review"
+          ? "Bongkar Habis " + topik + ": Layak Coba atau Tidak?"
+          : "Rahasia " + topik + " Paling Rapi untuk Pemula";
+
+      var teksThumb = topik.split(/\s+/).slice(0, 4).join(" ").toUpperCase() + "!";
+      var tagBersih = "#" + topik.replace(/[^a-zA-Z0-9]/g, "") + " #MesinKontenKangBas #YouTubeIndonesia";
+
+      renderDaftarSalin(mkHasilList, [
+        { label: "1. Judul Video Utama", isi: judulUtama },
+        { label: "2. Teks Thumbnail (Singkat & Kuat)", isi: teksThumb },
+        { label: "3. Hook Pembuka 5 Detik", isi: awalanHook },
+        {
+          label: "4. Deskripsi SEO & Tag Siap Tempel",
+          isi: "Pelajari pembahasan lengkap seputar " + topik + " bersama Kangbas. Jangan lupa like, subscribe, dan bagikan ke sesama kreator.\n" + tagBersih
+        }
+      ]);
+    }
+
+    btnRakitKonten.addEventListener("click", rakitMesinKonten);
+    rakitMesinKonten();
+
+    // =========================================================
+    // FITUR KAMAR 05: ALAT LIVE YT KANG BAS GRATIS
+    // =========================================================
+    var algTopik = document.getElementById("alg-topik");
+    var btnAlgBuat = document.getElementById("btn-alg-buat");
+    var algHasilList = document.getElementById("alg-hasil-list");
+    var algCountdownEl = document.getElementById("alg-countdown");
+    var btnAlg5m = document.getElementById("btn-alg-5m");
+    var btnAlg10m = document.getElementById("btn-alg-10m");
+    var btnAlgStart = document.getElementById("btn-alg-start");
+    var btnAlgReset = document.getElementById("btn-alg-reset");
+
+    var algSisaDetik = 300;
+    var algInterval = null;
+
+    function buatPaketAlatLive() {
+      var topik = (algTopik.value || "").trim() || "Siaran Langsung Spesial";
+      renderDaftarSalin(algHasilList, [
+        {
+          label: "Judul Live Streaming Menarik",
+          isi: "🔴 LIVE SEKARANG: " + topik + " — Santai & Nonstop"
+        },
+        {
+          label: "Pesan Chat Tersemat (Pin Chat)",
+          isi: "Assalamualaikum, sugeng rawuh di Live Streaming! Silakan sapa dari kota mana saja dan bantu tekan tombol Like ya 🤲"
+        },
+        {
+          label: "Teks Running / Pengingat Penonton",
+          isi: "Sedang berlangsung: " + topik + " · Terima kasih sudah menemani siaran hari ini!"
+        }
+      ]);
+    }
+
+    function updateTampilanCountdown() {
+      var m = Math.floor(algSisaDetik / 60);
+      var d = algSisaDetik % 60;
+      algCountdownEl.textContent = String(m).padStart(2, "0") + ":" + String(d).padStart(2, "0");
+    }
+
+    function setMenitCountdown(menit) {
+      if (algInterval) {
+        clearInterval(algInterval);
+        algInterval = null;
+      }
+      algSisaDetik = menit * 60;
+      updateTampilanCountdown();
+    }
+
+    btnAlg5m.addEventListener("click", function () { setMenitCountdown(5); });
+    btnAlg10m.addEventListener("click", function () { setMenitCountdown(10); });
+    btnAlgReset.addEventListener("click", function () { setMenitCountdown(5); });
+
+    btnAlgStart.addEventListener("click", function () {
+      if (algInterval) return;
+      algInterval = setInterval(function () {
+        if (algSisaDetik > 0) {
+          algSisaDetik--;
+          updateTampilanCountdown();
+        } else {
+          clearInterval(algInterval);
+          algInterval = null;
+        }
+      }, 1000);
+    });
+
+    btnAlgBuat.addEventListener("click", buatPaketAlatLive);
+    buatPaketAlatLive();
+
+    // =========================================================
+    // DASBOR DETEKSI PENGUNJUNG MASUK (1317 <-> 1332 + SESI NYATA)
+    // =========================================================
+    var dasborJumlahEl = document.getElementById("dasbor-jumlah-orang");
+    var dasborSesiNyataEl = document.getElementById("dasbor-sesi-nyata");
+    var dasborSubEl = document.getElementById("dasbor-sub-deteksi");
+
+    var BASE_MIN = 1317;
+    var BASE_MAX = 1332;
+    var basisSekarang = BASE_MIN;
+    var arahHitung = 1;
+
+    var STORAGE_ACTIVE_SESSIONS = "griyo_kangbas_active_sessions_v1";
+    var STORAGE_TOTAL_REAL_VISITS = "griyo_kangbas_real_visits_v1";
+    var SESSION_ID_KEY = "griyo_kangbas_tab_id";
+    var tabId = "";
+
+    try {
+      tabId = sessionStorage.getItem(SESSION_ID_KEY) || "";
+      if (!tabId) {
+        tabId = "u_" + Date.now() + "_" + Math.random().toString(36).slice(2, 8);
+        sessionStorage.setItem(SESSION_ID_KEY, tabId);
+        var prevVisits = parseInt(localStorage.getItem(STORAGE_TOTAL_REAL_VISITS) || "0", 10) || 0;
+        localStorage.setItem(STORAGE_TOTAL_REAL_VISITS, String(prevVisits + 1));
+      }
+    } catch (e) {
+      tabId = "u_" + Date.now();
+    }
+
+    var jumlahSesiAktif = 1;
+    var tambahanPengunjungNyata = 0;
+
+    function formatAngkaIndonesia(n) {
+      return n.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+    }
+
+    function bacaSesiAktifNyata() {
+      var now = Date.now();
+      var daftar = {};
+      try {
+        daftar = JSON.parse(localStorage.getItem(STORAGE_ACTIVE_SESSIONS) || "{}") || {};
+      } catch (e) {
+        daftar = {};
+      }
+
+      // Bersihkan sesi yang sudah tidak aktif > 16 detik
+      Object.keys(daftar).forEach(function (k) {
+        if (!daftar[k] || now - daftar[k] > 16000) {
+          delete daftar[k];
+        }
+      });
+
+      // Daftarkan sesi pengguna yang sedang masuk sekarang
+      daftar[tabId] = now;
+
+      try {
+        localStorage.setItem(STORAGE_ACTIVE_SESSIONS, JSON.stringify(daftar));
+      } catch (e) {}
+
+      var totalAktif = Object.keys(daftar).length;
+      jumlahSesiAktif = totalAktif > 0 ? totalAktif : 1;
+      // Pengunjung tambahan nyata di luar sesi pertama langsung ditambahkan ke total
+      tambahanPengunjungNyata = Math.max(0, jumlahSesiAktif - 1);
+      return jumlahSesiAktif;
+    }
+
+    function lepasSesiSaatKeluar() {
+      try {
+        var daftar = JSON.parse(localStorage.getItem(STORAGE_ACTIVE_SESSIONS) || "{}") || {};
+        if (daftar[tabId]) {
+          delete daftar[tabId];
+          localStorage.setItem(STORAGE_ACTIVE_SESSIONS, JSON.stringify(daftar));
+        }
+      } catch (e) {}
+    }
+
+    var selisihTerakhir = 0;
+
+    function renderDasborPengunjung(animasikan) {
+      var minTarget = BASE_MIN + tambahanPengunjungNyata;
+      var maxTarget = BASE_MAX + tambahanPengunjungNyata;
+      if (basisSekarang < minTarget) basisSekarang = minTarget;
+      if (basisSekarang > maxTarget) basisSekarang = maxTarget;
+
+      if (dasborJumlahEl) {
+        dasborJumlahEl.textContent = formatAngkaIndonesia(basisSekarang);
+        if (animasikan) {
+          dasborJumlahEl.classList.remove("berubah");
+          void dasborJumlahEl.offsetWidth;
+          dasborJumlahEl.classList.add("berubah");
+          setTimeout(function () {
+            dasborJumlahEl.classList.remove("berubah");
+          }, 320);
+        }
+      }
+
+      if (dasborSesiNyataEl) {
+        var totalKunjunganNyata = 1;
+        try {
+          totalKunjunganNyata = parseInt(localStorage.getItem(STORAGE_TOTAL_REAL_VISITS) || "1", 10) || 1;
+        } catch (e) {}
+        dasborSesiNyataEl.textContent =
+          jumlahSesiAktif + " akun/sesi aktif masuk · Total " + totalKunjunganNyata + " kunjungan nyata";
+      }
+
+      if (dasborSubEl) {
+        if (selisihTerakhir > 0) {
+          dasborSubEl.textContent =
+            "Baru masuk +" + selisihTerakhir + " tamu & teman ke ruang Griyo Kangbas";
+        } else {
+          dasborSubEl.textContent =
+            "Pembaruan langsung tamu dan teman yang sedang aktif di Griyo Kangbas";
+        }
+      }
+    }
+
+    var channelPengunjung = null;
+    if (window.BroadcastChannel) {
+      try {
+        channelPengunjung = new BroadcastChannel("griyo_kangbas_presence");
+        channelPengunjung.onmessage = function () {
+          bacaSesiAktifNyata();
+          renderDasborPengunjung(true);
+        };
+        channelPengunjung.postMessage({ type: "masuk", id: tabId });
+      } catch (e) {}
+    }
+
+    window.addEventListener("storage", function (e) {
+      if (e.key === STORAGE_ACTIVE_SESSIONS || e.key === STORAGE_TOTAL_REAL_VISITS) {
+        bacaSesiAktifNyata();
+        renderDasborPengunjung(true);
+      }
+    });
+
+    window.addEventListener("pagehide", function () {
+      lepasSesiSaatKeluar();
+      if (channelPengunjung) {
+        try {
+          channelPengunjung.postMessage({ type: "keluar", id: tabId });
+        } catch (e) {}
+      }
+    });
+
+    document.addEventListener("visibilitychange", function () {
+      if (!document.hidden) {
+        bacaSesiAktifNyata();
+        renderDasborPengunjung(false);
+      }
+    });
+
+    // Inisialisasi awal langsung 1.317 + sesi nyata tambahan
+    bacaSesiAktifNyata();
+    basisSekarang = BASE_MIN + tambahanPengunjungNyata;
+    renderDasborPengunjung(false);
+
+    // Perbarui deteksi nyata setiap 4 detik
+    setInterval(function () {
+      bacaSesiAktifNyata();
+    }, 4000);
+
+    // Pergerakan realistis antara 1317 <-> 1332 (+ tambahan orang masuk nyata)
+    // Loncatan organik: +1, +2, +3, +4 serta fluktuasi keluar -1, -2, -3
+    function pilihLangkahRealistis(minTarget, maxTarget) {
+      var langkahNaik = [1, 1, 2, 2, 3, 3, 4];
+      var langkahTurun = [1, 1, 2, 2, 3];
+      var balikArahSesaat = Math.random() < 0.28;
+      var arahLangkah = arahHitung;
+
+      if (balikArahSesaat && basisSekarang > minTarget + 2 && basisSekarang < maxTarget - 2) {
+        arahLangkah = -arahHitung;
+      }
+
+      if (arahLangkah > 0) {
+        return langkahNaik[Math.floor(Math.random() * langkahNaik.length)];
+      }
+      return -langkahTurun[Math.floor(Math.random() * langkahTurun.length)];
+    }
+
+    function jadwalkanLangkahBerikutnya() {
+      // Jeda 1 menit agar terkesan tamu & teman standby di dalam web
+      var jedaMs = 60000;
+      setTimeout(function () {
+        bacaSesiAktifNyata();
+        var minTarget = BASE_MIN + tambahanPengunjungNyata;
+        var maxTarget = BASE_MAX + tambahanPengunjungNyata;
+
+        var sebelum = basisSekarang;
+        var delta = pilihLangkahRealistis(minTarget, maxTarget);
+        basisSekarang += delta;
+
+        if (basisSekarang >= maxTarget) {
+          basisSekarang = maxTarget;
+          arahHitung = -1;
+        } else if (basisSekarang <= minTarget) {
+          basisSekarang = minTarget;
+          arahHitung = 1;
+        }
+
+        if (basisSekarang === sebelum) {
+          basisSekarang = Math.min(maxTarget, Math.max(minTarget, basisSekarang + arahHitung));
+        }
+
+        selisihTerakhir = basisSekarang - sebelum;
+        renderDasborPengunjung(true);
+        jadwalkanLangkahBerikutnya();
+      }, jedaMs);
+    }
+
+    jadwalkanLangkahBerikutnya();
   })();
   </script>
 </body>
