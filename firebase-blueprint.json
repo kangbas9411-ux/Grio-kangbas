@@ -1,0 +1,61 @@
+{
+  "entities": {
+    "Comment": {
+      "title": "Comment",
+      "description": "Public visitor comment posted below the room grid on Alat Konten Gratis Kangbas.",
+      "type": "object",
+      "properties": {
+        "authorId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the comment author.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "authorName": {
+          "type": "string",
+          "description": "Public display name shown alongside the comment.",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "roomTag": {
+          "type": "string",
+          "description": "Topic or room label selected by the commenter.",
+          "enum": ["Umum", "Kamar 01", "Kamar 02", "Kamar 03", "Kamar 04", "Kamar 05"],
+          "minLength": 4,
+          "maxLength": 12
+        },
+        "message": {
+          "type": "string",
+          "description": "Plain-text body of the comment.",
+          "minLength": 2,
+          "maxLength": 600
+        },
+        "status": {
+          "type": "string",
+          "description": "Visibility status of the comment.",
+          "enum": ["published"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server-assigned timestamp when the comment was created."
+        }
+      },
+      "required": [
+        "authorId",
+        "authorName",
+        "roomTag",
+        "message",
+        "status",
+        "createdAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/comments/{commentId}": {
+      "schema": { "$ref": "#/entities/Comment" },
+      "description": "Publicly readable visitor comments with authenticated author creation and author/admin deletion."
+    }
+  }
+}

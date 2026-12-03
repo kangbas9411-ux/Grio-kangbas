@@ -1,0 +1,63 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null && request.auth.token.email_verified == true;
+    }
+
+    function isAdmin() {
+      return isSignedIn() && (
+        request.auth.token.email == 'niladonat2@gmail.com' ||
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+      );
+    }
+
+    function isValidComment(data) {
+      return data.keys().hasAll(['authorId', 'authorName', 'roomTag', 'message', 'status', 'createdAt']) &&
+        data.keys().hasOnly(['authorId', 'authorName', 'roomTag', 'message', 'status', 'createdAt']) &&
+        isValidId(data.authorId) &&
+        data.authorId == request.auth.uid &&
+        data.authorName is string &&
+        data.authorName.size() >= 1 &&
+        data.authorName.size() <= 60 &&
+        data.roomTag is string &&
+        data.roomTag.size() >= 4 &&
+        data.roomTag.size() <= 12 &&
+        data.roomTag in ['Umum', 'Kamar 01', 'Kamar 02', 'Kamar 03', 'Kamar 04', 'Kamar 05'] &&
+        data.message is string &&
+        data.message.size() >= 2 &&
+        data.message.size() <= 600 &&
+        data.status is string &&
+        data.status == 'published' &&
+        data.createdAt == request.time;
+    }
+
+    match /comments/{commentId} {
+      allow get: if isValidId(commentId) && existing().status == 'published';
+      allow list: if existing().status == 'published';
+      allow create: if isSignedIn() && isValidId(commentId) && isValidComment(incoming());
+      allow update: if false;
+      allow delete: if isSignedIn() && isValidId(commentId) && (
+        existing().authorId == request.auth.uid || isAdmin()
+      );
+    }
+  }
+}
