@@ -58,7 +58,8 @@
           "Brankas penyimpanan digital dan brankas online aman untuk file, catatan pribadi, foto, dan video",
           "Alat live streaming YouTube 24 jam nonstop lewat link Google Drive dari HP Android, PC, dan laptop",
           "Alat riset konten YouTube dan generator judul klik-tinggi, hook pembuka, teks thumbnail, dan deskripsi SEO",
-          "Alat persiapan live streaming YouTube gratis dengan generator judul live, pesan pin-chat, dan timer"
+          "Alat persiapan live streaming YouTube gratis dengan generator judul live, pesan pin-chat, dan timer",
+          "Kusus Konten Ngaji — ruang kerja dan mesin alat konten ngaji serta dakwah YouTube Kangbas"
         ],
         "offers": {
           "@type": "Offer",
@@ -221,7 +222,7 @@
       align-items: center;
       gap: 10px;
       font-family: "Plus Jakarta Sans", system-ui, sans-serif;
-      font-size: 18px;
+      font-size: 16px;
       font-weight: 800;
       letter-spacing: -0.02em;
       color: var(--text-primary);
@@ -245,13 +246,13 @@
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 24px;
+      gap: 16px;
     }
 
     .nav-link {
       color: var(--text-secondary);
       text-decoration: none;
-      font-size: 14px;
+      font-size: 13.5px;
       font-weight: 500;
       white-space: nowrap;
       flex-shrink: 0;
@@ -425,7 +426,7 @@
     }
 
     .card {
-      grid-column: span 2;
+      grid-column: span 3;
       position: relative;
       background: var(--surface-card);
       border: 1px solid var(--border-subtle);
@@ -498,6 +499,12 @@
         radial-gradient(circle at top right, rgba(6, 182, 212, 0.16), transparent 55%);
     }
 
+    .card.card-ngaji::before {
+      background:
+        linear-gradient(180deg, rgba(6, 16, 22, 0.70) 0%, rgba(7, 15, 24, 0.50) 46%, rgba(4, 10, 18, 0.92) 100%),
+        radial-gradient(circle at top right, rgba(16, 185, 129, 0.16), transparent 55%);
+    }
+
     .card:hover {
       transform: translateY(-4px);
       border-color: rgba(96, 165, 250, 0.45);
@@ -518,6 +525,10 @@
 
     .card.card-live-gratis:hover {
       border-color: rgba(34, 211, 238, 0.48);
+    }
+
+    .card.card-ngaji:hover {
+      border-color: rgba(245, 158, 11, 0.48);
     }
 
     .card-top {
@@ -564,6 +575,11 @@
     .card-live-gratis .card-icon-wrap {
       background: rgba(8, 145, 178, 0.18);
       border-color: rgba(34, 211, 238, 0.34);
+    }
+
+    .card-ngaji .card-icon-wrap {
+      background: rgba(16, 185, 129, 0.18);
+      border-color: rgba(251, 191, 36, 0.36);
     }
 
     .card-room-num {
@@ -678,6 +694,16 @@
       box-shadow: 0 12px 28px rgba(8, 145, 178, 0.44);
     }
 
+    .btn-ngaji {
+      border-color: rgba(251, 191, 36, 0.30);
+      background: linear-gradient(135deg, #0d9488 0%, #0f766e 100%);
+      box-shadow: 0 8px 22px rgba(13, 148, 136, 0.30);
+    }
+
+    .btn-ngaji:hover {
+      box-shadow: 0 12px 28px rgba(13, 148, 136, 0.46);
+    }
+
     .link-info {
       margin-top: 12px;
       font-size: 12px;
@@ -723,6 +749,10 @@
 
     .ruang-panel.panel-live-gratis {
       border-color: rgba(34, 211, 238, 0.36);
+    }
+
+    .ruang-panel.panel-ngaji {
+      border-color: rgba(45, 212, 191, 0.36);
     }
 
     .ruang-panel.aktif {
@@ -1527,6 +1557,12 @@
     }
 
     /* Responsive Breakpoints */
+    @media (max-width: 1080px) {
+      .nav-links {
+        display: none;
+      }
+    }
+
     @media (max-width: 980px) {
       .grid-kamar {
         grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1535,10 +1571,6 @@
       .card,
       .card.card-featured {
         grid-column: span 1;
-      }
-
-      .nav-links {
-        display: none;
       }
     }
 
@@ -1649,6 +1681,7 @@
         <button type="button" class="nav-link" id="nav-live-drive">Live Drive 24J</button>
         <button type="button" class="nav-link" id="nav-mesin-konten">Mesin Konten</button>
         <button type="button" class="nav-link" id="nav-alat-live-gratis">Alat Live Gratis</button>
+        <button type="button" class="nav-link" id="nav-konten-ngaji">Konten Ngaji</button>
       </nav>
     </div>
   </header>
@@ -1832,6 +1865,35 @@
         <div class="card-bottom">
           <button type="button" id="buka-alat-live-gratis" class="btn btn-cyan">
             BUKA ALAT LIVE GRATIS →
+          </button>
+        </div>
+      </section>
+
+      <!-- KAMAR KEENAM -->
+      <section class="card card-ngaji" aria-labelledby="judul-kamar-6">
+        <img
+          src="/src/assets/images/konten_ngaji_bg_1796314492376.jpg"
+          alt="Kusus Konten Ngaji Kangbas — Alat Konten Ngaji dan Dakwah YouTube"
+          class="card-bg-img"
+          referrerpolicy="no-referrer"
+        >
+        <div class="card-top">
+          <div class="card-header-row">
+            <div class="card-icon-wrap" aria-hidden="true">📖</div>
+            <div class="card-room-num">Kamar 06</div>
+          </div>
+          <h2 id="judul-kamar-6" class="card-title">
+            📖 KUSUS KONTEN NGAJI
+          </h2>
+          <div class="card-author">BY KANGBAS · KHUSUS KONTEN NGAJI</div>
+          <p class="card-desc">
+            Ruang kerja khusus pembuat konten ngaji, murottal, dan dakwah YouTube.
+            Siapkan materi, konsep video, serta alat konten ngaji dengan lebih praktis.
+          </p>
+        </div>
+        <div class="card-bottom">
+          <button type="button" id="buka-konten-ngaji" class="btn btn-ngaji">
+            BUKA KUSUS KONTEN NGAJI →
           </button>
         </div>
       </section>
@@ -2267,6 +2329,36 @@
       </div>
     </section>
 
+    <!-- PANEL KAMAR KEENAM: KUSUS KONTEN NGAJI -->
+    <section id="konten-ngaji-panel" class="ruang-panel panel-webview panel-ngaji" aria-live="polite" aria-labelledby="panel-judul-6">
+      <div class="panel-topbar">
+        <div>
+          <h2 id="panel-judul-6" class="ruang-title">📖 KUSUS KONTEN NGAJI</h2>
+          <div class="panel-submeta">
+            BY KANGBAS · KHUSUS KONTEN NGAJI
+          </div>
+        </div>
+        <div class="panel-actions">
+          <button type="button" class="btn-secondary" id="muat-ulang-konten-ngaji">
+            ↻ Muat Ulang
+          </button>
+          <button type="button" class="btn-secondary" id="tutup-konten-ngaji">
+            ← Kembali ke Beranda
+          </button>
+        </div>
+      </div>
+
+      <div class="drive-frame-wrap">
+        <iframe
+          id="konten-ngaji-iframe"
+          class="drive-frame"
+          title="Kusus Konten Ngaji"
+          loading="lazy"
+          allow="clipboard-read; clipboard-write; fullscreen">
+        </iframe>
+      </div>
+    </section>
+
     <footer class="footer">
       © Alat Konten Gratis Kangbas — <a href="https://kangbas.my.id" target="_blank" rel="noopener noreferrer">https://kangbas.my.id</a>
     </footer>
@@ -2323,10 +2415,12 @@
     var navLiveDrive = document.getElementById("nav-live-drive");
     var navMesinKonten = document.getElementById("nav-mesin-konten");
     var navAlatLiveGratis = document.getElementById("nav-alat-live-gratis");
+    var navKontenNgaji = document.getElementById("nav-konten-ngaji");
 
     // URL layanan internal (disembunyikan dari tampilan halaman utama)
     var URL_ALAT_KONTEN = "https://alat-konten-yt-kangbas.kangbas9411.workers.dev";
     var URL_BRANGKAS_PRO = "https://berangkas-drive.kangbas9411.workers.dev";
+    var URL_KONTEN_NGAJI = "https://mesin-yt-kangbas.kangbas9411.workers.dev";
 
     var bukaAlatKonten = document.getElementById("buka-alat-konten");
     var tutupAlatKonten = document.getElementById("tutup-alat-konten");
@@ -2351,6 +2445,12 @@
     var bukaAlatLiveGratis = document.getElementById("buka-alat-live-gratis");
     var tutupAlatLiveGratis = document.getElementById("tutup-alat-live-gratis");
     var alatLiveGratisPanel = document.getElementById("alat-live-gratis-panel");
+
+    var bukaKontenNgaji = document.getElementById("buka-konten-ngaji");
+    var tutupKontenNgaji = document.getElementById("tutup-konten-ngaji");
+    var muatUlangKontenNgaji = document.getElementById("muat-ulang-konten-ngaji");
+    var kontenNgajiPanel = document.getElementById("konten-ngaji-panel");
+    var kontenNgajiIframe = document.getElementById("konten-ngaji-iframe");
 
     // Elemen Audio Sambutan (Putar 1 Kali Saja)
     var audioEl = document.getElementById("audio-sambutan");
@@ -2575,7 +2675,8 @@
         navBrangkas,
         navLiveDrive,
         navMesinKonten,
-        navAlatLiveGratis
+        navAlatLiveGratis,
+        navKontenNgaji
       ].forEach(function (btn) {
         if (btn) btn.classList.remove("aktif");
       });
@@ -2592,7 +2693,8 @@
         brangkasPanel,
         liveDrivePanel,
         mesinKontenPanel,
-        alatLiveGratisPanel
+        alatLiveGratisPanel,
+        kontenNgajiPanel
       ].forEach(function (panel) {
         if (panel) panel.classList.remove("aktif");
       });
@@ -2643,6 +2745,13 @@
       masukModeKamar(alatLiveGratisPanel, navAlatLiveGratis);
     }
 
+    function tampilkanKontenNgaji() {
+      masukModeKamar(kontenNgajiPanel, navKontenNgaji);
+      if (kontenNgajiIframe && !kontenNgajiIframe.getAttribute("src")) {
+        kontenNgajiIframe.setAttribute("src", URL_KONTEN_NGAJI);
+      }
+    }
+
     bukaAlatKonten.addEventListener("click", tampilkanAlatKonten);
     navAlatKonten.addEventListener("click", tampilkanAlatKonten);
     tutupAlatKonten.addEventListener("click", tampilkanBeranda);
@@ -2672,6 +2781,15 @@
     bukaAlatLiveGratis.addEventListener("click", tampilkanAlatLiveGratis);
     navAlatLiveGratis.addEventListener("click", tampilkanAlatLiveGratis);
     tutupAlatLiveGratis.addEventListener("click", tampilkanBeranda);
+
+    bukaKontenNgaji.addEventListener("click", tampilkanKontenNgaji);
+    navKontenNgaji.addEventListener("click", tampilkanKontenNgaji);
+    tutupKontenNgaji.addEventListener("click", tampilkanBeranda);
+    muatUlangKontenNgaji.addEventListener("click", function () {
+      if (kontenNgajiIframe) {
+        kontenNgajiIframe.setAttribute("src", URL_KONTEN_NGAJI);
+      }
+    });
 
     navBrand.addEventListener("click", function (e) {
       e.preventDefault();
