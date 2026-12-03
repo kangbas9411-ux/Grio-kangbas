@@ -591,17 +591,33 @@
     }
 
     .card-title {
+      display: block;
       font-family: "Plus Jakarta Sans", system-ui, sans-serif;
-      font-size: clamp(19px, 2.2vw, 22px);
+      font-size: clamp(21px, 2.6vw, 26px);
       font-weight: 800;
       line-height: 1.28;
-      letter-spacing: -0.01em;
-      color: var(--text-primary);
-      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.78);
+      letter-spacing: -0.015em;
+      color: #090e1c;
+      padding: 13px 16px;
+      border-radius: 13px;
+      background: linear-gradient(135deg, rgba(250, 204, 21, 0.82) 0%, rgba(234, 179, 8, 0.72) 100%);
+      border: 1.5px solid rgba(255, 255, 255, 0.78);
+      box-shadow: 0 0 24px rgba(255, 255, 255, 0.42), 0 0 10px rgba(255, 255, 255, 0.28), 0 12px 28px rgba(0, 0, 0, 0.65), inset 0 0 16px rgba(255, 255, 255, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.75);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      text-shadow: 0 0 10px rgba(255, 255, 255, 0.92), 0 0 4px rgba(255, 255, 255, 0.78), 0 1px 2px rgba(255, 255, 255, 0.6);
+    }
+
+    .card-brangkas .card-title,
+    .card-live-drive .card-title,
+    .card-mesin .card-title,
+    .card-live-gratis .card-title,
+    .card-ngaji .card-title {
+      border-color: rgba(255, 255, 255, 0.78);
     }
 
     .card-author {
-      margin-top: 6px;
+      margin-top: 10px;
       font-size: 12px;
       font-weight: 700;
       letter-spacing: 0.12em;
@@ -755,8 +771,34 @@
       border-color: rgba(45, 212, 191, 0.36);
     }
 
+    body.mode-kamar-penuh {
+      overflow: hidden;
+    }
+
+    body.mode-kamar-penuh .topbar {
+      display: none;
+    }
+
     .ruang-panel.aktif {
       display: block;
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100dvh;
+      max-width: none;
+      margin: 0;
+      z-index: 300;
+      border-radius: 0;
+      border: 0;
+      overflow-y: auto;
+      background: linear-gradient(180deg, #0b1530 0%, #070d1e 48%, #040711 100%);
+      padding: 24px max(20px, calc((100vw - 1120px) / 2)) 48px;
+      box-shadow: none;
+    }
+
+    .ruang-panel.panel-webview.aktif {
+      padding: 0;
+      overflow: hidden;
     }
 
     /* Live Stream Control Panel (Aman Live Stream) */
@@ -1257,8 +1299,8 @@
     /* Embedded Room Frame */
     .drive-frame-wrap {
       width: 100%;
-      height: calc(100dvh - 148px);
-      min-height: 540px;
+      height: 100dvh;
+      min-height: 100dvh;
       overflow: hidden;
       background: #060a14;
       position: relative;
@@ -1582,20 +1624,14 @@
         padding: 22px 18px;
       }
 
-      .ruang-panel {
-        padding: 18px 16px;
+      .ruang-panel.aktif {
+        padding: 18px 16px 36px;
         border-radius: 0;
-        border-left: 0;
-        border-right: 0;
-        min-height: calc(100dvh - 50px);
+        border: 0;
       }
 
-      .ruang-panel.panel-webview {
+      .ruang-panel.panel-webview.aktif {
         padding: 0;
-      }
-
-      .ruang-panel.panel-webview .panel-topbar {
-        padding: 12px 16px;
       }
 
       .stats-row {
@@ -1603,13 +1639,41 @@
       }
 
       .drive-frame-wrap {
-        height: calc(100dvh - 134px);
-        min-height: 500px;
+        height: 100dvh;
+        min-height: 100dvh;
       }
 
       .modal-box {
         padding: 24px 18px;
       }
+    }
+
+    /* Toast Keluar (Tekan Kembali 2x) */
+    .exit-toast {
+      position: fixed;
+      left: 50%;
+      bottom: 24px;
+      transform: translateX(-50%) translateY(18px);
+      z-index: 9998;
+      background: rgba(15, 23, 42, 0.94);
+      color: #f8fafc;
+      border: 1px solid rgba(96, 165, 250, 0.35);
+      border-radius: 12px;
+      padding: 11px 18px;
+      font-size: 13.5px;
+      font-weight: 600;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s var(--ease-out), transform 0.2s var(--ease-out);
+      white-space: nowrap;
+      max-width: calc(100vw - 32px);
+      text-align: center;
+    }
+
+    .exit-toast.terlihat {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -1902,26 +1966,7 @@
     </div>
 
     <!-- PANEL KAMAR PERTAMA: ALAT KONTEN YOUTUBE GRATIS KANGBAS -->
-    <section id="alat-konten-panel" class="ruang-panel panel-webview" aria-live="polite" aria-labelledby="panel-judul-1">
-      <div class="panel-topbar">
-        <div>
-          <h2 id="panel-judul-1" class="ruang-title">
-            🎨 ALAT KONTEN YOUTUBE GRATIS KANGBAS
-          </h2>
-          <div class="panel-submeta">
-            BY KANGBAS
-          </div>
-        </div>
-        <div class="panel-actions">
-          <button type="button" class="btn-secondary" id="muat-ulang-alat-konten">
-            ↻ Muat Ulang
-          </button>
-          <button type="button" class="btn-secondary" id="tutup-alat-konten">
-            ← Kembali ke Beranda
-          </button>
-        </div>
-      </div>
-
+    <section id="alat-konten-panel" class="ruang-panel panel-webview" aria-live="polite" aria-label="Alat Konten YouTube Gratis Kangbas">
       <div class="drive-frame-wrap">
         <iframe
           id="alat-konten-iframe"
@@ -1934,24 +1979,7 @@
     </section>
 
     <!-- PANEL KAMAR KEDUA: BRANGKAS PRO -->
-    <section id="brangkas-panel" class="ruang-panel panel-webview panel-brangkas" aria-live="polite" aria-labelledby="panel-judul-2">
-      <div class="panel-topbar">
-        <div>
-          <h2 id="panel-judul-2" class="ruang-title">🔐 BRANGKAS PRO</h2>
-          <div class="panel-submeta">
-            Ruang Penyimpanan Terpadu · Griyo Kangbas
-          </div>
-        </div>
-        <div class="panel-actions">
-          <button type="button" class="btn-secondary" id="muat-ulang-brangkas">
-            ↻ Muat Ulang
-          </button>
-          <button type="button" class="btn-secondary" id="tutup-brangkas">
-            ← Kembali ke Beranda
-          </button>
-        </div>
-      </div>
-
+    <section id="brangkas-panel" class="ruang-panel panel-webview panel-brangkas" aria-live="polite" aria-label="Brangkas Pro">
       <div class="drive-frame-wrap">
         <iframe
           id="brangkas-iframe"
@@ -1971,11 +1999,6 @@
           <div class="panel-submeta">
             24 Jam Nonstop · Bayar Sekali Pakai Selamanya · Android, PC &amp; Laptop
           </div>
-        </div>
-        <div class="panel-actions">
-          <button type="button" class="btn-secondary" id="tutup-live-drive">
-            ← Kembali ke Beranda
-          </button>
         </div>
       </div>
 
@@ -2062,11 +2085,6 @@
             BY KANGBAS · Generator Paket Konten YouTube Lengkap
           </div>
         </div>
-        <div class="panel-actions">
-          <button type="button" class="btn-secondary" id="tutup-mesin-konten">
-            ← Kembali ke Beranda
-          </button>
-        </div>
       </div>
 
       <p class="ruang-isi">
@@ -2125,11 +2143,6 @@
           <div class="panel-submeta">
             BY KANGBAS · Perangkat Persiapan Siaran Langsung Gratis
           </div>
-        </div>
-        <div class="panel-actions">
-          <button type="button" class="btn-secondary" id="tutup-alat-live-gratis">
-            ← Kembali ke Beranda
-          </button>
         </div>
       </div>
 
@@ -2191,24 +2204,7 @@
     </section>
 
     <!-- PANEL KAMAR KEENAM: KUSUS KONTEN NGAJI -->
-    <section id="konten-ngaji-panel" class="ruang-panel panel-webview panel-ngaji" aria-live="polite" aria-labelledby="panel-judul-6">
-      <div class="panel-topbar">
-        <div>
-          <h2 id="panel-judul-6" class="ruang-title">📖 KUSUS KONTEN NGAJI</h2>
-          <div class="panel-submeta">
-            BY KANGBAS · KHUSUS KONTEN NGAJI
-          </div>
-        </div>
-        <div class="panel-actions">
-          <button type="button" class="btn-secondary" id="muat-ulang-konten-ngaji">
-            ↻ Muat Ulang
-          </button>
-          <button type="button" class="btn-secondary" id="tutup-konten-ngaji">
-            ← Kembali ke Beranda
-          </button>
-        </div>
-      </div>
-
+    <section id="konten-ngaji-panel" class="ruang-panel panel-webview panel-ngaji" aria-live="polite" aria-label="Kusus Konten Ngaji">
       <div class="drive-frame-wrap">
         <iframe
           id="konten-ngaji-iframe"
@@ -2252,6 +2248,10 @@
     </div>
   </div>
 
+  <div id="kangbas-exit-toast" class="exit-toast" role="status" aria-live="polite">
+    Tekan kembali sekali lagi untuk keluar
+  </div>
+
   <script>
   (function () {
     "use strict";
@@ -2267,6 +2267,7 @@
     // Elemen DOM Utama
     var modal = document.getElementById("kangbas-welcome-modal");
     var btnTutupSapaan = document.getElementById("btn-tutup-sapaan");
+    var exitToastEl = document.getElementById("kangbas-exit-toast");
 
     // Elemen Navigasi & Kamar
     var navBrand = document.getElementById("nav-brand");
@@ -2284,32 +2285,23 @@
     var URL_KONTEN_NGAJI = "https://mesin-yt-kangbas.kangbas9411.workers.dev";
 
     var bukaAlatKonten = document.getElementById("buka-alat-konten");
-    var tutupAlatKonten = document.getElementById("tutup-alat-konten");
-    var muatUlangAlatKonten = document.getElementById("muat-ulang-alat-konten");
     var alatKontenPanel = document.getElementById("alat-konten-panel");
     var alatKontenIframe = document.getElementById("alat-konten-iframe");
 
     var bukaBrangkas = document.getElementById("buka-brangkas");
-    var tutupBrangkas = document.getElementById("tutup-brangkas");
-    var muatUlangBrangkas = document.getElementById("muat-ulang-brangkas");
     var brangkasPanel = document.getElementById("brangkas-panel");
     var brangkasIframe = document.getElementById("brangkas-iframe");
 
     var bukaLiveDrive = document.getElementById("buka-live-drive");
-    var tutupLiveDrive = document.getElementById("tutup-live-drive");
     var liveDrivePanel = document.getElementById("live-drive-panel");
 
     var bukaMesinKonten = document.getElementById("buka-mesin-konten");
-    var tutupMesinKonten = document.getElementById("tutup-mesin-konten");
     var mesinKontenPanel = document.getElementById("mesin-konten-panel");
 
     var bukaAlatLiveGratis = document.getElementById("buka-alat-live-gratis");
-    var tutupAlatLiveGratis = document.getElementById("tutup-alat-live-gratis");
     var alatLiveGratisPanel = document.getElementById("alat-live-gratis-panel");
 
     var bukaKontenNgaji = document.getElementById("buka-konten-ngaji");
-    var tutupKontenNgaji = document.getElementById("tutup-konten-ngaji");
-    var muatUlangKontenNgaji = document.getElementById("muat-ulang-konten-ngaji");
     var kontenNgajiPanel = document.getElementById("konten-ngaji-panel");
     var kontenNgajiIframe = document.getElementById("konten-ngaji-iframe");
 
@@ -2512,23 +2504,18 @@
     // Jika autoplay diblokir browser, putar 1 kali saat masuk ke halaman utama
     btnTutupSapaan.addEventListener("click", function () {
       modal.classList.add("tersembunyi");
+      pastikanHistoryDasbor();
       putarSambutanSekali();
     });
 
     document.addEventListener("pointerdown", function () {
+      pastikanHistoryDasbor();
       if (!sudahDiputarSekali && !sedangBicara) {
         putarSambutanSekali();
       }
     }, { once: true });
 
-    // Tutup modal jika tekan Escape
-    document.addEventListener("keydown", function (e) {
-      if (e.key === "Escape" && !modal.classList.contains("tersembunyi")) {
-        modal.classList.add("tersembunyi");
-      }
-    });
-
-    // Navigasi & Pengelolaan Kamar
+    // Navigasi, Mode Penuh & Tombol Kembali Perangkat HP
     function setNavAktif(targetBtn) {
       [
         navBeranda,
@@ -2547,32 +2534,99 @@
     var containerEl = document.getElementById("beranda");
     var dasborUtamaEl = document.getElementById("dasbor-utama");
     var footerEl = document.querySelector(".footer");
+    var semuaPanel = [
+      alatKontenPanel,
+      brangkasPanel,
+      liveDrivePanel,
+      mesinKontenPanel,
+      alatLiveGratisPanel,
+      kontenNgajiPanel
+    ];
+
+    var historySiap = false;
+    var siapKeluar = false;
+    var timerKeluar = null;
+
+    if (window.history && window.history.replaceState) {
+      try {
+        window.history.replaceState({ kangbasRole: "exit-base" }, "", window.location.pathname + window.location.search);
+      } catch (e) {}
+    }
+
+    function pastikanHistoryDasbor() {
+      if (!window.history || !window.history.pushState) return;
+      var st = window.history.state;
+      if (!historySiap || !st || st.kangbasRole === "exit-base") {
+        try {
+          if (!st || !st.kangbasRole) {
+            window.history.replaceState({ kangbasRole: "exit-base" }, "", window.location.pathname + window.location.search);
+          }
+          window.history.pushState({ kangbasRole: "dashboard" }, "", "#beranda");
+          historySiap = true;
+        } catch (e) {}
+      }
+    }
+
+    function sembunyikanToastKeluar() {
+      siapKeluar = false;
+      if (timerKeluar) {
+        clearTimeout(timerKeluar);
+        timerKeluar = null;
+      }
+      if (exitToastEl) exitToastEl.classList.remove("terlihat");
+    }
+
+    function tampilkanToastKeluar() {
+      siapKeluar = true;
+      if (exitToastEl) exitToastEl.classList.add("terlihat");
+      if (timerKeluar) clearTimeout(timerKeluar);
+      timerKeluar = setTimeout(function () {
+        siapKeluar = false;
+        if (exitToastEl) exitToastEl.classList.remove("terlihat");
+      }, 2200);
+    }
+
+    function panelSedangAktif() {
+      for (var i = 0; i < semuaPanel.length; i++) {
+        if (semuaPanel[i] && semuaPanel[i].classList.contains("aktif")) {
+          return semuaPanel[i];
+        }
+      }
+      return null;
+    }
 
     function tutupSemuaPanel() {
-      [
-        alatKontenPanel,
-        brangkasPanel,
-        liveDrivePanel,
-        mesinKontenPanel,
-        alatLiveGratisPanel,
-        kontenNgajiPanel
-      ].forEach(function (panel) {
+      semuaPanel.forEach(function (panel) {
         if (panel) panel.classList.remove("aktif");
       });
     }
 
-    function masukModeKamar(panel, navBtn) {
+    function masukModeKamar(panel, navBtn, skipHistory) {
+      sembunyikanToastKeluar();
+      pastikanHistoryDasbor();
       tutupSemuaPanel();
+      document.body.classList.add("mode-kamar-penuh");
       if (dasborUtamaEl) dasborUtamaEl.classList.add("is-hidden");
       if (footerEl) footerEl.classList.add("is-hidden");
       if (containerEl) containerEl.classList.add("mode-kamar");
-      if (panel) panel.classList.add("aktif");
+      if (panel) {
+        panel.classList.add("aktif");
+        panel.scrollTop = 0;
+      }
       setNavAktif(navBtn);
       window.scrollTo({ top: 0, behavior: "auto" });
+
+      if (!skipHistory && panel && window.history && window.history.pushState) {
+        try {
+          window.history.pushState({ kangbasRole: "kamar", panelId: panel.id }, "", "#" + panel.id);
+        } catch (e) {}
+      }
     }
 
     function tampilkanBeranda() {
+      sembunyikanToastKeluar();
       tutupSemuaPanel();
+      document.body.classList.remove("mode-kamar-penuh");
       if (dasborUtamaEl) dasborUtamaEl.classList.remove("is-hidden");
       if (footerEl) footerEl.classList.remove("is-hidden");
       if (containerEl) containerEl.classList.remove("mode-kamar");
@@ -2580,83 +2634,123 @@
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
-    function tampilkanAlatKonten() {
-      masukModeKamar(alatKontenPanel, navAlatKonten);
+    function tampilkanAlatKonten(skipHistory) {
+      masukModeKamar(alatKontenPanel, navAlatKonten, skipHistory);
       if (alatKontenIframe && !alatKontenIframe.getAttribute("src")) {
         alatKontenIframe.setAttribute("src", URL_ALAT_KONTEN);
       }
     }
 
-    function tampilkanBrangkasPro() {
-      masukModeKamar(brangkasPanel, navBrangkas);
+    function tampilkanBrangkasPro(skipHistory) {
+      masukModeKamar(brangkasPanel, navBrangkas, skipHistory);
       if (brangkasIframe && !brangkasIframe.getAttribute("src")) {
         brangkasIframe.setAttribute("src", URL_BRANGKAS_PRO);
       }
     }
 
-    function tampilkanLiveDrive() {
-      masukModeKamar(liveDrivePanel, navLiveDrive);
+    function tampilkanLiveDrive(skipHistory) {
+      masukModeKamar(liveDrivePanel, navLiveDrive, skipHistory);
     }
 
-    function tampilkanMesinKonten() {
-      masukModeKamar(mesinKontenPanel, navMesinKonten);
+    function tampilkanMesinKonten(skipHistory) {
+      masukModeKamar(mesinKontenPanel, navMesinKonten, skipHistory);
     }
 
-    function tampilkanAlatLiveGratis() {
-      masukModeKamar(alatLiveGratisPanel, navAlatLiveGratis);
+    function tampilkanAlatLiveGratis(skipHistory) {
+      masukModeKamar(alatLiveGratisPanel, navAlatLiveGratis, skipHistory);
     }
 
-    function tampilkanKontenNgaji() {
-      masukModeKamar(kontenNgajiPanel, navKontenNgaji);
+    function tampilkanKontenNgaji(skipHistory) {
+      masukModeKamar(kontenNgajiPanel, navKontenNgaji, skipHistory);
       if (kontenNgajiIframe && !kontenNgajiIframe.getAttribute("src")) {
         kontenNgajiIframe.setAttribute("src", URL_KONTEN_NGAJI);
       }
     }
 
-    bukaAlatKonten.addEventListener("click", tampilkanAlatKonten);
-    navAlatKonten.addEventListener("click", tampilkanAlatKonten);
-    tutupAlatKonten.addEventListener("click", tampilkanBeranda);
-    muatUlangAlatKonten.addEventListener("click", function () {
-      if (alatKontenIframe) {
-        alatKontenIframe.setAttribute("src", URL_ALAT_KONTEN);
-      }
-    });
+    bukaAlatKonten.addEventListener("click", function () { tampilkanAlatKonten(false); });
+    navAlatKonten.addEventListener("click", function () { tampilkanAlatKonten(false); });
 
-    bukaBrangkas.addEventListener("click", tampilkanBrangkasPro);
-    navBrangkas.addEventListener("click", tampilkanBrangkasPro);
-    tutupBrangkas.addEventListener("click", tampilkanBeranda);
-    muatUlangBrangkas.addEventListener("click", function () {
-      if (brangkasIframe) {
-        brangkasIframe.setAttribute("src", URL_BRANGKAS_PRO);
-      }
-    });
+    bukaBrangkas.addEventListener("click", function () { tampilkanBrangkasPro(false); });
+    navBrangkas.addEventListener("click", function () { tampilkanBrangkasPro(false); });
 
-    bukaLiveDrive.addEventListener("click", tampilkanLiveDrive);
-    navLiveDrive.addEventListener("click", tampilkanLiveDrive);
-    tutupLiveDrive.addEventListener("click", tampilkanBeranda);
+    bukaLiveDrive.addEventListener("click", function () { tampilkanLiveDrive(false); });
+    navLiveDrive.addEventListener("click", function () { tampilkanLiveDrive(false); });
 
-    bukaMesinKonten.addEventListener("click", tampilkanMesinKonten);
-    navMesinKonten.addEventListener("click", tampilkanMesinKonten);
-    tutupMesinKonten.addEventListener("click", tampilkanBeranda);
+    bukaMesinKonten.addEventListener("click", function () { tampilkanMesinKonten(false); });
+    navMesinKonten.addEventListener("click", function () { tampilkanMesinKonten(false); });
 
-    bukaAlatLiveGratis.addEventListener("click", tampilkanAlatLiveGratis);
-    navAlatLiveGratis.addEventListener("click", tampilkanAlatLiveGratis);
-    tutupAlatLiveGratis.addEventListener("click", tampilkanBeranda);
+    bukaAlatLiveGratis.addEventListener("click", function () { tampilkanAlatLiveGratis(false); });
+    navAlatLiveGratis.addEventListener("click", function () { tampilkanAlatLiveGratis(false); });
 
-    bukaKontenNgaji.addEventListener("click", tampilkanKontenNgaji);
-    navKontenNgaji.addEventListener("click", tampilkanKontenNgaji);
-    tutupKontenNgaji.addEventListener("click", tampilkanBeranda);
-    muatUlangKontenNgaji.addEventListener("click", function () {
-      if (kontenNgajiIframe) {
-        kontenNgajiIframe.setAttribute("src", URL_KONTEN_NGAJI);
-      }
-    });
+    bukaKontenNgaji.addEventListener("click", function () { tampilkanKontenNgaji(false); });
+    navKontenNgaji.addEventListener("click", function () { tampilkanKontenNgaji(false); });
 
     navBrand.addEventListener("click", function (e) {
       e.preventDefault();
       tampilkanBeranda();
     });
     navBeranda.addEventListener("click", tampilkanBeranda);
+
+    // Handler tombol Kembali (Back) perangkat HP & browser
+    window.addEventListener("popstate", function (e) {
+      var st = e.state || {};
+      var aktif = panelSedangAktif();
+
+      // 1. Jika sedang di dalam lemari/kamar -> kembali ke dasbor utama
+      if (aktif) {
+        tampilkanBeranda();
+        if (st.kangbasRole === "exit-base" && window.history && window.history.pushState) {
+          try {
+            window.history.pushState({ kangbasRole: "dashboard" }, "", "#beranda");
+          } catch (err) {}
+        }
+        return;
+      }
+
+      // 2. Jika menekan Forward ke kamar dari riwayat
+      if (st.kangbasRole === "kamar" && st.panelId) {
+        if (st.panelId === "alat-konten-panel") tampilkanAlatKonten(true);
+        else if (st.panelId === "brangkas-panel") tampilkanBrangkasPro(true);
+        else if (st.panelId === "live-drive-panel") tampilkanLiveDrive(true);
+        else if (st.panelId === "mesin-konten-panel") tampilkanMesinKonten(true);
+        else if (st.panelId === "alat-live-gratis-panel") tampilkanAlatLiveGratis(true);
+        else if (st.panelId === "konten-ngaji-panel") tampilkanKontenNgaji(true);
+        return;
+      }
+
+      // 3. Jika sudah berada di dasbor utama -> butuh tekan Kembali 2x untuk keluar
+      if (!st.kangbasRole || st.kangbasRole === "exit-base") {
+        if (siapKeluar) {
+          sembunyikanToastKeluar();
+          if (window.history && window.history.back) {
+            window.history.back();
+          }
+        } else {
+          tampilkanToastKeluar();
+          if (window.history && window.history.pushState) {
+            try {
+              window.history.pushState({ kangbasRole: "dashboard" }, "", "#beranda");
+            } catch (err) {}
+          }
+        }
+      }
+    });
+
+    // Tutup modal atau kembali dari kamar dengan tombol Escape
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape") {
+        if (!modal.classList.contains("tersembunyi")) {
+          modal.classList.add("tersembunyi");
+          pastikanHistoryDasbor();
+        } else if (panelSedangAktif()) {
+          if (window.history && window.history.back) {
+            window.history.back();
+          } else {
+            tampilkanBeranda();
+          }
+        }
+      }
+    });
 
     // Helper Salin Teks ke Clipboard
     function salinTeks(teks, tombol) {
