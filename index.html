@@ -419,38 +419,35 @@
     /* Room Cards Grid */
     .grid-kamar {
       display: grid;
-      grid-template-columns: repeat(6, minmax(0, 1fr));
-      gap: 22px;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
       align-items: stretch;
     }
 
     .card {
-      grid-column: span 3;
+      grid-column: span 1;
       position: relative;
       background: var(--surface-card);
       border: 1.5px solid rgba(255, 255, 255, 0.86);
-      border-radius: var(--radius-lg);
-      padding: 26px;
+      border-radius: 16px;
+      padding: 16px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 22px;
+      gap: 12px;
       backdrop-filter: blur(14px);
       box-shadow:
-        0 0 28px rgba(255, 255, 255, 0.48),
-        0 0 12px rgba(255, 255, 255, 0.62),
-        0 20px 48px rgba(0, 0, 0, 0.42),
-        inset 0 0 22px rgba(255, 255, 255, 0.16);
+        0 0 24px rgba(255, 255, 255, 0.44),
+        0 0 10px rgba(255, 255, 255, 0.58),
+        0 16px 36px rgba(0, 0, 0, 0.42),
+        inset 0 0 18px rgba(255, 255, 255, 0.14);
       transition: transform 0.22s var(--ease-out), border-color 0.22s var(--ease-out), box-shadow 0.22s var(--ease-out);
       overflow: hidden;
     }
 
-    .card.card-featured {
-      grid-column: span 3;
-    }
-
+    .card.card-featured,
     .card.card-ngaji {
-      grid-column: span 6;
+      grid-column: span 1;
     }
 
     .card-bg-img {
@@ -529,18 +526,18 @@
       display: flex;
       align-items: flex-start;
       justify-content: space-between;
-      gap: 16px;
-      margin-bottom: 18px;
+      gap: 10px;
+      margin-bottom: 10px;
     }
 
     .card-icon-wrap {
-      width: 56px;
-      height: 56px;
-      border-radius: 16px;
+      width: 40px;
+      height: 40px;
+      border-radius: 11px;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 28px;
+      font-size: 20px;
       background: rgba(37, 99, 235, 0.16);
       border: 1px solid rgba(96, 165, 250, 0.28);
       flex-shrink: 0;
@@ -567,7 +564,7 @@
     }
 
     .card-room-num {
-      font-size: 12px;
+      font-size: 11px;
       font-weight: 600;
       color: var(--text-secondary);
       letter-spacing: 0.04em;
@@ -577,16 +574,16 @@
     .card-title {
       display: block;
       font-family: "Plus Jakarta Sans", system-ui, sans-serif;
-      font-size: clamp(21px, 2.6vw, 26px);
+      font-size: clamp(16px, 1.85vw, 19px);
       font-weight: 800;
-      line-height: 1.28;
+      line-height: 1.25;
       letter-spacing: -0.015em;
       color: #090e1c;
-      padding: 13px 16px;
-      border-radius: 13px;
+      padding: 9px 12px;
+      border-radius: 10px;
       background: linear-gradient(135deg, rgba(250, 204, 21, 0.82) 0%, rgba(234, 179, 8, 0.72) 100%);
       border: 1.5px solid rgba(255, 255, 255, 0.78);
-      box-shadow: 0 0 24px rgba(255, 255, 255, 0.42), 0 0 10px rgba(255, 255, 255, 0.28), 0 12px 28px rgba(0, 0, 0, 0.65), inset 0 0 16px rgba(255, 255, 255, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.75);
+      box-shadow: 0 0 20px rgba(255, 255, 255, 0.42), 0 0 8px rgba(255, 255, 255, 0.28), 0 10px 22px rgba(0, 0, 0, 0.65), inset 0 0 14px rgba(255, 255, 255, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.75);
       backdrop-filter: blur(8px);
       -webkit-backdrop-filter: blur(8px);
       text-shadow: 0 0 10px rgba(255, 255, 255, 0.92), 0 0 4px rgba(255, 255, 255, 0.78), 0 1px 2px rgba(255, 255, 255, 0.6);
@@ -600,25 +597,32 @@
     }
 
     .card-author {
-      margin-top: 10px;
-      font-size: 12px;
+      margin-top: 7px;
+      font-size: 10.5px;
       font-weight: 700;
-      letter-spacing: 0.12em;
+      letter-spacing: 0.1em;
       color: #93c5fd;
       text-shadow: 0 2px 10px rgba(0, 0, 0, 0.8);
     }
 
     .card-desc {
-      margin-top: 14px;
-      font-size: 15px;
+      margin-top: 8px;
+      font-size: 13px;
       color: #e2e8f0;
-      line-height: 1.65;
+      line-height: 1.48;
       text-shadow: 0 2px 10px rgba(0, 0, 0, 0.78);
     }
 
     .card-bottom {
       position: relative;
       z-index: 1;
+    }
+
+    .card .btn {
+      min-height: 40px;
+      padding: 9px 14px;
+      border-radius: 11px;
+      font-size: 13px;
     }
 
     .btn {
@@ -1815,6 +1819,7 @@
     @media (max-width: 980px) {
       .grid-kamar {
         grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
       }
 
       .card,
@@ -1836,6 +1841,7 @@
     @media (max-width: 640px) {
       .grid-kamar {
         grid-template-columns: 1fr;
+        gap: 12px;
       }
 
       .card.card-ngaji {
@@ -1865,7 +1871,8 @@
       }
 
       .card {
-        padding: 22px 18px;
+        padding: 15px 14px;
+        gap: 11px;
       }
 
       .ruang-panel.aktif {
