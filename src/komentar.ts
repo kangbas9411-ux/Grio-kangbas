@@ -30,7 +30,7 @@ const AUTHOR_NAME_MIN = 1;
 const AUTHOR_NAME_MAX = 60;
 const MESSAGE_MIN = 2;
 const MESSAGE_MAX = 600;
-const ALLOWED_ROOM_TAGS = ['Umum', 'Kamar 01', 'Kamar 02', 'Kamar 03', 'Kamar 04', 'Kamar 05'] as const;
+const ALLOWED_ROOM_TAGS = ['Umum', 'Kamar 01', 'Kamar 02', 'Kamar 03', 'Kamar 04', 'Kamar 05', 'Kamar 06', 'Kamar 07', 'Kamar 08', 'Kamar 09'] as const;
 type RoomTag = (typeof ALLOWED_ROOM_TAGS)[number];
 const ADMIN_EMAIL = 'niladonat2@gmail.com';
 

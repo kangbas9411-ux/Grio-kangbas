@@ -41,7 +41,7 @@ service cloud.firestore {
         data.roomTag is string &&
         data.roomTag.size() >= 4 &&
         data.roomTag.size() <= 12 &&
-        data.roomTag in ['Umum', 'Kamar 01', 'Kamar 02', 'Kamar 03', 'Kamar 04', 'Kamar 05'] &&
+        data.roomTag in ['Umum', 'Kamar 01', 'Kamar 02', 'Kamar 03', 'Kamar 04', 'Kamar 05', 'Kamar 06', 'Kamar 07', 'Kamar 08', 'Kamar 09'] &&
         data.message is string &&
         data.message.size() >= 2 &&
         data.message.size() <= 600 &&

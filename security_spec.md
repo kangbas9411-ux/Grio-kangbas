@@ -3,7 +3,7 @@
 ## 1. Data Invariants
 1. **No PII Exposure**: Public `/comments/{commentId}` documents never store `email`, `phone`, or private credentials.
 2. **Author Identity Integrity**: On `create`, `authorId` must strictly equal `request.auth.uid`, and the caller must have `request.auth.token.email_verified == true`.
-3. **Strict Schema & Size Bounds**: Every document must contain only `['authorId', 'authorName', 'roomTag', 'message', 'status', 'createdAt']`, with `authorName` 1..60 chars, `message` 2..600 chars, `roomTag` in `['Umum', 'Kamar 01', 'Kamar 02', 'Kamar 03', 'Kamar 04', 'Kamar 05']`, and `status == 'published'`.
+3. **Strict Schema & Size Bounds**: Every document must contain only `['authorId', 'authorName', 'roomTag', 'message', 'status', 'createdAt']`, with `authorName` 1..60 chars, `message` 2..600 chars, `roomTag` in `['Umum', 'Kamar 01', 'Kamar 02', 'Kamar 03', 'Kamar 04', 'Kamar 05', 'Kamar 06', 'Kamar 07', 'Kamar 08', 'Kamar 09']`, and `status == 'published'`.
 4. **Temporal Integrity**: `createdAt` must strictly equal `request.time`.
 5. **Immutable Published Comments**: Updates to comments are denied (`allow update: if false`), and `delete` is restricted strictly to the original `authorId` or the verified bootstrapped admin (`niladonat2@gmail.com`).
 6. **Secure List & Get Queries**: Both `get` and `list` verify `status == 'published'` directly in rules so unpublished or malformed records can never be listed or fetched.

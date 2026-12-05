@@ -58,7 +58,11 @@
           "Brankas penyimpanan digital dan brankas online aman untuk file, catatan pribadi, foto, dan video",
           "Alat live streaming YouTube 24 jam nonstop lewat link Google Drive dari HP Android, PC, dan laptop",
           "Alat riset konten YouTube dan generator judul klik-tinggi, hook pembuka, teks thumbnail, dan deskripsi SEO",
-          "Kusus Konten Ngaji — ruang kerja dan mesin alat konten ngaji serta dakwah YouTube Kangbas"
+          "Kusus Konten Ngaji — ruang kerja dan mesin alat konten ngaji serta dakwah YouTube Kangbas",
+          "Studio Musik & Lagu AI Kangbas — komposer musik AI untuk buat lagu baru dan musik latar",
+          "Kangbas Text to Video — buat video AI dari teks, gambar ke video, animasi foto, dan teks otomatis",
+          "KisahLayar Studio — penyusun prompt cerita sejarah ke Gemini dengan rasio 9:16 atau 16:9 dan musik latar",
+          "Kangbas Chat AI — ruang chat cerdas Gemini AI dengan 4 persona asisten dan analisis gambar multimodal"
         ],
         "offers": {
           "@type": "Offer",
@@ -74,7 +78,7 @@
             "name": "Bagaimana cara bikin lagu atau membuat musik gratis untuk konten di Kangbas?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Masuk ke Kamar 01 (Alat Konten YouTube Gratis Kangbas) untuk mengakses pembuat musik online gratis dan generator lagu bebas hak cipta bagi kreator konten YouTube tanpa ribet."
+              "text": "Masuk ke Kamar 01 (Alat Konten YouTube Gratis Kangbas) atau Kamar 06 (Studio Musik & Lagu AI) untuk mengakses pembuat musik online dan komposer lagu AI bagi kreator konten tanpa ribet."
             }
           },
           {
@@ -98,7 +102,7 @@
             "name": "Alat kreator YouTube apa saja yang tersedia secara gratis?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Tersedia alat riset konten YouTube, peracik judul klik-tinggi, hook pembuka 5 detik, teks thumbnail, deskripsi SEO di Kamar 04 (Mesin Konten YT), serta ruang khusus konten ngaji dan dakwah di Kamar 05 (Kusus Konten Ngaji)."
+              "text": "Tersedia alat riset konten YouTube di Kamar 04 (Mesin Konten YT), ruang khusus dakwah di Kamar 05 (Kusus Konten Ngaji), komposer lagu di Kamar 06 (Studio Musik & Lagu AI), pembuat video AI di Kamar 07 (Text to Video), penyusun prompt cerita di Kamar 08 (KisahLayar Studio), serta ruang chat cerdas Gemini di Kamar 09 (Kangbas Chat AI)."
             }
           }
         ]
@@ -427,20 +431,18 @@
     .card {
       grid-column: span 1;
       position: relative;
-      background: var(--surface-card);
-      border: 1.5px solid rgba(255, 255, 255, 0.86);
+      background: #0a1328;
+      border: 2px solid rgba(255, 255, 255, 0.94);
       border-radius: 16px;
       padding: 16px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       gap: 12px;
-      backdrop-filter: blur(14px);
       box-shadow:
-        0 0 24px rgba(255, 255, 255, 0.44),
-        0 0 10px rgba(255, 255, 255, 0.58),
-        0 16px 36px rgba(0, 0, 0, 0.42),
-        inset 0 0 18px rgba(255, 255, 255, 0.14);
+        0 0 22px rgba(255, 255, 255, 0.42),
+        0 0 8px rgba(255, 255, 255, 0.62),
+        0 18px 38px rgba(0, 0, 0, 0.65);
       transition: transform 0.22s var(--ease-out), border-color 0.22s var(--ease-out), box-shadow 0.22s var(--ease-out);
       overflow: hidden;
     }
@@ -457,7 +459,7 @@
       height: 100%;
       object-fit: cover;
       object-position: center;
-      opacity: 0.45;
+      opacity: 0.34;
       transition: transform 0.38s var(--ease-out), opacity 0.28s var(--ease-out);
       pointer-events: none;
       z-index: 0;
@@ -465,7 +467,7 @@
 
     .card:hover .card-bg-img {
       transform: scale(1.04);
-      opacity: 0.56;
+      opacity: 0.44;
     }
 
     .card::before {
@@ -474,47 +476,74 @@
       inset: 0;
       z-index: 0;
       background:
-        linear-gradient(180deg, rgba(7, 13, 30, 0.70) 0%, rgba(7, 13, 30, 0.54) 46%, rgba(5, 10, 22, 0.90) 100%),
-        radial-gradient(circle at top right, rgba(59, 130, 246, 0.14), transparent 55%);
+        linear-gradient(180deg, rgba(10, 21, 48, 0.88) 0%, rgba(12, 26, 58, 0.78) 46%, rgba(7, 14, 32, 0.96) 100%);
+      border-top: 4px solid #3b82f6;
       pointer-events: none;
     }
 
     .card.card-brangkas::before {
       background:
-        linear-gradient(180deg, rgba(5, 13, 26, 0.70) 0%, rgba(5, 13, 26, 0.52) 46%, rgba(4, 10, 20, 0.90) 100%),
-        radial-gradient(circle at top right, rgba(16, 185, 129, 0.14), transparent 55%);
+        linear-gradient(180deg, rgba(6, 26, 34, 0.88) 0%, rgba(7, 32, 40, 0.78) 46%, rgba(5, 16, 22, 0.96) 100%);
+      border-top-color: #10b981;
     }
 
     .card.card-live-drive::before {
       background:
-        linear-gradient(180deg, rgba(16, 8, 22, 0.70) 0%, rgba(12, 10, 28, 0.52) 46%, rgba(6, 9, 20, 0.92) 100%),
-        radial-gradient(circle at top right, rgba(239, 68, 68, 0.16), transparent 55%);
+        linear-gradient(180deg, rgba(34, 12, 22, 0.88) 0%, rgba(30, 14, 28, 0.78) 46%, rgba(14, 8, 18, 0.96) 100%);
+      border-top-color: #ef4444;
     }
 
     .card.card-mesin::before {
       background:
-        linear-gradient(180deg, rgba(14, 15, 30, 0.70) 0%, rgba(10, 14, 30, 0.52) 46%, rgba(5, 10, 22, 0.92) 100%),
-        radial-gradient(circle at top right, rgba(245, 158, 11, 0.16), transparent 55%);
+        linear-gradient(180deg, rgba(30, 20, 10, 0.88) 0%, rgba(28, 20, 14, 0.78) 46%, rgba(14, 11, 8, 0.96) 100%);
+      border-top-color: #f59e0b;
     }
 
     .card.card-ngaji::before {
       background:
-        linear-gradient(180deg, rgba(6, 16, 22, 0.70) 0%, rgba(7, 15, 24, 0.50) 46%, rgba(4, 10, 18, 0.92) 100%),
-        radial-gradient(circle at top right, rgba(16, 185, 129, 0.16), transparent 55%);
+        linear-gradient(180deg, rgba(6, 28, 30, 0.88) 0%, rgba(8, 34, 34, 0.78) 46%, rgba(5, 16, 20, 0.96) 100%);
+      border-top-color: #14b8a6;
+    }
+
+    .card.card-musik-ai::before {
+      background:
+        linear-gradient(180deg, rgba(24, 14, 44, 0.88) 0%, rgba(26, 16, 48, 0.78) 46%, rgba(12, 8, 26, 0.96) 100%);
+      border-top-color: #8b5cf6;
+    }
+
+    .card.card-text-video::before {
+      background:
+        linear-gradient(180deg, rgba(16, 18, 46, 0.88) 0%, rgba(18, 22, 52, 0.78) 46%, rgba(8, 10, 28, 0.96) 100%);
+      border-top-color: #6366f1;
+    }
+
+    .card.card-kisahlayar::before {
+      background:
+        linear-gradient(180deg, rgba(10, 28, 18, 0.88) 0%, rgba(14, 34, 22, 0.78) 46%, rgba(6, 16, 10, 0.96) 100%);
+      border-top-color: #22c55e;
+    }
+
+    .card.card-kangbas-chat::before {
+      background:
+        linear-gradient(180deg, rgba(8, 24, 38, 0.88) 0%, rgba(10, 30, 46, 0.78) 46%, rgba(5, 14, 24, 0.96) 100%);
+      border-top-color: #06b6d4;
     }
 
     .card:hover,
     .card.card-brangkas:hover,
     .card.card-live-drive:hover,
     .card.card-mesin:hover,
-    .card.card-ngaji:hover {
+    .card.card-ngaji:hover,
+    .card.card-musik-ai:hover,
+    .card.card-text-video:hover,
+    .card.card-kisahlayar:hover,
+    .card.card-kangbas-chat:hover {
       transform: translateY(-4px);
       border-color: #ffffff;
       box-shadow:
-        0 0 36px rgba(255, 255, 255, 0.65),
-        0 0 16px rgba(255, 255, 255, 0.82),
-        0 26px 56px rgba(2, 6, 23, 0.55),
-        inset 0 0 26px rgba(255, 255, 255, 0.22);
+        0 0 34px rgba(255, 255, 255, 0.65),
+        0 0 14px rgba(255, 255, 255, 0.84),
+        0 26px 56px rgba(2, 6, 23, 0.72);
     }
 
     .card-top {
@@ -524,51 +553,77 @@
 
     .card-header-row {
       display: flex;
-      align-items: flex-start;
+      align-items: center;
       justify-content: space-between;
       gap: 10px;
       margin-bottom: 10px;
     }
 
     .card-icon-wrap {
-      width: 40px;
-      height: 40px;
+      width: 42px;
+      height: 42px;
       border-radius: 11px;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 20px;
-      background: rgba(37, 99, 235, 0.16);
-      border: 1px solid rgba(96, 165, 250, 0.28);
+      font-size: 21px;
+      background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+      border: 1.5px solid rgba(255, 255, 255, 0.72);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45);
       flex-shrink: 0;
     }
 
     .card-brangkas .card-icon-wrap {
-      background: rgba(5, 150, 105, 0.16);
-      border-color: rgba(52, 211, 153, 0.28);
+      background: linear-gradient(135deg, #059669 0%, #047857 100%);
+      border-color: rgba(167, 243, 208, 0.82);
     }
 
     .card-live-drive .card-icon-wrap {
-      background: rgba(220, 38, 38, 0.18);
-      border-color: rgba(248, 113, 113, 0.34);
+      background: linear-gradient(135deg, #dc2626 0%, #991b1b 100%);
+      border-color: rgba(254, 202, 202, 0.82);
     }
 
     .card-mesin .card-icon-wrap {
-      background: rgba(217, 119, 6, 0.18);
-      border-color: rgba(251, 191, 36, 0.34);
+      background: linear-gradient(135deg, #d97706 0%, #92400e 100%);
+      border-color: rgba(253, 230, 138, 0.82);
     }
 
     .card-ngaji .card-icon-wrap {
-      background: rgba(16, 185, 129, 0.18);
-      border-color: rgba(251, 191, 36, 0.36);
+      background: linear-gradient(135deg, #0d9488 0%, #115e59 100%);
+      border-color: rgba(153, 246, 228, 0.82);
+    }
+
+    .card-musik-ai .card-icon-wrap {
+      background: linear-gradient(135deg, #7c3aed 0%, #5b21b6 100%);
+      border-color: rgba(221, 214, 254, 0.82);
+    }
+
+    .card-text-video .card-icon-wrap {
+      background: linear-gradient(135deg, #4f46e5 0%, #3730a3 100%);
+      border-color: rgba(199, 210, 254, 0.82);
+    }
+
+    .card-kisahlayar .card-icon-wrap {
+      background: linear-gradient(135deg, #16a34a 0%, #166534 100%);
+      border-color: rgba(187, 247, 208, 0.82);
+    }
+
+    .card-kangbas-chat .card-icon-wrap {
+      background: linear-gradient(135deg, #0891b2 0%, #155e75 100%);
+      border-color: rgba(165, 243, 252, 0.82);
     }
 
     .card-room-num {
+      padding: 4px 10px;
+      border-radius: 7px;
+      background: #13203d;
+      border: 1.5px solid rgba(255, 255, 255, 0.68);
       font-size: 11px;
-      font-weight: 600;
-      color: var(--text-secondary);
-      letter-spacing: 0.04em;
-      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.75);
+      font-weight: 800;
+      color: #ffffff;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.45);
     }
 
     .card-title {
@@ -579,38 +634,46 @@
       line-height: 1.25;
       letter-spacing: -0.015em;
       color: #090e1c;
-      padding: 9px 12px;
+      padding: 10px 12px;
       border-radius: 10px;
-      background: linear-gradient(135deg, rgba(250, 204, 21, 0.82) 0%, rgba(234, 179, 8, 0.72) 100%);
-      border: 1.5px solid rgba(255, 255, 255, 0.78);
-      box-shadow: 0 0 20px rgba(255, 255, 255, 0.42), 0 0 8px rgba(255, 255, 255, 0.28), 0 10px 22px rgba(0, 0, 0, 0.65), inset 0 0 14px rgba(255, 255, 255, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.75);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
-      text-shadow: 0 0 10px rgba(255, 255, 255, 0.92), 0 0 4px rgba(255, 255, 255, 0.78), 0 1px 2px rgba(255, 255, 255, 0.6);
+      background: linear-gradient(135deg, #fef08a 0%, #facc15 48%, #eab308 100%);
+      border: 2px solid #ffffff;
+      box-shadow:
+        0 0 18px rgba(255, 255, 255, 0.45),
+        0 8px 20px rgba(0, 0, 0, 0.55);
+      text-shadow: 0 1px 0 rgba(255, 255, 255, 0.65);
     }
 
     .card-brangkas .card-title,
     .card-live-drive .card-title,
     .card-mesin .card-title,
-    .card-ngaji .card-title {
-      border-color: rgba(255, 255, 255, 0.78);
+    .card-ngaji .card-title,
+    .card-musik-ai .card-title,
+    .card-text-video .card-title,
+    .card-kisahlayar .card-title,
+    .card-kangbas-chat .card-title {
+      border-color: #ffffff;
     }
 
     .card-author {
-      margin-top: 7px;
-      font-size: 10.5px;
-      font-weight: 700;
-      letter-spacing: 0.1em;
-      color: #93c5fd;
-      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.8);
+      margin-top: 9px;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      color: #bae6fd;
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.9);
     }
 
     .card-desc {
       margin-top: 8px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: rgba(7, 13, 28, 0.93);
+      border: 1px solid rgba(255, 255, 255, 0.20);
       font-size: 13px;
-      color: #e2e8f0;
-      line-height: 1.48;
-      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.78);
+      font-weight: 500;
+      color: #f8fafc;
+      line-height: 1.5;
     }
 
     .card-bottom {
@@ -619,10 +682,12 @@
     }
 
     .card .btn {
-      min-height: 40px;
-      padding: 9px 14px;
+      min-height: 42px;
+      padding: 10px 14px;
       border-radius: 11px;
       font-size: 13px;
+      border-width: 1.5px;
+      border-color: rgba(255, 255, 255, 0.48);
     }
 
     .btn {
@@ -697,6 +762,46 @@
       box-shadow: 0 12px 28px rgba(13, 148, 136, 0.46);
     }
 
+    .btn-ungu {
+      border-color: rgba(196, 181, 253, 0.32);
+      background: linear-gradient(135deg, #7c3aed 0%, #5b21b6 100%);
+      box-shadow: 0 8px 22px rgba(124, 58, 237, 0.32);
+    }
+
+    .btn-ungu:hover {
+      box-shadow: 0 12px 28px rgba(124, 58, 237, 0.48);
+    }
+
+    .btn-indigo {
+      border-color: rgba(165, 180, 252, 0.32);
+      background: linear-gradient(135deg, #4f46e5 0%, #3730a3 100%);
+      box-shadow: 0 8px 22px rgba(79, 70, 229, 0.32);
+    }
+
+    .btn-indigo:hover {
+      box-shadow: 0 12px 28px rgba(79, 70, 229, 0.48);
+    }
+
+    .btn-cerita {
+      border-color: rgba(251, 191, 36, 0.34);
+      background: linear-gradient(135deg, #15803d 0%, #0f5c2d 100%);
+      box-shadow: 0 8px 22px rgba(21, 128, 61, 0.32);
+    }
+
+    .btn-cerita:hover {
+      box-shadow: 0 12px 28px rgba(21, 128, 61, 0.48);
+    }
+
+    .btn-chat {
+      border-color: rgba(94, 234, 212, 0.32);
+      background: linear-gradient(135deg, #0891b2 0%, #0e7490 100%);
+      box-shadow: 0 8px 22px rgba(8, 145, 178, 0.32);
+    }
+
+    .btn-chat:hover {
+      box-shadow: 0 12px 28px rgba(8, 145, 178, 0.48);
+    }
+
     .link-info {
       margin-top: 12px;
       font-size: 12px;
@@ -742,6 +847,22 @@
 
     .ruang-panel.panel-ngaji {
       border-color: rgba(45, 212, 191, 0.36);
+    }
+
+    .ruang-panel.panel-musik-ai {
+      border-color: rgba(167, 139, 250, 0.38);
+    }
+
+    .ruang-panel.panel-text-video {
+      border-color: rgba(129, 140, 248, 0.38);
+    }
+
+    .ruang-panel.panel-kisahlayar {
+      border-color: rgba(232, 184, 78, 0.38);
+    }
+
+    .ruang-panel.panel-kangbas-chat {
+      border-color: rgba(45, 212, 191, 0.38);
     }
 
     body.mode-kamar-penuh {
@@ -1810,7 +1931,7 @@
     }
 
     /* Responsive Breakpoints */
-    @media (max-width: 1080px) {
+    @media (max-width: 1360px) {
       .nav-links {
         display: none;
       }
@@ -1823,12 +1944,9 @@
       }
 
       .card,
-      .card.card-featured {
-        grid-column: span 1;
-      }
-
+      .card.card-featured,
       .card.card-ngaji {
-        grid-column: span 2;
+        grid-column: span 1;
       }
     }
 
@@ -1899,34 +2017,6 @@
       }
     }
 
-    /* Toast Keluar (Tekan Kembali 2x) */
-    .exit-toast {
-      position: fixed;
-      left: 50%;
-      bottom: 24px;
-      transform: translateX(-50%) translateY(18px);
-      z-index: 9998;
-      background: rgba(15, 23, 42, 0.94);
-      color: #f8fafc;
-      border: 1px solid rgba(96, 165, 250, 0.35);
-      border-radius: 12px;
-      padding: 11px 18px;
-      font-size: 13.5px;
-      font-weight: 600;
-      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55);
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.2s var(--ease-out), transform 0.2s var(--ease-out);
-      white-space: nowrap;
-      max-width: calc(100vw - 32px);
-      text-align: center;
-    }
-
-    .exit-toast.terlihat {
-      opacity: 1;
-      transform: translateX(-50%) translateY(0);
-    }
-
     @media (prefers-reduced-motion: reduce) {
       *,
       *::before,
@@ -1963,6 +2053,10 @@
         <button type="button" class="nav-link" id="nav-live-drive">Live Drive 24J</button>
         <button type="button" class="nav-link" id="nav-mesin-konten">Mesin Konten</button>
         <button type="button" class="nav-link" id="nav-konten-ngaji">Konten Ngaji</button>
+        <button type="button" class="nav-link" id="nav-studio-musik">Studio Musik AI</button>
+        <button type="button" class="nav-link" id="nav-text-video">Text to Video</button>
+        <button type="button" class="nav-link" id="nav-kisahlayar">KisahLayar AI</button>
+        <button type="button" class="nav-link" id="nav-kangbas-chat">Kangbas Chat AI</button>
       </nav>
     </div>
   </header>
@@ -2005,7 +2099,7 @@
         <source src="sambutan-kangbas.wav" type="audio/wav">
       </audio>
 
-      <!-- Lima Kamar Utama -->
+      <!-- Tujuh Kamar Utama -->
       <main class="grid-kamar">
       <!-- KAMAR PERTAMA -->
       <section class="card card-featured" aria-labelledby="judul-kamar-1">
@@ -2149,6 +2243,122 @@
           </button>
         </div>
       </section>
+
+      <!-- KAMAR KEENAM -->
+      <section class="card card-musik-ai" aria-labelledby="judul-kamar-6">
+        <img
+          src="/src/assets/images/studio_musik_ai_bg_1796430799323.jpg"
+          alt="Studio Musik dan Lagu AI Kangbas — Komposer Musik AI"
+          class="card-bg-img"
+          referrerpolicy="no-referrer"
+        >
+        <div class="card-top">
+          <div class="card-header-row">
+            <div class="card-icon-wrap" aria-hidden="true">🎵</div>
+            <div class="card-room-num">Kamar 06</div>
+          </div>
+          <h2 id="judul-kamar-6" class="card-title">
+            🎵 STUDIO MUSIK &amp; LAGU AI
+          </h2>
+          <div class="card-author">BY KANGBAS · KOMPOSER MUSIK AI</div>
+          <p class="card-desc">
+            Buat lagu baru dan komposisi musik AI secara langsung, jelajahi library,
+            serta simpan hasil musik Anda dengan praktis.
+          </p>
+        </div>
+        <div class="card-bottom">
+          <button type="button" id="buka-studio-musik" class="btn btn-ungu">
+            BUKA STUDIO MUSIK AI →
+          </button>
+        </div>
+      </section>
+
+      <!-- KAMAR KETUJUH -->
+      <section class="card card-text-video" aria-labelledby="judul-kamar-7">
+        <img
+          src="/src/assets/images/text_video_ai_bg_1796430800274.jpg"
+          alt="Text to Video dan Animasi Foto AI Kangbas"
+          class="card-bg-img"
+          referrerpolicy="no-referrer"
+        >
+        <div class="card-top">
+          <div class="card-header-row">
+            <div class="card-icon-wrap" aria-hidden="true">🎬</div>
+            <div class="card-room-num">Kamar 07</div>
+          </div>
+          <h2 id="judul-kamar-7" class="card-title">
+            🎬 TEXT TO VIDEO &amp; ANIMASI FOTO AI
+          </h2>
+          <div class="card-author">BY KANGBAS · VIDEO &amp; ANIMASI AI</div>
+          <p class="card-desc">
+            Ubah teks atau gambar menjadi video AI, animasikan foto,
+            tambahkan teks serta musik latar otomatis dalam satu aplikasi web.
+          </p>
+        </div>
+        <div class="card-bottom">
+          <button type="button" id="buka-text-video" class="btn btn-indigo">
+            BUKA TEXT TO VIDEO →
+          </button>
+        </div>
+      </section>
+
+      <!-- KAMAR KEDELAPAN -->
+      <section class="card card-kisahlayar" aria-labelledby="judul-kamar-8">
+        <img
+          src="/src/assets/images/kisahlayar_story_bg_1796492326960.jpg"
+          alt="KisahLayar Studio — Penyusun Prompt Cerita Sejarah & Rasio Video"
+          class="card-bg-img"
+          referrerpolicy="no-referrer"
+        >
+        <div class="card-top">
+          <div class="card-header-row">
+            <div class="card-icon-wrap" aria-hidden="true">📜</div>
+            <div class="card-room-num">Kamar 08</div>
+          </div>
+          <h2 id="judul-kamar-8" class="card-title">
+            📜 KISAHLAYAR STUDIO &amp; PROMPT CERITA
+          </h2>
+          <div class="card-author">BY KANGBAS · CERITA SEJARAH &amp; PROMPT</div>
+          <p class="card-desc">
+            Susun prompt cerita sejarah ke Gemini, atur rasio 16:9 atau 9:16,
+            jumlah bagian video, serta musik latar &amp; nuansa GIF dengan praktis.
+          </p>
+        </div>
+        <div class="card-bottom">
+          <button type="button" id="buka-kisahlayar" class="btn btn-cerita">
+            BUKA KISAHLAYAR STUDIO →
+          </button>
+        </div>
+      </section>
+
+      <!-- KAMAR KESEMBILAN -->
+      <section class="card card-kangbas-chat" aria-labelledby="judul-kamar-9">
+        <img
+          src="/src/assets/images/kangbas_chat_bg_1796492327320.jpg"
+          alt="Kangbas Chat AI — Ruang Chat Cerdas Gemini AI"
+          class="card-bg-img"
+          referrerpolicy="no-referrer"
+        >
+        <div class="card-top">
+          <div class="card-header-row">
+            <div class="card-icon-wrap" aria-hidden="true">💬</div>
+            <div class="card-room-num">Kamar 09</div>
+          </div>
+          <h2 id="judul-kamar-9" class="card-title">
+            💬 KANGBAS CHAT AI &amp; ASISTEN GEMINI
+          </h2>
+          <div class="card-author">BY KANGBAS · 4 PERSONA &amp; ANALISIS GAMBAR</div>
+          <p class="card-desc">
+            Ruang chat cerdas terintegrasi Gemini AI dengan 4 mode asisten (Umum, Kreatif,
+            Koding &amp; Mentor), multi kamar obrolan, serta analisis gambar multimodal.
+          </p>
+        </div>
+        <div class="card-bottom">
+          <button type="button" id="buka-kangbas-chat" class="btn btn-chat">
+            BUKA KANGBAS CHAT AI →
+          </button>
+        </div>
+      </section>
     </main>
 
     <!-- Kolom Komentar Pengunjung (Setelah Kamar Terakhir) -->
@@ -2184,6 +2394,10 @@
               <option value="Kamar 03">Kamar 03 — Live Drive 24 Jam</option>
               <option value="Kamar 04">Kamar 04 — Mesin Konten YT</option>
               <option value="Kamar 05">Kamar 05 — Kusus Konten Ngaji</option>
+              <option value="Kamar 06">Kamar 06 — Studio Musik &amp; Lagu AI</option>
+              <option value="Kamar 07">Kamar 07 — Text to Video AI</option>
+              <option value="Kamar 08">Kamar 08 — KisahLayar Studio</option>
+              <option value="Kamar 09">Kamar 09 — Kangbas Chat AI</option>
             </select>
           </div>
         </div>
@@ -2221,7 +2435,7 @@
         <details class="faq-item" open>
           <summary class="faq-q">Bagaimana cara bikin lagu atau membuat musik gratis untuk konten di Kangbas?</summary>
           <p class="faq-a">
-            Masuk ke Kamar 01 (Alat Konten YouTube Gratis Kangbas) untuk mengakses pembuat musik online gratis dan generator lagu bebas hak cipta bagi kreator konten YouTube tanpa ribet.
+            Masuk ke Kamar 01 (Alat Konten YouTube Gratis Kangbas) atau Kamar 06 (Studio Musik &amp; Lagu AI) untuk mengakses pembuat musik online dan komposer lagu AI bagi kreator konten tanpa ribet.
           </p>
         </details>
         <details class="faq-item" open>
@@ -2239,7 +2453,7 @@
         <details class="faq-item">
           <summary class="faq-q">Alat kreator YouTube apa saja yang tersedia secara gratis?</summary>
           <p class="faq-a">
-            Tersedia alat riset konten YouTube, peracik judul klik-tinggi, hook pembuka 5 detik, teks thumbnail, deskripsi SEO di Kamar 04 (Mesin Konten YT), serta ruang khusus konten ngaji dan dakwah di Kamar 05 (Kusus Konten Ngaji).
+            Tersedia alat riset konten YouTube di Kamar 04 (Mesin Konten YT), ruang khusus dakwah di Kamar 05 (Kusus Konten Ngaji), komposer lagu di Kamar 06 (Studio Musik &amp; Lagu AI), pembuat video AI di Kamar 07 (Text to Video), penyusun prompt cerita di Kamar 08 (KisahLayar Studio), serta ruang chat cerdas Gemini di Kamar 09 (Kangbas Chat AI).
           </p>
         </details>
       </div>
@@ -2429,6 +2643,58 @@
       </div>
     </section>
 
+    <!-- PANEL KAMAR KEENAM: STUDIO MUSIK & LAGU AI -->
+    <section id="studio-musik-panel" class="ruang-panel panel-webview panel-musik-ai" aria-live="polite" aria-label="Studio Musik dan Lagu AI">
+      <div class="drive-frame-wrap">
+        <iframe
+          id="studio-musik-iframe"
+          class="drive-frame"
+          title="Studio Musik &amp; Lagu AI"
+          loading="lazy"
+          allow="clipboard-read; clipboard-write; fullscreen">
+        </iframe>
+      </div>
+    </section>
+
+    <!-- PANEL KAMAR KETUJUH: TEXT TO VIDEO & ANIMASI FOTO AI -->
+    <section id="text-video-panel" class="ruang-panel panel-webview panel-text-video" aria-live="polite" aria-label="Text to Video dan Animasi Foto AI">
+      <div class="drive-frame-wrap">
+        <iframe
+          id="text-video-iframe"
+          class="drive-frame"
+          title="Text to Video &amp; Animasi Foto AI"
+          loading="lazy"
+          allow="clipboard-read; clipboard-write; fullscreen">
+        </iframe>
+      </div>
+    </section>
+
+    <!-- PANEL KAMAR KEDELAPAN: KISAHLAYAR STUDIO & PROMPT CERITA -->
+    <section id="kisahlayar-panel" class="ruang-panel panel-webview panel-kisahlayar" aria-live="polite" aria-label="KisahLayar Studio dan Prompt Cerita">
+      <div class="drive-frame-wrap">
+        <iframe
+          id="kisahlayar-iframe"
+          class="drive-frame"
+          title="KisahLayar Studio &amp; Prompt Cerita"
+          loading="lazy"
+          allow="clipboard-read; clipboard-write; fullscreen">
+        </iframe>
+      </div>
+    </section>
+
+    <!-- PANEL KAMAR KESEMBILAN: KANGBAS CHAT AI & ASISTEN GEMINI -->
+    <section id="kangbas-chat-panel" class="ruang-panel panel-webview panel-kangbas-chat" aria-live="polite" aria-label="Kangbas Chat AI dan Asisten Gemini">
+      <div class="drive-frame-wrap">
+        <iframe
+          id="kangbas-chat-iframe"
+          class="drive-frame"
+          title="Kangbas Chat AI &amp; Asisten Gemini"
+          loading="lazy"
+          allow="clipboard-read; clipboard-write; fullscreen">
+        </iframe>
+      </div>
+    </section>
+
     <footer class="footer">
       © Alat Konten Gratis Kangbas — <a href="https://kangbas.my.id" target="_blank" rel="noopener noreferrer">https://kangbas.my.id</a>
     </footer>
@@ -2461,10 +2727,6 @@
     </div>
   </div>
 
-  <div id="kangbas-exit-toast" class="exit-toast" role="status" aria-live="polite">
-    Tekan kembali sekali lagi untuk keluar
-  </div>
-
   <script>
   (function () {
     "use strict";
@@ -2480,7 +2742,6 @@
     // Elemen DOM Utama
     var modal = document.getElementById("kangbas-welcome-modal");
     var btnTutupSapaan = document.getElementById("btn-tutup-sapaan");
-    var exitToastEl = document.getElementById("kangbas-exit-toast");
 
     // Elemen Navigasi & Kamar
     var navBrand = document.getElementById("nav-brand");
@@ -2490,11 +2751,19 @@
     var navLiveDrive = document.getElementById("nav-live-drive");
     var navMesinKonten = document.getElementById("nav-mesin-konten");
     var navKontenNgaji = document.getElementById("nav-konten-ngaji");
+    var navStudioMusik = document.getElementById("nav-studio-musik");
+    var navTextVideo = document.getElementById("nav-text-video");
+    var navKisahLayar = document.getElementById("nav-kisahlayar");
+    var navKangbasChat = document.getElementById("nav-kangbas-chat");
 
     // URL layanan internal (disembunyikan dari tampilan halaman utama)
     var URL_ALAT_KONTEN = "https://alat-konten-yt-kangbas.kangbas9411.workers.dev";
     var URL_BRANGKAS_PRO = "https://berangkas-drive.kangbas9411.workers.dev";
-    var URL_KONTEN_NGAJI = "https://mesin-yt-kangbas.kangbas9411.workers.dev";
+    var URL_KONTEN_NGAJI = "https://konten-murotak.kangbas9411.workers.dev";
+    var URL_STUDIO_MUSIK = "https://bold-star-0ac0.kangbas9411.workers.dev";
+    var URL_TEXT_VIDEO = "https://dark-union-6cfc.kangbas9411.workers.dev";
+    var URL_KISAHLAYAR = "https://alat-bembuat-cerita.kangbas9411.workers.dev";
+    var URL_KANGBAS_CHAT = "https://alat-prom-musik.kangbas9411.workers.dev";
 
     var bukaAlatKonten = document.getElementById("buka-alat-konten");
     var alatKontenPanel = document.getElementById("alat-konten-panel");
@@ -2513,6 +2782,22 @@
     var bukaKontenNgaji = document.getElementById("buka-konten-ngaji");
     var kontenNgajiPanel = document.getElementById("konten-ngaji-panel");
     var kontenNgajiIframe = document.getElementById("konten-ngaji-iframe");
+
+    var bukaStudioMusik = document.getElementById("buka-studio-musik");
+    var studioMusikPanel = document.getElementById("studio-musik-panel");
+    var studioMusikIframe = document.getElementById("studio-musik-iframe");
+
+    var bukaTextVideo = document.getElementById("buka-text-video");
+    var textVideoPanel = document.getElementById("text-video-panel");
+    var textVideoIframe = document.getElementById("text-video-iframe");
+
+    var bukaKisahLayar = document.getElementById("buka-kisahlayar");
+    var kisahLayarPanel = document.getElementById("kisahlayar-panel");
+    var kisahLayarIframe = document.getElementById("kisahlayar-iframe");
+
+    var bukaKangbasChat = document.getElementById("buka-kangbas-chat");
+    var kangbasChatPanel = document.getElementById("kangbas-chat-panel");
+    var kangbasChatIframe = document.getElementById("kangbas-chat-iframe");
 
     // Elemen Audio Sambutan (Putar 1 Kali Saja)
     var audioEl = document.getElementById("audio-sambutan");
@@ -2713,12 +2998,10 @@
     // Jika autoplay diblokir browser, putar 1 kali saat masuk ke halaman utama
     btnTutupSapaan.addEventListener("click", function () {
       modal.classList.add("tersembunyi");
-      pastikanHistoryDasbor();
       putarSambutanSekali();
     });
 
     document.addEventListener("pointerdown", function () {
-      pastikanHistoryDasbor();
       if (!sudahDiputarSekali && !sedangBicara) {
         putarSambutanSekali();
       }
@@ -2732,7 +3015,11 @@
         navBrangkas,
         navLiveDrive,
         navMesinKonten,
-        navKontenNgaji
+        navKontenNgaji,
+        navStudioMusik,
+        navTextVideo,
+        navKisahLayar,
+        navKangbasChat
       ].forEach(function (btn) {
         if (btn) btn.classList.remove("aktif");
       });
@@ -2747,51 +3034,13 @@
       brangkasPanel,
       liveDrivePanel,
       mesinKontenPanel,
-      kontenNgajiPanel
+      kontenNgajiPanel,
+      studioMusikPanel,
+      textVideoPanel,
+      kisahLayarPanel,
+      kangbasChatPanel
     ];
-
-    var historySiap = false;
-    var siapKeluar = false;
-    var timerKeluar = null;
-
-    if (window.history && window.history.replaceState) {
-      try {
-        window.history.replaceState({ kangbasRole: "exit-base" }, "", window.location.pathname + window.location.search);
-      } catch (e) {}
-    }
-
-    function pastikanHistoryDasbor() {
-      if (!window.history || !window.history.pushState) return;
-      var st = window.history.state;
-      if (!historySiap || !st || st.kangbasRole === "exit-base") {
-        try {
-          if (!st || !st.kangbasRole) {
-            window.history.replaceState({ kangbasRole: "exit-base" }, "", window.location.pathname + window.location.search);
-          }
-          window.history.pushState({ kangbasRole: "dashboard" }, "", "#beranda");
-          historySiap = true;
-        } catch (e) {}
-      }
-    }
-
-    function sembunyikanToastKeluar() {
-      siapKeluar = false;
-      if (timerKeluar) {
-        clearTimeout(timerKeluar);
-        timerKeluar = null;
-      }
-      if (exitToastEl) exitToastEl.classList.remove("terlihat");
-    }
-
-    function tampilkanToastKeluar() {
-      siapKeluar = true;
-      if (exitToastEl) exitToastEl.classList.add("terlihat");
-      if (timerKeluar) clearTimeout(timerKeluar);
-      timerKeluar = setTimeout(function () {
-        siapKeluar = false;
-        if (exitToastEl) exitToastEl.classList.remove("terlihat");
-      }, 2200);
-    }
+    var scrollDasborTerakhir = 0;
 
     function panelSedangAktif() {
       for (var i = 0; i < semuaPanel.length; i++) {
@@ -2809,8 +3058,9 @@
     }
 
     function masukModeKamar(panel, navBtn, skipHistory) {
-      sembunyikanToastKeluar();
-      pastikanHistoryDasbor();
+      if (!panelSedangAktif()) {
+        scrollDasborTerakhir = window.scrollY || window.pageYOffset || 0;
+      }
       tutupSemuaPanel();
       document.body.classList.add("mode-kamar-penuh");
       if (dasborUtamaEl) dasborUtamaEl.classList.add("is-hidden");
@@ -2824,21 +3074,35 @@
       window.scrollTo({ top: 0, behavior: "auto" });
 
       if (!skipHistory && panel && window.history && window.history.pushState) {
-        try {
-          window.history.pushState({ kangbasRole: "kamar", panelId: panel.id }, "", "#" + panel.id);
-        } catch (e) {}
+        var targetHash = "#" + panel.id;
+        if (window.location.hash !== targetHash) {
+          try {
+            window.history.pushState({ kangbasRole: "kamar", panelId: panel.id }, "", targetHash);
+          } catch (e) {}
+        }
       }
     }
 
-    function tampilkanBeranda() {
-      sembunyikanToastKeluar();
+    function tampilkanBeranda(skipHistory) {
+      var sedangDiKamar = Boolean(panelSedangAktif());
       tutupSemuaPanel();
       document.body.classList.remove("mode-kamar-penuh");
       if (dasborUtamaEl) dasborUtamaEl.classList.remove("is-hidden");
       if (footerEl) footerEl.classList.remove("is-hidden");
       if (containerEl) containerEl.classList.remove("mode-kamar");
       setNavAktif(navBeranda);
-      window.scrollTo({ top: 0, behavior: "smooth" });
+
+      if (!skipHistory && sedangDiKamar && window.history && window.history.pushState) {
+        try {
+          window.history.pushState({ kangbasRole: "dashboard" }, "", window.location.pathname + window.location.search);
+        } catch (e) {}
+      }
+
+      if (sedangDiKamar) {
+        window.scrollTo({ top: scrollDasborTerakhir || 0, behavior: "auto" });
+      } else {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
     }
 
     function tampilkanAlatKonten(skipHistory) {
@@ -2870,6 +3134,34 @@
       }
     }
 
+    function tampilkanStudioMusik(skipHistory) {
+      masukModeKamar(studioMusikPanel, navStudioMusik, skipHistory);
+      if (studioMusikIframe && !studioMusikIframe.getAttribute("src")) {
+        studioMusikIframe.setAttribute("src", URL_STUDIO_MUSIK);
+      }
+    }
+
+    function tampilkanTextVideo(skipHistory) {
+      masukModeKamar(textVideoPanel, navTextVideo, skipHistory);
+      if (textVideoIframe && !textVideoIframe.getAttribute("src")) {
+        textVideoIframe.setAttribute("src", URL_TEXT_VIDEO);
+      }
+    }
+
+    function tampilkanKisahLayar(skipHistory) {
+      masukModeKamar(kisahLayarPanel, navKisahLayar, skipHistory);
+      if (kisahLayarIframe && !kisahLayarIframe.getAttribute("src")) {
+        kisahLayarIframe.setAttribute("src", URL_KISAHLAYAR);
+      }
+    }
+
+    function tampilkanKangbasChat(skipHistory) {
+      masukModeKamar(kangbasChatPanel, navKangbasChat, skipHistory);
+      if (kangbasChatIframe && !kangbasChatIframe.getAttribute("src")) {
+        kangbasChatIframe.setAttribute("src", URL_KANGBAS_CHAT);
+      }
+    }
+
     bukaAlatKonten.addEventListener("click", function () { tampilkanAlatKonten(false); });
     navAlatKonten.addEventListener("click", function () { tampilkanAlatKonten(false); });
 
@@ -2885,67 +3177,74 @@
     bukaKontenNgaji.addEventListener("click", function () { tampilkanKontenNgaji(false); });
     navKontenNgaji.addEventListener("click", function () { tampilkanKontenNgaji(false); });
 
+    bukaStudioMusik.addEventListener("click", function () { tampilkanStudioMusik(false); });
+    navStudioMusik.addEventListener("click", function () { tampilkanStudioMusik(false); });
+
+    bukaTextVideo.addEventListener("click", function () { tampilkanTextVideo(false); });
+    navTextVideo.addEventListener("click", function () { tampilkanTextVideo(false); });
+
+    bukaKisahLayar.addEventListener("click", function () { tampilkanKisahLayar(false); });
+    navKisahLayar.addEventListener("click", function () { tampilkanKisahLayar(false); });
+
+    bukaKangbasChat.addEventListener("click", function () { tampilkanKangbasChat(false); });
+    navKangbasChat.addEventListener("click", function () { tampilkanKangbasChat(false); });
+
     navBrand.addEventListener("click", function (e) {
       e.preventDefault();
-      tampilkanBeranda();
+      tampilkanBeranda(false);
     });
-    navBeranda.addEventListener("click", tampilkanBeranda);
+    navBeranda.addEventListener("click", function () {
+      tampilkanBeranda(false);
+    });
 
-    // Handler tombol Kembali (Back) perangkat HP & browser
+    function sinkronkanDenganLokasi(stateObj) {
+      var st = stateObj || (window.history ? window.history.state : null) || {};
+      var panelId = st.panelId || (window.location.hash ? window.location.hash.replace(/^#/, "") : "");
+
+      if (panelId === "alat-konten-panel") {
+        tampilkanAlatKonten(true);
+      } else if (panelId === "brangkas-panel") {
+        tampilkanBrangkasPro(true);
+      } else if (panelId === "live-drive-panel") {
+        tampilkanLiveDrive(true);
+      } else if (panelId === "mesin-konten-panel") {
+        tampilkanMesinKonten(true);
+      } else if (panelId === "konten-ngaji-panel") {
+        tampilkanKontenNgaji(true);
+      } else if (panelId === "studio-musik-panel") {
+        tampilkanStudioMusik(true);
+      } else if (panelId === "text-video-panel") {
+        tampilkanTextVideo(true);
+      } else if (panelId === "kisahlayar-panel") {
+        tampilkanKisahLayar(true);
+      } else if (panelId === "kangbas-chat-panel") {
+        tampilkanKangbasChat(true);
+      } else if (panelSedangAktif()) {
+        tampilkanBeranda(true);
+      }
+    }
+
+    // Handler tombol Kembali (Back) selalu kembali ke halaman/tampilan sebelumnya
     window.addEventListener("popstate", function (e) {
-      var st = e.state || {};
-      var aktif = panelSedangAktif();
-
-      // 1. Jika sedang di dalam lemari/kamar -> kembali ke dasbor utama
-      if (aktif) {
-        tampilkanBeranda();
-        if (st.kangbasRole === "exit-base" && window.history && window.history.pushState) {
-          try {
-            window.history.pushState({ kangbasRole: "dashboard" }, "", "#beranda");
-          } catch (err) {}
-        }
-        return;
-      }
-
-      // 2. Jika menekan Forward ke kamar dari riwayat
-      if (st.kangbasRole === "kamar" && st.panelId) {
-        if (st.panelId === "alat-konten-panel") tampilkanAlatKonten(true);
-        else if (st.panelId === "brangkas-panel") tampilkanBrangkasPro(true);
-        else if (st.panelId === "live-drive-panel") tampilkanLiveDrive(true);
-        else if (st.panelId === "mesin-konten-panel") tampilkanMesinKonten(true);
-        else if (st.panelId === "konten-ngaji-panel") tampilkanKontenNgaji(true);
-        return;
-      }
-
-      // 3. Jika sudah berada di dasbor utama -> butuh tekan Kembali 2x untuk keluar
-      if (!st.kangbasRole || st.kangbasRole === "exit-base") {
-        if (siapKeluar) {
-          sembunyikanToastKeluar();
-          if (window.history && window.history.back) {
-            window.history.back();
-          }
-        } else {
-          tampilkanToastKeluar();
-          if (window.history && window.history.pushState) {
-            try {
-              window.history.pushState({ kangbasRole: "dashboard" }, "", "#beranda");
-            } catch (err) {}
-          }
-        }
-      }
+      sinkronkanDenganLokasi(e.state);
     });
 
-    // Tutup modal atau kembali dari kamar dengan tombol Escape
+    window.addEventListener("hashchange", function () {
+      sinkronkanDenganLokasi(window.history ? window.history.state : null);
+    });
+
+    sinkronkanDenganLokasi(window.history ? window.history.state : null);
+
+    // Tutup modal atau kembali ke halaman sebelumnya dengan tombol Escape
     document.addEventListener("keydown", function (e) {
       if (e.key === "Escape") {
         if (!modal.classList.contains("tersembunyi")) {
           modal.classList.add("tersembunyi");
-          pastikanHistoryDasbor();
         } else if (panelSedangAktif()) {
           if (window.history && window.history.back) {
             window.history.back();
           } else {
-            tampilkanBeranda();
+            tampilkanBeranda(true);
           }
         }
       }

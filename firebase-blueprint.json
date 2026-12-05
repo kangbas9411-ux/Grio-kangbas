@@ -21,7 +21,7 @@
         "roomTag": {
           "type": "string",
           "description": "Topic or room label selected by the commenter.",
-          "enum": ["Umum", "Kamar 01", "Kamar 02", "Kamar 03", "Kamar 04", "Kamar 05"],
+          "enum": ["Umum", "Kamar 01", "Kamar 02", "Kamar 03", "Kamar 04", "Kamar 05", "Kamar 06", "Kamar 07", "Kamar 08", "Kamar 09"],
           "minLength": 4,
           "maxLength": 12
         },
