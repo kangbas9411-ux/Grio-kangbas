@@ -224,14 +224,21 @@
       display: inline-flex;
       align-items: center;
       gap: 10px;
+      min-width: 0;
+      flex: 1 1 auto;
       font-family: "Plus Jakarta Sans", system-ui, sans-serif;
       font-size: 16px;
       font-weight: 800;
       letter-spacing: -0.02em;
       color: var(--text-primary);
       text-decoration: none;
+    }
+
+    .brand-link span {
+      overflow: hidden;
+      text-overflow: ellipsis;
       white-space: nowrap;
-      flex-shrink: 0;
+      min-width: 0;
     }
 
     .brand-avatar {
@@ -317,9 +324,30 @@
     }
 
     .btn-topbar-login {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 1px;
+      padding: 5px 13px;
+      line-height: 1.05;
       border: 1px solid rgba(147, 197, 253, 0.45);
       background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
       color: #ffffff;
+    }
+
+    .btn-topbar-login .btn-masuk-kecil {
+      font-size: 9.5px;
+      font-weight: 300;
+      letter-spacing: 0.04em;
+      opacity: 0.88;
+      text-transform: lowercase;
+    }
+
+    .btn-topbar-login .btn-masuk-besar {
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
     }
 
     .btn-topbar-admin {
@@ -1938,11 +1966,11 @@
 
     .modal-text {
       font-size: 15px;
-      line-height: 1.85;
+      line-height: 1.65;
       color: var(--text-secondary);
       white-space: pre-line;
-      margin-bottom: 22px;
-      padding: 14px 16px;
+      margin-bottom: 16px;
+      padding: 12px 14px;
       border-radius: 14px;
       background: rgba(5, 9, 20, 0.45);
       border: 1px solid var(--border-subtle);
@@ -2090,6 +2118,28 @@
       font-weight: 900;
       font-size: 14px;
       flex-shrink: 0;
+    }
+
+    .btn-google-gate .btn-masuk-stack {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      line-height: 1.05;
+    }
+
+    .btn-google-gate .btn-masuk-kecil {
+      font-size: 11px;
+      font-weight: 300;
+      color: #475569;
+      letter-spacing: 0.04em;
+      text-transform: lowercase;
+    }
+
+    .btn-google-gate .btn-masuk-besar {
+      font-size: 15px;
+      font-weight: 800;
+      color: #0f172a;
+      letter-spacing: 0.06em;
     }
 
     .btn-ganti-akun {
@@ -2568,11 +2618,32 @@
 
     @media (max-width: 540px) {
       .topbar-inner {
-        padding: 12px 16px;
+        padding: 10px 12px;
+        gap: 10px;
       }
 
       .brand-link {
-        font-size: clamp(13px, 4vw, 17px);
+        font-size: clamp(12.5px, 3.6vw, 15px);
+        gap: 8px;
+      }
+
+      .brand-avatar {
+        width: 28px;
+        height: 28px;
+      }
+
+      .topbar-actions {
+        gap: 6px;
+      }
+
+      .btn-topbar-admin,
+      .btn-topbar-logout {
+        padding: 6px 9px;
+        font-size: 11.5px;
+      }
+
+      .btn-topbar-login {
+        padding: 4px 10px;
       }
 
       .container {
@@ -2623,7 +2694,7 @@
     }
   </style>
 </head>
-<body class="portal-terkunci">
+<body>
   <div class="ambient-glow" aria-hidden="true">
     <div class="ambient-orb ambient-orb-1"></div>
     <div class="ambient-orb ambient-orb-2"></div>
@@ -3436,20 +3507,22 @@
       <h2 id="modal-judul-sambutan" class="modal-title">
         Assalamualaikum, Sugeng Rawuh!
       </h2>
-      <p id="modal-pesan-sambutan" class="modal-text">
-        Assalamualaikum...<br>
-        Sugeng rawuh di Alat Konten Gratis Kangbas.<br>
-        Monggo, silakan buat karya njenengan.<br>
-        Mugo-mugo berkah... Aamiin. 🤲
-      </p>
+      <p id="modal-pesan-sambutan" class="modal-text">Assalamualaikum...
+Sugeng rawuh di Alat Konten Gratis Kangbas.
+Monggo, silakan buat karya njenengan.
+Mugo-mugo berkah... Aamiin. 🤲</p>
       <div id="modal-auth-box" class="modal-auth-box">
-        <p class="modal-login-hint">Silakan masuk dengan akun Google Anda terlebih dahulu untuk membuka seluruh kamar di Griyo Kangbas.</p>
+        <p class="modal-login-hint">Opsional: masuk dengan akun Google Anda untuk mencatat kunjungan dan membuka komentar, atau langsung masuk ke Griyo Kangbas.</p>
       </div>
       <div class="modal-actions">
-        <button type="button" id="btn-login-google-gate" class="btn-google-gate">
-          <span class="g-icon" aria-hidden="true">G</span> Masuk dengan Google untuk Buka Griyo Kangbas →
+        <button type="button" id="btn-login-google-gate" class="btn-google-gate" aria-label="Masuk dengan Google">
+          <span class="g-icon" aria-hidden="true">G</span>
+          <span class="btn-masuk-stack">
+            <span class="btn-masuk-kecil">klik</span>
+            <span class="btn-masuk-besar">MASUK</span>
+          </span>
         </button>
-        <button type="button" id="btn-tutup-sapaan" class="btn-masuk is-hidden">
+        <button type="button" id="btn-tutup-sapaan" class="btn-masuk">
           Masuk ke Alat Konten Gratis Kangbas →
         </button>
         <button type="button" id="btn-ganti-akun-modal" class="btn-ganti-akun is-hidden">
@@ -3802,10 +3875,6 @@
     }
 
     function masukModeKamar(panel, navBtn, skipHistory) {
-      if (document.body.classList.contains("portal-terkunci")) {
-        if (modal) modal.classList.remove("tersembunyi");
-        return;
-      }
       if (!panelSedangAktif()) {
         scrollDasborTerakhir = window.scrollY || window.pageYOffset || 0;
       }
@@ -4006,9 +4075,7 @@
     document.addEventListener("keydown", function (e) {
       if (e.key === "Escape") {
         if (!modal.classList.contains("tersembunyi")) {
-          if (!document.body.classList.contains("portal-terkunci")) {
-            modal.classList.add("tersembunyi");
-          }
+          modal.classList.add("tersembunyi");
         } else if (panelSedangAktif()) {
           if (window.history && window.history.back) {
             window.history.back();

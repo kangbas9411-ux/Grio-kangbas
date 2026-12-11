@@ -1,6 +1,5 @@
 import {
   onAuthStateChanged,
-  signInWithPopup,
   signOut,
   type User,
 } from 'firebase/auth';
@@ -19,10 +18,11 @@ import {
 import {
   auth,
   db,
-  googleProvider,
+  formatAuthErrorMessage,
   handleFirestoreError,
   isAdminUser,
   OperationType,
+  signInWithGoogleSmart,
   testConnection,
 } from './firebaseClient';
 import { initPortalAuthAndAdmin } from './portalAdmin';
@@ -136,11 +136,11 @@ function initKomentarSection(): void {
       loginBtn.addEventListener('click', async () => {
         setStatus('');
         try {
-          await signInWithPopup(auth, googleProvider);
+          await signInWithGoogleSmart();
         } catch (err) {
-          const msg = err instanceof Error ? err.message : '';
-          if (!msg.includes('popup-closed-by-user')) {
-            setStatus('Gagal masuk dengan Google. Silakan coba lagi.', 'galat');
+          const friendly = formatAuthErrorMessage(err);
+          if (friendly) {
+            setStatus(friendly, 'galat');
           }
         }
       });

@@ -1,5 +1,12 @@
 import { initializeApp } from 'firebase/app';
-import { getAuth, GoogleAuthProvider, type User } from 'firebase/auth';
+import {
+  getAuth,
+  GoogleAuthProvider,
+  signInWithPopup,
+  signInWithRedirect,
+  type User,
+  type UserCredential,
+} from 'firebase/auth';
 import { doc, getDocFromServer, getFirestore } from 'firebase/firestore';
 import firebaseConfig from '../firebase-applet-config.json';
 
@@ -19,6 +26,53 @@ export const ADMIN_EMAILS = [
 export function isAdminUser(user: User | null): boolean {
   if (!user || !user.emailVerified || !user.email) return false;
   return (ADMIN_EMAILS as readonly string[]).includes(user.email.trim().toLowerCase());
+}
+
+export function getFirebaseAuthErrorCode(error: unknown): string {
+  if (error && typeof error === 'object' && 'code' in error) {
+    const code = (error as { code?: unknown }).code;
+    if (typeof code === 'string') return code;
+  }
+  const msg = error instanceof Error ? error.message : String(error || '');
+  const match = msg.match(/auth\/[a-z0-9-]+/i);
+  return match ? match[0].toLowerCase() : '';
+}
+
+export function formatAuthErrorMessage(error: unknown): string {
+  const code = getFirebaseAuthErrorCode(error);
+  if (code === 'auth/popup-closed-by-user') {
+    return '';
+  }
+  if (code === 'auth/unauthorized-domain') {
+    const host = typeof window !== 'undefined' ? window.location.hostname : 'domain ini';
+    return `Domain "${host}" belum didaftarkan di Authorized Domains Firebase Authentication. Silakan tambahkan "${host}" di Firebase Console → Authentication → Settings → Authorized domains, atau langsung klik tombol Masuk di bawah.`;
+  }
+  if (code === 'auth/popup-blocked') {
+    return 'Pop-up login diblokir browser. Mengalihkan ke halaman login Google...';
+  }
+  if (code === 'auth/network-request-failed') {
+    return 'Koneksi internet bermasalah saat menghubungi Google. Periksa jaringan Anda lalu coba lagi.';
+  }
+  if (code === 'auth/operation-not-supported-in-this-environment') {
+    return 'Browser dalam aplikasi ini membatasi jendela pop-up. Coba buka di browser Chrome utama atau klik Masuk di bawah.';
+  }
+  return 'Gagal masuk dengan Google. Pastikan pop-up browser diizinkan lalu coba lagi.';
+}
+
+export async function signInWithGoogleSmart(): Promise<UserCredential | null> {
+  try {
+    return await signInWithPopup(auth, googleProvider);
+  } catch (error) {
+    const code = getFirebaseAuthErrorCode(error);
+    if (
+      code === 'auth/popup-blocked' ||
+      code === 'auth/operation-not-supported-in-this-environment'
+    ) {
+      await signInWithRedirect(auth, googleProvider);
+      return null;
+    }
+    throw error;
+  }
 }
 
 export enum OperationType {

@@ -1,6 +1,6 @@
 import {
+  getRedirectResult,
   onAuthStateChanged,
-  signInWithPopup,
   signOut,
   type User,
 } from 'firebase/auth';
@@ -22,10 +22,11 @@ import {
 import {
   auth,
   db,
-  googleProvider,
+  formatAuthErrorMessage,
   handleFirestoreError,
   isAdminUser,
   OperationType,
+  signInWithGoogleSmart,
   testConnection,
 } from './firebaseClient';
 
@@ -489,8 +490,8 @@ export function initPortalAuthAndAdmin(): void {
       btnLoginGate.textContent = 'Menghubungkan ke Google...';
     }
     try {
-      const cred = await signInWithPopup(auth, googleProvider);
-      if (cred.user) {
+      const cred = await signInWithGoogleSmart();
+      if (cred?.user) {
         try {
           sessionStorage.setItem(SESSION_LOGGED_KEY, cred.user.uid);
         } catch {
@@ -503,14 +504,15 @@ export function initPortalAuthAndAdmin(): void {
         }
       }
     } catch (error) {
-      const msg = error instanceof Error ? error.message : '';
-      if (!msg.includes('popup-closed-by-user')) {
-        setModalError('Gagal masuk dengan Google. Pastikan pop-up browser diizinkan lalu coba lagi.');
+      const friendly = formatAuthErrorMessage(error);
+      if (friendly) {
+        setModalError(friendly);
       }
     } finally {
       if (btnLoginGate) {
         btnLoginGate.disabled = false;
-        btnLoginGate.innerHTML = '<span class="g-icon" aria-hidden="true">G</span> Masuk dengan Google untuk Buka Griyo Kangbas →';
+        btnLoginGate.innerHTML =
+          '<span class="g-icon" aria-hidden="true">G</span><span class="btn-masuk-stack"><span class="btn-masuk-kecil">klik</span><span class="btn-masuk-besar">MASUK</span></span>';
       }
     }
   }
@@ -881,13 +883,12 @@ export function initPortalAuthAndAdmin(): void {
   function renderAuthUi(user: User | null): void {
     const adminActive = isAdminUser(user);
     document.body.classList.toggle('is-admin-user', adminActive);
+    document.body.classList.remove('portal-terkunci');
 
-    // Portal lock gate until verified Google login
-    const unlocked = Boolean(user && user.emailVerified);
-    document.body.classList.toggle('portal-terkunci', !unlocked);
+    const signedIn = Boolean(user && user.emailVerified);
 
     if (modalAuthBox) {
-      if (unlocked && user) {
+      if (signedIn && user) {
         modalAuthBox.innerHTML = `
           <div class="modal-user-card">
             ${
@@ -903,23 +904,23 @@ export function initPortalAuthAndAdmin(): void {
         `;
       } else {
         modalAuthBox.innerHTML =
-          '<p class="modal-login-hint">Silakan masuk dengan akun Google Anda terlebih dahulu untuk membuka seluruh kamar di Griyo Kangbas.</p>';
+          '<p class="modal-login-hint">Masuk dengan Google (opsional untuk tamu, wajib untuk Admin &amp; komentar), atau langsung lanjut buka Griyo Kangbas di bawah.</p>';
       }
     }
 
     if (btnLoginGate) {
-      btnLoginGate.classList.toggle('is-hidden', unlocked);
+      btnLoginGate.classList.toggle('is-hidden', signedIn);
     }
     if (btnMasukModal) {
-      btnMasukModal.classList.toggle('is-hidden', !unlocked);
+      btnMasukModal.classList.remove('is-hidden');
     }
     if (btnSwitchModal) {
-      btnSwitchModal.classList.toggle('is-hidden', !unlocked);
+      btnSwitchModal.classList.toggle('is-hidden', !signedIn);
     }
 
     if (topbarUserArea) {
       topbarUserArea.innerHTML = '';
-      if (unlocked && user) {
+      if (signedIn && user) {
         const chip = document.createElement('div');
         chip.className = 'topbar-user-chip';
         const nameSpan = document.createElement('span');
@@ -933,7 +934,8 @@ export function initPortalAuthAndAdmin(): void {
           adminBtn.type = 'button';
           adminBtn.id = 'btn-topbar-admin';
           adminBtn.className = 'btn-topbar-admin';
-          adminBtn.textContent = '⚙️ Pengaturan Admin';
+          adminBtn.textContent = '⚙️ Admin';
+          adminBtn.title = 'Pengaturan Admin';
           adminBtn.addEventListener('click', () => openAdminPanel('layout'));
           topbarUserArea.appendChild(adminBtn);
         }
@@ -952,7 +954,8 @@ export function initPortalAuthAndAdmin(): void {
         loginBtn.type = 'button';
         loginBtn.id = 'btn-topbar-login';
         loginBtn.className = 'btn-topbar-login';
-        loginBtn.textContent = 'Masuk Google';
+        loginBtn.setAttribute('aria-label', 'Masuk dengan Google');
+        loginBtn.innerHTML = '<span class="btn-masuk-kecil">klik</span><span class="btn-masuk-besar">MASUK</span>';
         loginBtn.addEventListener('click', () => {
           void handleGoogleLogin(true);
         });
@@ -1151,6 +1154,23 @@ export function initPortalAuthAndAdmin(): void {
       stopAdminRealtimeLogs();
     }
   });
+
+  void getRedirectResult(auth)
+    .then(async (res) => {
+      if (res?.user && res.user.emailVerified) {
+        try {
+          sessionStorage.setItem(SESSION_LOGGED_KEY, res.user.uid);
+        } catch {
+          // Ignore storage error
+        }
+        await recordVisitorActivity(res.user, 'login', 'Masuk Griyo Kangbas', true);
+        modalEl?.classList.add('tersembunyi');
+      }
+    })
+    .catch((err) => {
+      const friendly = formatAuthErrorMessage(err);
+      if (friendly) setModalError(friendly);
+    });
 
   void loadInitialSiteConfig();
   subscribeSiteConfig();
