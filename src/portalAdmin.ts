@@ -534,6 +534,7 @@ export function initPortalAuthAndAdmin(): void {
       // Ignore storage error
     }
     window.__kangbasBukaBeranda?.();
+    modalEl?.classList.remove('tersembunyi');
     await signOut(auth);
   }
 
@@ -882,13 +883,16 @@ export function initPortalAuthAndAdmin(): void {
 
   function renderAuthUi(user: User | null): void {
     const adminActive = isAdminUser(user);
-    document.body.classList.toggle('is-admin-user', adminActive);
-    document.body.classList.remove('portal-terkunci');
-
     const signedIn = Boolean(user && user.emailVerified);
+    document.body.classList.toggle('is-admin-user', adminActive);
+    document.body.classList.toggle('portal-terkunci', !signedIn);
+    if (!signedIn && modalEl) {
+      modalEl.classList.remove('tersembunyi');
+    }
 
     if (modalAuthBox) {
       if (signedIn && user) {
+        modalAuthBox.classList.remove('is-hidden');
         modalAuthBox.innerHTML = `
           <div class="modal-user-card">
             ${
@@ -903,8 +907,8 @@ export function initPortalAuthAndAdmin(): void {
           </div>
         `;
       } else {
-        modalAuthBox.innerHTML =
-          '<p class="modal-login-hint">Masuk dengan Google (opsional untuk tamu, wajib untuk Admin &amp; komentar), atau langsung lanjut buka Griyo Kangbas di bawah.</p>';
+        modalAuthBox.classList.add('is-hidden');
+        modalAuthBox.innerHTML = '';
       }
     }
 
@@ -912,7 +916,7 @@ export function initPortalAuthAndAdmin(): void {
       btnLoginGate.classList.toggle('is-hidden', signedIn);
     }
     if (btnMasukModal) {
-      btnMasukModal.classList.remove('is-hidden');
+      btnMasukModal.classList.toggle('is-hidden', !signedIn);
     }
     if (btnSwitchModal) {
       btnSwitchModal.classList.toggle('is-hidden', !signedIn);

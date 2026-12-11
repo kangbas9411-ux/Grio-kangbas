@@ -45,7 +45,7 @@ export function formatAuthErrorMessage(error: unknown): string {
   }
   if (code === 'auth/unauthorized-domain') {
     const host = typeof window !== 'undefined' ? window.location.hostname : 'domain ini';
-    return `Domain "${host}" belum didaftarkan di Authorized Domains Firebase Authentication. Silakan tambahkan "${host}" di Firebase Console → Authentication → Settings → Authorized domains, atau langsung klik tombol Masuk di bawah.`;
+    return `Domain "${host}" belum didaftarkan di Authorized Domains Firebase Authentication. Silakan tambahkan "${host}" di Firebase Console → Authentication → Settings → Authorized domains agar login Google dapat digunakan.`;
   }
   if (code === 'auth/popup-blocked') {
     return 'Pop-up login diblokir browser. Mengalihkan ke halaman login Google...';
@@ -54,7 +54,7 @@ export function formatAuthErrorMessage(error: unknown): string {
     return 'Koneksi internet bermasalah saat menghubungi Google. Periksa jaringan Anda lalu coba lagi.';
   }
   if (code === 'auth/operation-not-supported-in-this-environment') {
-    return 'Browser dalam aplikasi ini membatasi jendela pop-up. Coba buka di browser Chrome utama atau klik Masuk di bawah.';
+    return 'Browser dalam aplikasi ini membatasi jendela pop-up. Silakan buka di browser Chrome utama lalu coba lagi.';
   }
   return 'Gagal masuk dengan Google. Pastikan pop-up browser diizinkan lalu coba lagi.';
 }

@@ -2694,7 +2694,7 @@
     }
   </style>
 </head>
-<body>
+<body class="portal-terkunci">
   <div class="ambient-glow" aria-hidden="true">
     <div class="ambient-orb ambient-orb-1"></div>
     <div class="ambient-orb ambient-orb-2"></div>
@@ -3511,9 +3511,7 @@
 Sugeng rawuh di Alat Konten Gratis Kangbas.
 Monggo, silakan buat karya njenengan.
 Mugo-mugo berkah... Aamiin. 🤲</p>
-      <div id="modal-auth-box" class="modal-auth-box">
-        <p class="modal-login-hint">Opsional: masuk dengan akun Google Anda untuk mencatat kunjungan dan membuka komentar, atau langsung masuk ke Griyo Kangbas.</p>
-      </div>
+      <div id="modal-auth-box" class="modal-auth-box is-hidden"></div>
       <div class="modal-actions">
         <button type="button" id="btn-login-google-gate" class="btn-google-gate" aria-label="Masuk dengan Google">
           <span class="g-icon" aria-hidden="true">G</span>
@@ -3522,7 +3520,7 @@ Mugo-mugo berkah... Aamiin. 🤲</p>
             <span class="btn-masuk-besar">MASUK</span>
           </span>
         </button>
-        <button type="button" id="btn-tutup-sapaan" class="btn-masuk">
+        <button type="button" id="btn-tutup-sapaan" class="btn-masuk is-hidden">
           Masuk ke Alat Konten Gratis Kangbas →
         </button>
         <button type="button" id="btn-ganti-akun-modal" class="btn-ganti-akun is-hidden">
@@ -3805,6 +3803,7 @@ Mugo-mugo berkah... Aamiin. 🤲</p>
 
     // Jika autoplay diblokir browser, putar 1 kali saat masuk ke halaman utama
     btnTutupSapaan.addEventListener("click", function () {
+      if (document.body.classList.contains("portal-terkunci")) return;
       modal.classList.add("tersembunyi");
       putarSambutanSekali();
     });
@@ -3875,6 +3874,10 @@ Mugo-mugo berkah... Aamiin. 🤲</p>
     }
 
     function masukModeKamar(panel, navBtn, skipHistory) {
+      if (document.body.classList.contains("portal-terkunci")) {
+        if (modal) modal.classList.remove("tersembunyi");
+        return;
+      }
       if (!panelSedangAktif()) {
         scrollDasborTerakhir = window.scrollY || window.pageYOffset || 0;
       }
@@ -4075,7 +4078,9 @@ Mugo-mugo berkah... Aamiin. 🤲</p>
     document.addEventListener("keydown", function (e) {
       if (e.key === "Escape") {
         if (!modal.classList.contains("tersembunyi")) {
-          modal.classList.add("tersembunyi");
+          if (!document.body.classList.contains("portal-terkunci")) {
+            modal.classList.add("tersembunyi");
+          }
         } else if (panelSedangAktif()) {
           if (window.history && window.history.back) {
             window.history.back();
