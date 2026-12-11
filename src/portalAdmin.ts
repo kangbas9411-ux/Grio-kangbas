@@ -13,10 +13,10 @@ import {
   limit,
   onSnapshot,
   query,
+  runTransaction,
   serverTimestamp,
   setDoc,
   Timestamp,
-  updateDoc,
   type Unsubscribe,
 } from 'firebase/firestore';
 import {
@@ -84,6 +84,7 @@ declare global {
 }
 
 const SESSION_LOGGED_KEY = 'kangbas_session_logged_uid_v1';
+const QRIS_SHOWN_KEY = 'kangbas_qris_shown_uid_v1';
 const ONLINE_WINDOW_MS = 3 * 60 * 1000;
 
 let defaultConfigSnapshot: SiteConfig | null = null;
@@ -311,6 +312,8 @@ export function initPortalAuthAndAdmin(): void {
   draftConfig = cloneConfig(defaultConfigSnapshot);
 
   const modalEl = document.getElementById('kangbas-welcome-modal');
+  const qrisModalEl = document.getElementById('kangbas-qris-modal');
+  const btnTutupQris = document.getElementById('btn-tutup-qris') as HTMLButtonElement | null;
   const modalAuthBox = document.getElementById('modal-auth-box');
   const modalErrorEl = document.getElementById('modal-auth-error');
   const btnLoginGate = document.getElementById('btn-login-google-gate') as HTMLButtonElement | null;
@@ -357,6 +360,33 @@ export function initPortalAuthAndAdmin(): void {
   let logsUnsub: Unsubscribe | null = null;
   let cachedSessions: VisitorSessionRecord[] = [];
   let cachedLogs: ActivityLogRecord[] = [];
+  let isExplicitLoginPending = false;
+  let sessionWriteChain: Promise<void> = Promise.resolve();
+
+  function enqueueSessionWrite(task: () => Promise<void>): Promise<void> {
+    const next = sessionWriteChain.then(task, task);
+    sessionWriteChain = next.catch(() => {});
+    return next;
+  }
+
+  function maybeShowQrisModal(user: User, forceShow = false): void {
+    if (!qrisModalEl || !user.emailVerified) return;
+    if (!forceShow) {
+      try {
+        if (sessionStorage.getItem(QRIS_SHOWN_KEY) === user.uid) {
+          return;
+        }
+      } catch {
+        // Ignore storage error
+      }
+    }
+    try {
+      sessionStorage.setItem(QRIS_SHOWN_KEY, user.uid);
+    } catch {
+      // Ignore storage error
+    }
+    qrisModalEl.classList.remove('tersembunyi');
+  }
 
   function setModalError(msg: string): void {
     if (!modalErrorEl) return;
@@ -397,44 +427,54 @@ export function initPortalAuthAndAdmin(): void {
     incrementLogin: boolean
   ): Promise<void> {
     if (!user.emailVerified || !user.email) return;
-    const displayName = (user.displayName || user.email.split('@')[0] || 'Pengunjung').trim().slice(0, 80);
+    const rawName = (user.displayName || '').trim();
+    const fallbackName = (user.email.split('@')[0] || 'Pengunjung').trim() || 'Pengunjung';
+    const displayName = (rawName || fallbackName).slice(0, 80);
     const email = user.email.trim().slice(0, 160);
-    const photoURL = (user.photoURL || '').slice(0, 500);
-    const safeTarget = target.trim().slice(0, 100) || 'Beranda';
+    const photoURL = (user.photoURL || '').trim().slice(0, 500);
+    const safeTarget = (target || '').trim().slice(0, 100) || 'Beranda';
+    const safeLastPage = safeTarget.slice(0, 80) || 'Beranda';
     const sessionRef = doc(db, 'visitor_sessions', user.uid);
 
-    try {
-      const snap = await getDoc(sessionRef);
-      if (!snap.exists()) {
-        await setDoc(sessionRef, {
-          uid: user.uid,
-          displayName,
-          email,
-          photoURL,
-          status: action === 'logout' ? 'offline' : 'online',
-          lastPage: safeTarget.slice(0, 80),
-          loginCount: 1,
-          firstEnteredAt: serverTimestamp(),
-          lastSeenAt: serverTimestamp(),
+    await enqueueSessionWrite(async () => {
+      try {
+        await runTransaction(db, async (tx) => {
+          const snap = await tx.get(sessionRef);
+          if (!snap.exists()) {
+            tx.set(sessionRef, {
+              uid: user.uid,
+              displayName,
+              email,
+              photoURL,
+              status: action === 'logout' ? 'offline' : 'online',
+              lastPage: safeLastPage,
+              loginCount: 1,
+              firstEnteredAt: serverTimestamp(),
+              lastSeenAt: serverTimestamp(),
+            });
+          } else {
+            const existingData = snap.data();
+            const prevCount =
+              typeof existingData.loginCount === 'number' &&
+              Number.isInteger(existingData.loginCount) &&
+              existingData.loginCount >= 1
+                ? existingData.loginCount
+                : 1;
+            tx.update(sessionRef, {
+              displayName,
+              email,
+              photoURL,
+              status: action === 'logout' ? 'offline' : 'online',
+              lastPage: safeLastPage,
+              loginCount: incrementLogin ? prevCount + 1 : prevCount,
+              lastSeenAt: serverTimestamp(),
+            });
+          }
         });
-      } else {
-        const existingData = snap.data();
-        const prevCount = typeof existingData.loginCount === 'number' && existingData.loginCount >= 1
-          ? existingData.loginCount
-          : 1;
-        await updateDoc(sessionRef, {
-          displayName,
-          email,
-          photoURL,
-          status: action === 'logout' ? 'offline' : 'online',
-          lastPage: safeTarget.slice(0, 80),
-          loginCount: incrementLogin ? prevCount + 1 : prevCount,
-          lastSeenAt: serverTimestamp(),
-        });
+      } catch (error) {
+        handleFirestoreError(error, OperationType.WRITE, `visitor_sessions/${user.uid}`);
       }
-    } catch (error) {
-      handleFirestoreError(error, OperationType.WRITE, `visitor_sessions/${user.uid}`);
-    }
+    });
 
     try {
       await addDoc(collection(db, 'activity_logs'), {
@@ -452,26 +492,40 @@ export function initPortalAuthAndAdmin(): void {
 
   async function updatePresenceHeartbeat(user: User, status: 'online' | 'offline'): Promise<void> {
     if (!user.emailVerified || !user.email) return;
+    const rawName = (user.displayName || '').trim();
+    const fallbackName = (user.email.split('@')[0] || 'Pengunjung').trim() || 'Pengunjung';
+    const displayName = (rawName || fallbackName).slice(0, 80);
+    const email = user.email.trim().slice(0, 160);
+    const photoURL = (user.photoURL || '').trim().slice(0, 500);
+    const safeLastPage = (currentRoomLabel || '').trim().slice(0, 80) || 'Beranda';
     const sessionRef = doc(db, 'visitor_sessions', user.uid);
-    try {
-      const snap = await getDoc(sessionRef);
-      if (!snap.exists()) return;
-      const existingData = snap.data();
-      const prevCount = typeof existingData.loginCount === 'number' && existingData.loginCount >= 1
-        ? existingData.loginCount
-        : 1;
-      await updateDoc(sessionRef, {
-        displayName: (user.displayName || user.email.split('@')[0] || 'Pengunjung').trim().slice(0, 80),
-        email: user.email.trim().slice(0, 160),
-        photoURL: (user.photoURL || '').slice(0, 500),
-        status,
-        lastPage: currentRoomLabel.slice(0, 80),
-        loginCount: prevCount,
-        lastSeenAt: serverTimestamp(),
-      });
-    } catch {
-      // Avoid crashing page on background visibility heartbeat
-    }
+
+    await enqueueSessionWrite(async () => {
+      try {
+        await runTransaction(db, async (tx) => {
+          const snap = await tx.get(sessionRef);
+          if (!snap.exists()) return;
+          const existingData = snap.data();
+          const prevCount =
+            typeof existingData.loginCount === 'number' &&
+            Number.isInteger(existingData.loginCount) &&
+            existingData.loginCount >= 1
+              ? existingData.loginCount
+              : 1;
+          tx.update(sessionRef, {
+            displayName,
+            email,
+            photoURL,
+            status,
+            lastPage: safeLastPage,
+            loginCount: prevCount,
+            lastSeenAt: serverTimestamp(),
+          });
+        });
+      } catch {
+        // Avoid crashing page on background visibility heartbeat
+      }
+    });
   }
 
   function startHeartbeat(user: User): void {
@@ -485,6 +539,7 @@ export function initPortalAuthAndAdmin(): void {
 
   async function handleGoogleLogin(fromModalGate: boolean): Promise<void> {
     setModalError('');
+    isExplicitLoginPending = true;
     if (btnLoginGate) {
       btnLoginGate.disabled = true;
       btnLoginGate.textContent = 'Menghubungkan ke Google...';
@@ -497,10 +552,14 @@ export function initPortalAuthAndAdmin(): void {
         } catch {
           // Ignore storage error
         }
-        await recordVisitorActivity(cred.user, 'login', 'Masuk Griyo Kangbas', true);
         if (fromModalGate && modalEl) {
           modalEl.classList.add('tersembunyi');
-          window.__kangbasPutarSambutan?.();
+        }
+        maybeShowQrisModal(cred.user, true);
+        try {
+          await recordVisitorActivity(cred.user, 'login', 'Masuk Griyo Kangbas', true);
+        } catch {
+          // Structured error already logged by handleFirestoreError
         }
       }
     } catch (error) {
@@ -509,6 +568,7 @@ export function initPortalAuthAndAdmin(): void {
         setModalError(friendly);
       }
     } finally {
+      isExplicitLoginPending = false;
       if (btnLoginGate) {
         btnLoginGate.disabled = false;
         btnLoginGate.innerHTML =
@@ -530,10 +590,12 @@ export function initPortalAuthAndAdmin(): void {
     }
     try {
       sessionStorage.removeItem(SESSION_LOGGED_KEY);
+      sessionStorage.removeItem(QRIS_SHOWN_KEY);
     } catch {
       // Ignore storage error
     }
     window.__kangbasBukaBeranda?.();
+    qrisModalEl?.classList.add('tersembunyi');
     modalEl?.classList.remove('tersembunyi');
     await signOut(auth);
   }
@@ -886,8 +948,11 @@ export function initPortalAuthAndAdmin(): void {
     const signedIn = Boolean(user && user.emailVerified);
     document.body.classList.toggle('is-admin-user', adminActive);
     document.body.classList.toggle('portal-terkunci', !signedIn);
-    if (!signedIn && modalEl) {
-      modalEl.classList.remove('tersembunyi');
+    if (modalEl) {
+      modalEl.classList.toggle('tersembunyi', signedIn);
+    }
+    if (signedIn) {
+      setModalError('');
     }
 
     if (modalAuthBox) {
@@ -1027,6 +1092,11 @@ export function initPortalAuthAndAdmin(): void {
     void handleGoogleLogin(true);
   });
 
+  btnTutupQris?.addEventListener('click', () => {
+    qrisModalEl?.classList.add('tersembunyi');
+    window.__kangbasPutarSambutan?.();
+  });
+
   btnQuickLayout?.addEventListener('click', () => openAdminPanel('layout'));
   btnQuickLogs?.addEventListener('click', () => openAdminPanel('logs'));
   btnAdminKembali?.addEventListener('click', () => {
@@ -1137,6 +1207,10 @@ export function initPortalAuthAndAdmin(): void {
     if (user && user.emailVerified) {
       window.__kangbasSinkronLokasi?.();
       startHeartbeat(user);
+      if (isExplicitLoginPending) {
+        return;
+      }
+      maybeShowQrisModal(user, false);
       let alreadyLoggedSession = false;
       try {
         alreadyLoggedSession = sessionStorage.getItem(SESSION_LOGGED_KEY) === user.uid;
@@ -1149,11 +1223,12 @@ export function initPortalAuthAndAdmin(): void {
         } catch {
           // Ignore storage error
         }
-        void recordVisitorActivity(user, 'visit_portal', 'Membuka Griyo Kangbas', true);
+        void recordVisitorActivity(user, 'visit_portal', 'Membuka Griyo Kangbas', true).catch(() => {});
       } else {
         void updatePresenceHeartbeat(user, 'online');
       }
     } else {
+      qrisModalEl?.classList.add('tersembunyi');
       stopHeartbeat();
       stopAdminRealtimeLogs();
     }
@@ -1162,13 +1237,25 @@ export function initPortalAuthAndAdmin(): void {
   void getRedirectResult(auth)
     .then(async (res) => {
       if (res?.user && res.user.emailVerified) {
+        let alreadyLoggedSession = false;
         try {
+          alreadyLoggedSession = sessionStorage.getItem(SESSION_LOGGED_KEY) === res.user.uid;
           sessionStorage.setItem(SESSION_LOGGED_KEY, res.user.uid);
         } catch {
           // Ignore storage error
         }
-        await recordVisitorActivity(res.user, 'login', 'Masuk Griyo Kangbas', true);
         modalEl?.classList.add('tersembunyi');
+        maybeShowQrisModal(res.user, true);
+        try {
+          await recordVisitorActivity(
+            res.user,
+            'login',
+            'Masuk Griyo Kangbas',
+            !alreadyLoggedSession
+          );
+        } catch {
+          // Structured error already logged by handleFirestoreError
+        }
       }
     })
     .catch((err) => {

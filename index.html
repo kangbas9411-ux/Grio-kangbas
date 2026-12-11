@@ -1888,8 +1888,9 @@
       text-decoration: underline;
     }
 
-    /* Welcome Modal */
-    #kangbas-welcome-modal {
+    /* Welcome Modal & QRIS Modal */
+    #kangbas-welcome-modal,
+    #kangbas-qris-modal {
       position: fixed;
       inset: 0;
       background: rgba(3, 6, 15, 0.82);
@@ -1903,8 +1904,35 @@
       transition: opacity 0.25s var(--ease-out);
     }
 
-    #kangbas-welcome-modal.tersembunyi {
+    #kangbas-welcome-modal.tersembunyi,
+    #kangbas-qris-modal.tersembunyi {
       display: none;
+    }
+
+    .qris-modal-title {
+      font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+      font-size: 22px;
+      font-weight: 800;
+      color: #f8fafc;
+      margin-bottom: 18px;
+      letter-spacing: -0.02em;
+    }
+
+    .qris-card-wrap {
+      background: #ffffff;
+      border-radius: 20px;
+      padding: 14px;
+      max-width: 280px;
+      width: 100%;
+      margin: 0 auto 20px;
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.4);
+    }
+
+    .qris-img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 10px;
     }
 
     .modal-box {
@@ -3531,6 +3559,25 @@ Mugo-mugo berkah... Aamiin. 🤲</p>
     </div>
   </div>
 
+  <!-- POPUP QRIS KOPI SEIKHLASNYA -->
+  <div id="kangbas-qris-modal" class="tersembunyi" role="dialog" aria-modal="true" aria-labelledby="qris-modal-judul">
+    <div class="modal-box">
+      <h2 id="qris-modal-judul" class="qris-modal-title">Kopi Seikhlasnya ☕</h2>
+      <div class="qris-card-wrap">
+        <img
+          src="/assets/aistudio/qris_kangbas.png"
+          alt="QRIS Kopi Seikhlasnya Kangbas"
+          class="qris-img"
+        >
+      </div>
+      <div class="modal-actions">
+        <button type="button" id="btn-tutup-qris" class="btn-masuk">
+          LANJUTKAN
+        </button>
+      </div>
+    </div>
+  </div>
+
   <script>
   (function () {
     "use strict";
@@ -4077,7 +4124,11 @@ Mugo-mugo berkah... Aamiin. 🤲</p>
     // Tutup modal atau kembali ke halaman sebelumnya dengan tombol Escape
     document.addEventListener("keydown", function (e) {
       if (e.key === "Escape") {
-        if (!modal.classList.contains("tersembunyi")) {
+        var qrisModalEl = document.getElementById("kangbas-qris-modal");
+        if (qrisModalEl && !qrisModalEl.classList.contains("tersembunyi")) {
+          qrisModalEl.classList.add("tersembunyi");
+          putarSambutanSekali();
+        } else if (!modal.classList.contains("tersembunyi")) {
           if (!document.body.classList.contains("portal-terkunci")) {
             modal.classList.add("tersembunyi");
           }
