@@ -1,7 +1,4 @@
-import { initializeApp } from 'firebase/app';
 import {
-  getAuth,
-  GoogleAuthProvider,
   onAuthStateChanged,
   signInWithPopup,
   signOut,
@@ -12,19 +9,23 @@ import {
   collection,
   deleteDoc,
   doc,
-  getDocFromServer,
-  getFirestore,
+  limit,
   onSnapshot,
   query,
   serverTimestamp,
   Timestamp,
   where,
 } from 'firebase/firestore';
-import firebaseConfig from '../firebase-applet-config.json';
-
-const app = initializeApp(firebaseConfig);
-export const db = getFirestore(app, firebaseConfig.firestoreDatabaseId);
-export const auth = getAuth(app);
+import {
+  auth,
+  db,
+  googleProvider,
+  handleFirestoreError,
+  isAdminUser,
+  OperationType,
+  testConnection,
+} from './firebaseClient';
+import { initPortalAuthAndAdmin } from './portalAdmin';
 
 const AUTHOR_NAME_MIN = 1;
 const AUTHOR_NAME_MAX = 60;
@@ -32,65 +33,6 @@ const MESSAGE_MIN = 2;
 const MESSAGE_MAX = 600;
 const ALLOWED_ROOM_TAGS = ['Umum', 'Kamar 01', 'Kamar 02', 'Kamar 03', 'Kamar 04', 'Kamar 05', 'Kamar 06', 'Kamar 07', 'Kamar 08', 'Kamar 09'] as const;
 type RoomTag = (typeof ALLOWED_ROOM_TAGS)[number];
-const ADMIN_EMAIL = 'niladonat2@gmail.com';
-
-enum OperationType {
-  CREATE = 'create',
-  UPDATE = 'update',
-  DELETE = 'delete',
-  LIST = 'list',
-  GET = 'get',
-  WRITE = 'write',
-}
-
-interface FirestoreErrorInfo {
-  error: string;
-  operationType: OperationType;
-  path: string | null;
-  authInfo: {
-    userId?: string | null;
-    email?: string | null;
-    emailVerified?: boolean | null;
-    isAnonymous?: boolean | null;
-    tenantId?: string | null;
-    providerInfo?: {
-      providerId?: string | null;
-      email?: string | null;
-    }[];
-  };
-}
-
-function handleFirestoreError(error: unknown, operationType: OperationType, path: string | null): never {
-  const errInfo: FirestoreErrorInfo = {
-    error: error instanceof Error ? error.message : String(error),
-    authInfo: {
-      userId: auth.currentUser?.uid,
-      email: auth.currentUser?.email,
-      emailVerified: auth.currentUser?.emailVerified,
-      isAnonymous: auth.currentUser?.isAnonymous,
-      tenantId: auth.currentUser?.tenantId,
-      providerInfo:
-        auth.currentUser?.providerData?.map((provider) => ({
-          providerId: provider.providerId,
-          email: provider.email,
-        })) || [],
-    },
-    operationType,
-    path,
-  };
-  console.error('Firestore Error: ', JSON.stringify(errInfo));
-  throw new Error(JSON.stringify(errInfo));
-}
-
-async function testConnection(): Promise<void> {
-  try {
-    await getDocFromServer(doc(db, 'test', 'connection'));
-  } catch (error) {
-    if (error instanceof Error && error.message.includes('the client is offline')) {
-      console.error('Please check your Firebase configuration.');
-    }
-  }
-}
 
 interface CommentRecord {
   id: string;
@@ -135,8 +77,6 @@ function initKomentarSection(): void {
 
   let currentUser: User | null = null;
   let latestComments: CommentRecord[] = [];
-  const provider = new GoogleAuthProvider();
-  provider.setCustomParameters({ prompt: 'select_account' });
 
   function setStatus(text: string, jenis: 'info' | 'sukses' | 'galat' = 'info'): void {
     if (!statusEl) return;
@@ -148,14 +88,6 @@ function initKomentarSection(): void {
     if (!charCountEl || !pesanInputEl) return;
     const len = pesanInputEl.value.length;
     charCountEl.textContent = `${len} / ${MESSAGE_MAX}`;
-  }
-
-  function isCurrentUserAdmin(): boolean {
-    return Boolean(
-      currentUser &&
-        currentUser.emailVerified &&
-        currentUser.email === ADMIN_EMAIL
-    );
   }
 
   function renderAuthBar(): void {
@@ -204,7 +136,7 @@ function initKomentarSection(): void {
       loginBtn.addEventListener('click', async () => {
         setStatus('');
         try {
-          await signInWithPopup(auth, provider);
+          await signInWithPopup(auth, googleProvider);
         } catch (err) {
           const msg = err instanceof Error ? err.message : '';
           if (!msg.includes('popup-closed-by-user')) {
@@ -236,7 +168,7 @@ function initKomentarSection(): void {
       return;
     }
 
-    const adminActive = isCurrentUserAdmin();
+    const adminActive = isAdminUser(currentUser);
 
     latestComments.forEach((item) => {
       const card = document.createElement('article');
@@ -360,7 +292,7 @@ function initKomentarSection(): void {
     renderComments();
   });
 
-  const commentsQuery = query(collection(db, 'comments'), where('status', '==', 'published'));
+  const commentsQuery = query(collection(db, 'comments'), where('status', '==', 'published'), limit(100));
   onSnapshot(
     commentsQuery,
     (snapshot) => {
@@ -390,8 +322,13 @@ function initKomentarSection(): void {
   void testConnection();
 }
 
-if (document.readyState === 'loading') {
-  document.addEventListener('DOMContentLoaded', initKomentarSection);
-} else {
+function bootstrapPortal(): void {
+  initPortalAuthAndAdmin();
   initKomentarSection();
+}
+
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', bootstrapPortal);
+} else {
+  bootstrapPortal();
 }

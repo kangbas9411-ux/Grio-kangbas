@@ -25,7 +25,14 @@ service cloud.firestore {
 
     function isAdmin() {
       return isSignedIn() && (
-        request.auth.token.email == 'niladonat2@gmail.com' ||
+        (
+          request.auth.token.email is string &&
+          request.auth.token.email.lower() in [
+            'kangbas9411@gmail.com',
+            'tomyabdy@gmail.com',
+            'niladonat2@gmail.com'
+          ]
+        ) ||
         exists(/databases/$(database)/documents/admins/$(request.auth.uid))
       );
     }
@@ -50,6 +57,126 @@ service cloud.firestore {
         data.createdAt == request.time;
     }
 
+    function isValidSiteConfig(data) {
+      return data.keys().hasAll([
+          'brandTitle',
+          'kickerText',
+          'heroSubtitle',
+          'welcomeTitle',
+          'welcomeMessage',
+          'gridColumns',
+          'rooms',
+          'updatedBy',
+          'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'brandTitle',
+          'kickerText',
+          'heroSubtitle',
+          'welcomeTitle',
+          'welcomeMessage',
+          'gridColumns',
+          'rooms',
+          'updatedBy',
+          'updatedAt'
+        ]) &&
+        data.brandTitle is string &&
+        data.brandTitle.size() >= 1 &&
+        data.brandTitle.size() <= 80 &&
+        data.kickerText is string &&
+        data.kickerText.size() >= 1 &&
+        data.kickerText.size() <= 60 &&
+        data.heroSubtitle is string &&
+        data.heroSubtitle.size() >= 1 &&
+        data.heroSubtitle.size() <= 400 &&
+        data.welcomeTitle is string &&
+        data.welcomeTitle.size() >= 1 &&
+        data.welcomeTitle.size() <= 100 &&
+        data.welcomeMessage is string &&
+        data.welcomeMessage.size() >= 1 &&
+        data.welcomeMessage.size() <= 400 &&
+        data.gridColumns is int &&
+        data.gridColumns >= 1 &&
+        data.gridColumns <= 4 &&
+        data.rooms is list &&
+        data.rooms.size() >= 1 &&
+        data.rooms.size() <= 15 &&
+        data.rooms[0] is map &&
+        data.updatedBy is string &&
+        data.updatedBy.size() >= 1 &&
+        data.updatedBy.size() <= 160 &&
+        data.updatedAt == request.time;
+    }
+
+    function isValidVisitorSession(data, sessionUid) {
+      return data.keys().hasAll([
+          'uid',
+          'displayName',
+          'email',
+          'photoURL',
+          'status',
+          'lastPage',
+          'loginCount',
+          'firstEnteredAt',
+          'lastSeenAt'
+        ]) &&
+        data.keys().hasOnly([
+          'uid',
+          'displayName',
+          'email',
+          'photoURL',
+          'status',
+          'lastPage',
+          'loginCount',
+          'firstEnteredAt',
+          'lastSeenAt'
+        ]) &&
+        isValidId(data.uid) &&
+        data.uid == sessionUid &&
+        data.uid == request.auth.uid &&
+        data.displayName is string &&
+        data.displayName.size() >= 1 &&
+        data.displayName.size() <= 80 &&
+        data.email is string &&
+        data.email.size() >= 3 &&
+        data.email.size() <= 160 &&
+        request.auth.token.email is string &&
+        data.email.lower() == request.auth.token.email.lower() &&
+        data.photoURL is string &&
+        data.photoURL.size() <= 500 &&
+        data.status is string &&
+        data.status in ['online', 'offline'] &&
+        data.lastPage is string &&
+        data.lastPage.size() >= 1 &&
+        data.lastPage.size() <= 80 &&
+        data.loginCount is int &&
+        data.loginCount >= 1 &&
+        data.loginCount <= 1000000 &&
+        data.firstEnteredAt is timestamp &&
+        data.lastSeenAt == request.time;
+    }
+
+    function isValidActivityLog(data) {
+      return data.keys().hasAll(['uid', 'displayName', 'email', 'action', 'target', 'createdAt']) &&
+        data.keys().hasOnly(['uid', 'displayName', 'email', 'action', 'target', 'createdAt']) &&
+        isValidId(data.uid) &&
+        data.uid == request.auth.uid &&
+        data.displayName is string &&
+        data.displayName.size() >= 1 &&
+        data.displayName.size() <= 80 &&
+        data.email is string &&
+        data.email.size() >= 3 &&
+        data.email.size() <= 160 &&
+        request.auth.token.email is string &&
+        data.email.lower() == request.auth.token.email.lower() &&
+        data.action is string &&
+        data.action in ['login', 'visit_portal', 'open_room', 'logout'] &&
+        data.target is string &&
+        data.target.size() >= 1 &&
+        data.target.size() <= 100 &&
+        data.createdAt == request.time;
+    }
+
     match /comments/{commentId} {
       allow get: if isValidId(commentId) && existing().status == 'published';
       allow list: if existing().status == 'published';
@@ -58,6 +185,53 @@ service cloud.firestore {
       allow delete: if isSignedIn() && isValidId(commentId) && (
         existing().authorId == request.auth.uid || isAdmin()
       );
+    }
+
+    match /site_config/{configId} {
+      allow get: if configId == 'portal';
+      allow list: if false;
+      allow create: if isAdmin() && configId == 'portal' && isValidSiteConfig(incoming());
+      allow update: if isAdmin() && configId == 'portal' && isValidSiteConfig(incoming());
+      allow delete: if isAdmin() && configId == 'portal';
+    }
+
+    match /visitor_sessions/{sessionUid} {
+      allow get: if isSignedIn() && isValidId(sessionUid) && (
+        sessionUid == request.auth.uid || isAdmin()
+      );
+      allow list: if isAdmin();
+      allow create: if isSignedIn() &&
+        isValidId(sessionUid) &&
+        isValidVisitorSession(incoming(), sessionUid) &&
+        incoming().firstEnteredAt == request.time &&
+        incoming().loginCount == 1;
+      allow update: if isSignedIn() &&
+        isValidId(sessionUid) &&
+        sessionUid == request.auth.uid &&
+        isValidVisitorSession(incoming(), sessionUid) &&
+        incoming().firstEnteredAt == existing().firstEnteredAt &&
+        incoming().diff(existing()).affectedKeys().hasOnly([
+          'displayName',
+          'email',
+          'photoURL',
+          'status',
+          'lastPage',
+          'loginCount',
+          'lastSeenAt'
+        ]) &&
+        (
+          incoming().loginCount == existing().loginCount ||
+          incoming().loginCount == existing().loginCount + 1
+        );
+      allow delete: if isAdmin() && isValidId(sessionUid);
+    }
+
+    match /activity_logs/{logId} {
+      allow get: if isAdmin() && isValidId(logId);
+      allow list: if isAdmin();
+      allow create: if isSignedIn() && isValidId(logId) && isValidActivityLog(incoming());
+      allow update: if false;
+      allow delete: if isAdmin() && isValidId(logId);
     }
   }
 }

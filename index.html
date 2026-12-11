@@ -276,6 +276,70 @@
       border-bottom-color: #60a5fa;
     }
 
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .topbar-user-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 10px;
+      border-radius: 10px;
+      background: rgba(30, 41, 59, 0.85);
+      border: 1px solid rgba(148, 163, 184, 0.28);
+      font-size: 12px;
+      font-weight: 600;
+      color: #e2e8f0;
+      max-width: 150px;
+    }
+
+    .topbar-user-name {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .btn-topbar-login,
+    .btn-topbar-admin,
+    .btn-topbar-logout {
+      padding: 7px 12px;
+      border-radius: 10px;
+      font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: filter 0.16s var(--ease-out), transform 0.14s var(--ease-out);
+    }
+
+    .btn-topbar-login {
+      border: 1px solid rgba(147, 197, 253, 0.45);
+      background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+      color: #ffffff;
+    }
+
+    .btn-topbar-admin {
+      border: 1px solid rgba(253, 224, 71, 0.55);
+      background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+      color: #090e1c;
+    }
+
+    .btn-topbar-logout {
+      border: 1px solid rgba(248, 113, 113, 0.36);
+      background: rgba(220, 38, 38, 0.16);
+      color: #fecaca;
+    }
+
+    .btn-topbar-login:hover,
+    .btn-topbar-admin:hover,
+    .btn-topbar-logout:hover {
+      filter: brightness(1.1);
+    }
+
     /* Main Container */
     .container {
       position: relative;
@@ -426,6 +490,22 @@
       grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 16px;
       align-items: stretch;
+    }
+
+    .grid-kamar.cols-1 {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .grid-kamar.cols-2 {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .grid-kamar.cols-3 {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .grid-kamar.cols-4 {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
     }
 
     .card {
@@ -1860,6 +1940,7 @@
       font-size: 15px;
       line-height: 1.85;
       color: var(--text-secondary);
+      white-space: pre-line;
       margin-bottom: 22px;
       padding: 14px 16px;
       border-radius: 14px;
@@ -1894,6 +1975,501 @@
 
     .btn-masuk:active {
       transform: scale(0.98);
+    }
+
+    body.portal-terkunci #dasbor-utama,
+    body.portal-terkunci .footer {
+      filter: blur(8px);
+      pointer-events: none;
+      user-select: none;
+    }
+
+    .modal-auth-box {
+      margin-bottom: 16px;
+    }
+
+    .modal-login-hint {
+      font-size: 13.5px;
+      color: #cbd5e1;
+      line-height: 1.55;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: rgba(37, 99, 235, 0.14);
+      border: 1px solid rgba(96, 165, 250, 0.28);
+    }
+
+    .modal-user-card {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-align: left;
+      padding: 11px 13px;
+      border-radius: 13px;
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid rgba(52, 211, 153, 0.34);
+    }
+
+    .modal-user-avatar,
+    .modal-user-avatar-fallback {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      object-fit: cover;
+      border: 1.5px solid rgba(255, 255, 255, 0.65);
+    }
+
+    .modal-user-avatar-fallback {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #1d4ed8;
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 16px;
+    }
+
+    .modal-user-name {
+      font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      color: #f8fafc;
+    }
+
+    .modal-user-email {
+      font-size: 12px;
+      color: #a7f3d0;
+      word-break: break-all;
+    }
+
+    .modal-auth-error {
+      margin-top: 10px;
+      padding: 9px 12px;
+      border-radius: 10px;
+      background: rgba(220, 38, 38, 0.16);
+      border: 1px solid rgba(248, 113, 113, 0.4);
+      color: #fecaca;
+      font-size: 12.5px;
+      font-weight: 600;
+    }
+
+    .btn-google-gate {
+      width: 100%;
+      min-height: 50px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      background: #ffffff;
+      color: #0f172a;
+      border: 2px solid #e2e8f0;
+      padding: 12px 18px;
+      border-radius: 13px;
+      cursor: pointer;
+      font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+      font-size: 14px;
+      font-weight: 800;
+      box-shadow: 0 12px 26px rgba(0, 0, 0, 0.42);
+      transition: transform 0.15s var(--ease-out), filter 0.15s var(--ease-out);
+    }
+
+    .btn-google-gate:hover {
+      filter: brightness(0.96);
+      transform: translateY(-1px);
+    }
+
+    .btn-google-gate .g-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #2563eb 0%, #16a34a 55%, #eab308 100%);
+      color: #ffffff;
+      font-weight: 900;
+      font-size: 14px;
+      flex-shrink: 0;
+    }
+
+    .btn-ganti-akun {
+      width: 100%;
+      min-height: 40px;
+      background: rgba(255, 255, 255, 0.06);
+      color: #cbd5e1;
+      border: 1px solid rgba(148, 163, 184, 0.28);
+      padding: 9px 14px;
+      border-radius: 11px;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .btn-ganti-akun:hover {
+      background: rgba(255, 255, 255, 0.12);
+      color: #ffffff;
+    }
+
+    /* Admin Quick Bar & Panel */
+    .admin-quick-banner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin: 0 auto 24px;
+      padding: 14px 18px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, rgba(217, 119, 6, 0.18) 0%, rgba(18, 30, 58, 0.94) 100%);
+      border: 1.5px solid rgba(251, 191, 36, 0.45);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+    }
+
+    .admin-quick-info {
+      font-size: 13.5px;
+      color: #fef3c7;
+    }
+
+    .admin-quick-info strong {
+      color: #fde047;
+    }
+
+    .admin-quick-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .btn-admin-shortcut {
+      padding: 9px 14px;
+      border-radius: 10px;
+      border: 1px solid rgba(253, 224, 71, 0.45);
+      background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+      color: #090e1c;
+      font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+      font-size: 12.5px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .btn-admin-shortcut.secondary {
+      background: rgba(15, 23, 42, 0.85);
+      color: #fde68a;
+    }
+
+    .ruang-panel.panel-admin {
+      border-color: rgba(251, 191, 36, 0.48);
+    }
+
+    .ruang-panel.panel-admin.aktif {
+      overflow-y: auto;
+      padding: 24px 20px 60px;
+    }
+
+    .admin-panel-inner {
+      max-width: 1060px;
+      margin: 0 auto;
+    }
+
+    .admin-panel-topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--border-subtle);
+      margin-bottom: 20px;
+    }
+
+    .btn-admin-back {
+      padding: 10px 16px;
+      border-radius: 11px;
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      background: rgba(15, 23, 42, 0.85);
+      color: #f8fafc;
+      font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .admin-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .admin-tab-btn {
+      padding: 10px 18px;
+      border-radius: 12px;
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      background: rgba(7, 13, 28, 0.72);
+      color: var(--text-secondary);
+      font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .admin-tab-btn.aktif {
+      background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+      color: #090e1c;
+      border-color: #fde047;
+    }
+
+    .admin-section-box {
+      background: rgba(7, 13, 28, 0.76);
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      padding: 20px;
+      margin-bottom: 18px;
+    }
+
+    .admin-section-title {
+      font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+      font-size: 16px;
+      font-weight: 800;
+      color: #fde68a;
+      margin-bottom: 14px;
+    }
+
+    .admin-form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .admin-full-span {
+      grid-column: 1 / -1;
+    }
+
+    .admin-rooms-editor {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .admin-room-row {
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid rgba(148, 163, 184, 0.24);
+      border-radius: 14px;
+      padding: 15px;
+    }
+
+    .admin-room-row.is-dimmed {
+      opacity: 0.58;
+    }
+
+    .admin-room-row-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.16);
+    }
+
+    .admin-room-row-title {
+      font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+      font-size: 14px;
+      font-weight: 800;
+      color: #f8fafc;
+    }
+
+    .admin-room-row-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-mini-admin {
+      padding: 5px 10px;
+      border-radius: 8px;
+      border: 1px solid rgba(148, 163, 184, 0.3);
+      background: rgba(30, 41, 59, 0.9);
+      color: #e2e8f0;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-mini-admin:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    .admin-toggle-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #a7f3d0;
+      cursor: pointer;
+    }
+
+    .admin-room-fields-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .admin-mini-textarea {
+      min-height: 70px;
+    }
+
+    .admin-save-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    .admin-stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .admin-stat-card {
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid rgba(148, 163, 184, 0.24);
+      border-radius: 14px;
+      padding: 14px 16px;
+    }
+
+    .admin-stat-num {
+      font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+      font-size: 26px;
+      font-weight: 800;
+      color: #fde047;
+    }
+
+    .admin-stat-lbl {
+      font-size: 12.5px;
+      color: var(--text-secondary);
+    }
+
+    .admin-log-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .admin-log-item,
+    .admin-activity-row {
+      background: rgba(15, 23, 42, 0.88);
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      border-radius: 12px;
+      padding: 12px 14px;
+    }
+
+    .admin-activity-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .admin-log-main {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .admin-log-avatar,
+    .admin-log-avatar-fallback {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      object-fit: cover;
+      border: 1.5px solid rgba(255, 255, 255, 0.45);
+    }
+
+    .admin-log-avatar-fallback {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #1e40af;
+      color: #ffffff;
+      font-weight: 800;
+    }
+
+    .admin-log-name-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .admin-presence-badge {
+      padding: 3px 9px;
+      border-radius: 8px;
+      font-size: 11px;
+      font-weight: 800;
+    }
+
+    .admin-presence-badge.is-online {
+      background: rgba(16, 185, 129, 0.2);
+      border: 1px solid rgba(52, 211, 153, 0.45);
+      color: #6ee7b7;
+    }
+
+    .admin-presence-badge.is-offline {
+      background: rgba(148, 163, 184, 0.14);
+      border: 1px solid rgba(148, 163, 184, 0.3);
+      color: #cbd5e1;
+    }
+
+    .admin-log-email {
+      font-size: 12.5px;
+      color: #93c5fd;
+    }
+
+    .admin-log-meta,
+    .admin-activity-target {
+      margin-top: 4px;
+      font-size: 12.5px;
+      color: #cbd5e1;
+    }
+
+    .admin-activity-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      font-size: 13.5px;
+    }
+
+    .admin-action-tag {
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 800;
+      background: rgba(37, 99, 235, 0.22);
+      border: 1px solid rgba(96, 165, 250, 0.35);
+      color: #bfdbfe;
+    }
+
+    .admin-action-tag.action-open_room {
+      background: rgba(16, 185, 129, 0.2);
+      border-color: rgba(52, 211, 153, 0.35);
+      color: #a7f3d0;
+    }
+
+    .admin-action-tag.action-logout {
+      background: rgba(239, 68, 68, 0.2);
+      border-color: rgba(248, 113, 113, 0.35);
+      color: #fecaca;
     }
 
     .is-hidden {
@@ -1938,7 +2514,9 @@
     }
 
     @media (max-width: 980px) {
-      .grid-kamar {
+      .grid-kamar,
+      .grid-kamar.cols-3,
+      .grid-kamar.cols-4 {
         grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 14px;
       }
@@ -1948,18 +2526,35 @@
       .card.card-ngaji {
         grid-column: span 1;
       }
+
+      .admin-room-fields-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
     }
 
     @media (max-width: 820px) {
-      .tool-grid {
+      .tool-grid,
+      .admin-form-grid,
+      .admin-stats-grid {
         grid-template-columns: 1fr;
       }
     }
 
     @media (max-width: 640px) {
-      .grid-kamar {
+      .grid-kamar,
+      .grid-kamar.cols-2,
+      .grid-kamar.cols-3,
+      .grid-kamar.cols-4 {
         grid-template-columns: 1fr;
         gap: 12px;
+      }
+
+      .admin-room-fields-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .topbar-user-chip {
+        display: none;
       }
 
       .card.card-ngaji {
@@ -2028,7 +2623,7 @@
     }
   </style>
 </head>
-<body>
+<body class="portal-terkunci">
   <div class="ambient-glow" aria-hidden="true">
     <div class="ambient-orb ambient-orb-1"></div>
     <div class="ambient-orb ambient-orb-2"></div>
@@ -2058,6 +2653,8 @@
         <button type="button" class="nav-link" id="nav-kisahlayar">KisahLayar AI</button>
         <button type="button" class="nav-link" id="nav-kangbas-chat">Kangbas Chat AI</button>
       </nav>
+
+      <div id="topbar-user-area" class="topbar-actions"></div>
     </div>
   </header>
 
@@ -2074,10 +2671,10 @@
         <div class="domain-kicker">
           <span>https://kangbas.my.id</span>
           <span class="sep" aria-hidden="true">·</span>
-          <span>Alat Kreator Kangbas</span>
+          <span id="hero-kicker-label">Alat Kreator Kangbas</span>
         </div>
-        <h1>ALAT KONTEN GRATIS KANGBAS</h1>
-        <p class="subtitle">
+        <h1 id="hero-main-title">ALAT KONTEN GRATIS KANGBAS</h1>
+        <p id="hero-subtitle-text" class="subtitle">
           Assalamualaikum, selamat datang di Alat Konten Gratis Kangbas (Griyo Kangbas).
           Pusat tools kreator YouTube gratis: buat musik dan bikin lagu online, live streaming YouTube 24 jam, riset ide konten, hingga brankas penyimpanan digital yang aman.
         </p>
@@ -2094,15 +2691,30 @@
         </div>
       </div>
 
+      <!-- Bar Pintasan Khusus Admin -->
+      <div id="admin-quick-banner" class="admin-quick-banner is-hidden" aria-label="Kontrol Khusus Admin">
+        <div class="admin-quick-info">
+          <strong>Mode Admin Aktif:</strong> Kelola tata letak kamar, nama portal, dan pantau siapa saja yang masuk ke Griyo Kangbas.
+        </div>
+        <div class="admin-quick-actions">
+          <button type="button" id="btn-quick-admin-layout" class="btn-admin-shortcut">
+            ⚙️ Ubah Tata Letak &amp; Nama
+          </button>
+          <button type="button" id="btn-quick-admin-logs" class="btn-admin-shortcut secondary">
+            📋 Log Aktivitas Pengunjung
+          </button>
+        </div>
+      </div>
+
       <audio id="audio-sambutan" preload="auto">
         <source src="/assets/aistudio/salma3_5bbe8a55.mp3" type="audio/mpeg">
         <source src="sambutan-kangbas.wav" type="audio/wav">
       </audio>
 
-      <!-- Tujuh Kamar Utama -->
+      <!-- Sembilan Kamar Utama -->
       <main class="grid-kamar">
       <!-- KAMAR PERTAMA -->
-      <section class="card card-featured" aria-labelledby="judul-kamar-1">
+      <section class="card card-featured" data-room-id="kamar-01" aria-labelledby="judul-kamar-1">
         <img
           src="/src/assets/images/youtube_key_bg_1796004152159.jpg"
           alt="Alat Konten Gratis Kangbas — Pembuat Musik dan Kreator YouTube"
@@ -2130,7 +2742,7 @@
       </section>
 
       <!-- KAMAR KEDUA -->
-      <section class="card card-featured card-brangkas" aria-labelledby="judul-kamar-2">
+      <section class="card card-featured card-brangkas" data-room-id="kamar-02" aria-labelledby="judul-kamar-2">
         <img
           src="/src/assets/images/brangkas_chain_bg_1796004152540.jpg"
           alt="Brankas Pro Kangbas — Brankas Penyimpanan Digital Aman"
@@ -2145,6 +2757,7 @@
           <h2 id="judul-kamar-2" class="card-title">
             🔐 BRANGKAS PRO
           </h2>
+          <div class="card-author">BY KANGBAS · PENYIMPANAN AMAN</div>
           <p class="card-desc">
             Brankas penyimpanan digital dan brankas online aman untuk simpan file,
             catatan pribadi, foto, video, dan data penting Anda. Tersimpan rapi dan bisa diakses kapan saja.
@@ -2158,7 +2771,7 @@
       </section>
 
       <!-- KAMAR KETIGA -->
-      <section class="card card-live-drive" aria-labelledby="judul-kamar-3">
+      <section class="card card-live-drive" data-room-id="kamar-03" aria-labelledby="judul-kamar-3">
         <img
           src="/src/assets/images/live_yt_drive_bg_1796261227260.jpg"
           alt="Live YouTube Google Drive 24 Jam Nonstop Kangbas"
@@ -2187,7 +2800,7 @@
       </section>
 
       <!-- KAMAR KEEMPAT -->
-      <section class="card card-mesin" aria-labelledby="judul-kamar-4">
+      <section class="card card-mesin" data-room-id="kamar-04" aria-labelledby="judul-kamar-4">
         <img
           src="/src/assets/images/mesin_konten_bg_1796261226004.jpg"
           alt="Mesin Konten YouTube dan Riset Ide Video Kangbas"
@@ -2216,7 +2829,7 @@
       </section>
 
       <!-- KAMAR KELIMA -->
-      <section class="card card-ngaji" aria-labelledby="judul-kamar-5">
+      <section class="card card-ngaji" data-room-id="kamar-05" aria-labelledby="judul-kamar-5">
         <img
           src="/src/assets/images/konten_ngaji_bg_1796314492376.jpg"
           alt="Kusus Konten Ngaji Kangbas — Alat Konten Ngaji dan Dakwah YouTube"
@@ -2245,7 +2858,7 @@
       </section>
 
       <!-- KAMAR KEENAM -->
-      <section class="card card-musik-ai" aria-labelledby="judul-kamar-6">
+      <section class="card card-musik-ai" data-room-id="kamar-06" aria-labelledby="judul-kamar-6">
         <img
           src="/src/assets/images/studio_musik_ai_bg_1796430799323.jpg"
           alt="Studio Musik dan Lagu AI Kangbas — Komposer Musik AI"
@@ -2274,7 +2887,7 @@
       </section>
 
       <!-- KAMAR KETUJUH -->
-      <section class="card card-text-video" aria-labelledby="judul-kamar-7">
+      <section class="card card-text-video" data-room-id="kamar-07" aria-labelledby="judul-kamar-7">
         <img
           src="/src/assets/images/text_video_ai_bg_1796430800274.jpg"
           alt="Text to Video dan Animasi Foto AI Kangbas"
@@ -2303,7 +2916,7 @@
       </section>
 
       <!-- KAMAR KEDELAPAN -->
-      <section class="card card-kisahlayar" aria-labelledby="judul-kamar-8">
+      <section class="card card-kisahlayar" data-room-id="kamar-08" aria-labelledby="judul-kamar-8">
         <img
           src="/src/assets/images/kisahlayar_story_bg_1796492326960.jpg"
           alt="KisahLayar Studio — Penyusun Prompt Cerita Sejarah & Rasio Video"
@@ -2332,7 +2945,7 @@
       </section>
 
       <!-- KAMAR KESEMBILAN -->
-      <section class="card card-kangbas-chat" aria-labelledby="judul-kamar-9">
+      <section class="card card-kangbas-chat" data-room-id="kamar-09" aria-labelledby="judul-kamar-9">
         <img
           src="/src/assets/images/kangbas_chat_bg_1796492327320.jpg"
           alt="Kangbas Chat AI — Ruang Chat Cerdas Gemini AI"
@@ -2695,12 +3308,122 @@
       </div>
     </section>
 
+    <!-- PANEL KHUSUS ADMIN: TATA LETAK, NAMA & LOG AKTIVITAS -->
+    <section id="admin-panel" class="ruang-panel panel-admin" aria-live="polite" aria-labelledby="judul-panel-admin">
+      <div class="admin-panel-inner">
+        <div class="admin-panel-topbar">
+          <div>
+            <h2 id="judul-panel-admin" class="ruang-title">⚙️ PENGATURAN ADMIN GRIYO KANGBAS</h2>
+            <div id="admin-panel-email" class="panel-submeta">Akses terbatas khusus Admin.</div>
+          </div>
+          <button type="button" id="btn-admin-kembali" class="btn-admin-back">
+            ← Kembali ke Beranda
+          </button>
+        </div>
+
+        <div class="admin-tabs" role="tablist">
+          <button type="button" id="admin-tab-layout" class="admin-tab-btn aktif">
+            🎨 Tata Letak &amp; Nama Kamar
+          </button>
+          <button type="button" id="admin-tab-logs" class="admin-tab-btn">
+            📋 Log Aktivitas &amp; Pengunjung
+          </button>
+        </div>
+
+        <!-- TAB 1: TATA LETAK & NAMA -->
+        <div id="admin-pane-layout">
+          <div class="admin-section-box">
+            <h3 class="admin-section-title">1. Identitas &amp; Teks Sambutan Portal</h3>
+            <div class="admin-form-grid">
+              <div>
+                <label for="cfg-brand-title" class="tool-label">Nama / Judul Utama Griyo Kangbas</label>
+                <input type="text" id="cfg-brand-title" class="tool-input" maxlength="80">
+              </div>
+              <div>
+                <label for="cfg-kicker-text" class="tool-label">Sub-judul / Kicker</label>
+                <input type="text" id="cfg-kicker-text" class="tool-input" maxlength="60">
+              </div>
+              <div class="admin-full-span">
+                <label for="cfg-hero-subtitle" class="tool-label">Deskripsi Utama di Halaman Beranda</label>
+                <textarea id="cfg-hero-subtitle" class="komentar-textarea admin-mini-textarea" maxlength="400"></textarea>
+              </div>
+              <div>
+                <label for="cfg-welcome-title" class="tool-label">Judul Popup Sambutan</label>
+                <input type="text" id="cfg-welcome-title" class="tool-input" maxlength="100">
+              </div>
+              <div>
+                <label for="cfg-grid-columns" class="tool-label">Tata Letak Kolom Kamar (Desktop)</label>
+                <select id="cfg-grid-columns" class="tool-select">
+                  <option value="3">3 Kolom (Standar)</option>
+                  <option value="2">2 Kolom (Lebar)</option>
+                  <option value="4">4 Kolom (Padat)</option>
+                  <option value="1">1 Kolom (Daftar Vertikal)</option>
+                </select>
+              </div>
+              <div class="admin-full-span">
+                <label for="cfg-welcome-message" class="tool-label">Teks Sambutan Popup</label>
+                <textarea id="cfg-welcome-message" class="komentar-textarea admin-mini-textarea" maxlength="400"></textarea>
+              </div>
+            </div>
+          </div>
+
+          <div class="admin-section-box">
+            <h3 class="admin-section-title">2. Urutan Tata Letak, Nama &amp; Tampilan Tiap Kamar</h3>
+            <div id="admin-rooms-editor" class="admin-rooms-editor"></div>
+
+            <div class="admin-save-bar">
+              <button type="button" id="btn-admin-save-config" class="btn-tool-primary">
+                💾 Simpan &amp; Terapkan Pengaturan
+              </button>
+              <button type="button" id="btn-admin-reset-config" class="btn-admin-back">
+                ↺ Reset Standar
+              </button>
+            </div>
+            <div id="admin-config-status" class="komentar-status mt-12" role="status" aria-live="polite"></div>
+          </div>
+        </div>
+
+        <!-- TAB 2: LOG AKTIVITAS & PENGUNJUNG -->
+        <div id="admin-pane-logs" class="is-hidden">
+          <div class="admin-stats-grid">
+            <div class="admin-stat-card">
+              <div id="admin-stat-online" class="admin-stat-num">0</div>
+              <div class="admin-stat-lbl">Sedang di Dalam Sekarang</div>
+            </div>
+            <div class="admin-stat-card">
+              <div id="admin-stat-total-users" class="admin-stat-num">0</div>
+              <div class="admin-stat-lbl">Total Akun Pernah Masuk</div>
+            </div>
+            <div class="admin-stat-card">
+              <div id="admin-stat-total-logs" class="admin-stat-num">0</div>
+              <div class="admin-stat-lbl">Catatan Aktivitas Terbaru</div>
+            </div>
+          </div>
+
+          <div class="admin-section-box">
+            <label for="admin-logs-search" class="tool-label">Cari Pengunjung (Nama, Email, atau Kamar)</label>
+            <input type="text" id="admin-logs-search" class="tool-input" placeholder="Ketik nama atau email...">
+          </div>
+
+          <div class="admin-section-box">
+            <h3 class="admin-section-title">👥 Daftar Pengunjung (Sedang Masuk &amp; Pernah Masuk)</h3>
+            <div id="admin-sessions-list" class="admin-log-list"></div>
+          </div>
+
+          <div class="admin-section-box">
+            <h3 class="admin-section-title">🕒 Riwayat Log Aktivitas Masuk &amp; Akses Kamar</h3>
+            <div id="admin-activity-list" class="admin-log-list"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <footer class="footer">
       © Alat Konten Gratis Kangbas — <a href="https://kangbas.my.id" target="_blank" rel="noopener noreferrer">https://kangbas.my.id</a>
     </footer>
   </div>
 
-  <!-- POPUP SAMBUTAN -->
+  <!-- POPUP SAMBUTAN & GERBANG LOGIN GOOGLE -->
   <div id="kangbas-welcome-modal" role="dialog" aria-modal="true" aria-labelledby="modal-judul-sambutan">
     <div class="modal-box">
       <div class="modal-emoji">
@@ -2713,17 +3436,27 @@
       <h2 id="modal-judul-sambutan" class="modal-title">
         Assalamualaikum, Sugeng Rawuh!
       </h2>
-      <p class="modal-text">
+      <p id="modal-pesan-sambutan" class="modal-text">
         Assalamualaikum...<br>
         Sugeng rawuh di Alat Konten Gratis Kangbas.<br>
         Monggo, silakan buat karya njenengan.<br>
         Mugo-mugo berkah... Aamiin. 🤲
       </p>
+      <div id="modal-auth-box" class="modal-auth-box">
+        <p class="modal-login-hint">Silakan masuk dengan akun Google Anda terlebih dahulu untuk membuka seluruh kamar di Griyo Kangbas.</p>
+      </div>
       <div class="modal-actions">
-        <button type="button" id="btn-tutup-sapaan" class="btn-masuk">
+        <button type="button" id="btn-login-google-gate" class="btn-google-gate">
+          <span class="g-icon" aria-hidden="true">G</span> Masuk dengan Google untuk Buka Griyo Kangbas →
+        </button>
+        <button type="button" id="btn-tutup-sapaan" class="btn-masuk is-hidden">
           Masuk ke Alat Konten Gratis Kangbas →
         </button>
+        <button type="button" id="btn-ganti-akun-modal" class="btn-ganti-akun is-hidden">
+          Ganti Akun Google
+        </button>
       </div>
+      <div id="modal-auth-error" class="modal-auth-error is-hidden" role="alert"></div>
     </div>
   </div>
 
@@ -2798,6 +3531,8 @@
     var bukaKangbasChat = document.getElementById("buka-kangbas-chat");
     var kangbasChatPanel = document.getElementById("kangbas-chat-panel");
     var kangbasChatIframe = document.getElementById("kangbas-chat-iframe");
+
+    var adminPanelEl = document.getElementById("admin-panel");
 
     // Elemen Audio Sambutan (Putar 1 Kali Saja)
     var audioEl = document.getElementById("audio-sambutan");
@@ -3038,7 +3773,8 @@
       studioMusikPanel,
       textVideoPanel,
       kisahLayarPanel,
-      kangbasChatPanel
+      kangbasChatPanel,
+      adminPanelEl
     ];
     var scrollDasborTerakhir = 0;
 
@@ -3057,7 +3793,19 @@
       });
     }
 
+    function kirimEventRuang(panelId, label) {
+      try {
+        window.dispatchEvent(new CustomEvent("kangbas:room-change", {
+          detail: { panelId: panelId, label: label }
+        }));
+      } catch (e) {}
+    }
+
     function masukModeKamar(panel, navBtn, skipHistory) {
+      if (document.body.classList.contains("portal-terkunci")) {
+        if (modal) modal.classList.remove("tersembunyi");
+        return;
+      }
       if (!panelSedangAktif()) {
         scrollDasborTerakhir = window.scrollY || window.pageYOffset || 0;
       }
@@ -3069,6 +3817,7 @@
       if (panel) {
         panel.classList.add("aktif");
         panel.scrollTop = 0;
+        kirimEventRuang(panel.id, panel.getAttribute("aria-label") || panel.id);
       }
       setNavAktif(navBtn);
       window.scrollTo({ top: 0, behavior: "auto" });
@@ -3091,6 +3840,7 @@
       if (footerEl) footerEl.classList.remove("is-hidden");
       if (containerEl) containerEl.classList.remove("mode-kamar");
       setNavAktif(navBeranda);
+      kirimEventRuang("beranda", "Beranda");
 
       if (!skipHistory && sedangDiKamar && window.history && window.history.pushState) {
         try {
@@ -3219,10 +3969,27 @@
         tampilkanKisahLayar(true);
       } else if (panelId === "kangbas-chat-panel") {
         tampilkanKangbasChat(true);
+      } else if (panelId === "admin-panel") {
+        if (adminPanelEl && document.body.classList.contains("is-admin-user")) {
+          masukModeKamar(adminPanelEl, null, true);
+        } else if (panelSedangAktif()) {
+          tampilkanBeranda(true);
+        }
       } else if (panelSedangAktif()) {
         tampilkanBeranda(true);
       }
     }
+
+    window.__kangbasPutarSambutan = putarSambutanSekali;
+    window.__kangbasBukaBeranda = function () { tampilkanBeranda(false); };
+    window.__kangbasBukaAdminPanel = function () {
+      if (adminPanelEl && document.body.classList.contains("is-admin-user")) {
+        masukModeKamar(adminPanelEl, null, false);
+      }
+    };
+    window.__kangbasSinkronLokasi = function () {
+      sinkronkanDenganLokasi(window.history ? window.history.state : null);
+    };
 
     // Handler tombol Kembali (Back) selalu kembali ke halaman/tampilan sebelumnya
     window.addEventListener("popstate", function (e) {
@@ -3239,7 +4006,9 @@
     document.addEventListener("keydown", function (e) {
       if (e.key === "Escape") {
         if (!modal.classList.contains("tersembunyi")) {
-          modal.classList.add("tersembunyi");
+          if (!document.body.classList.contains("portal-terkunci")) {
+            modal.classList.add("tersembunyi");
+          }
         } else if (panelSedangAktif()) {
           if (window.history && window.history.back) {
             window.history.back();

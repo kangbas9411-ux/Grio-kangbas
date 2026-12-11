@@ -50,12 +50,209 @@
         "status",
         "createdAt"
       ]
+    },
+    "SiteConfig": {
+      "title": "SiteConfig",
+      "description": "Admin-managed portal layout, grid columns, portal names, and room metadata.",
+      "type": "object",
+      "properties": {
+        "brandTitle": {
+          "type": "string",
+          "description": "Main portal title in topbar and hero heading.",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "kickerText": {
+          "type": "string",
+          "description": "Short subtitle badge next to domain in hero.",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "heroSubtitle": {
+          "type": "string",
+          "description": "Main welcome paragraph under hero title.",
+          "minLength": 1,
+          "maxLength": 400
+        },
+        "welcomeTitle": {
+          "type": "string",
+          "description": "Welcome modal heading text.",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "welcomeMessage": {
+          "type": "string",
+          "description": "Welcome modal greeting body.",
+          "minLength": 1,
+          "maxLength": 400
+        },
+        "gridColumns": {
+          "type": "integer",
+          "description": "Number of desktop columns in the room grid (1 to 4)."
+        },
+        "rooms": {
+          "type": "array",
+          "description": "Ordered list of room display configurations."
+        },
+        "updatedBy": {
+          "type": "string",
+          "description": "Email of admin who last saved settings.",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of last config update."
+        }
+      },
+      "required": [
+        "brandTitle",
+        "kickerText",
+        "heroSubtitle",
+        "welcomeTitle",
+        "welcomeMessage",
+        "gridColumns",
+        "rooms",
+        "updatedBy",
+        "updatedAt"
+      ]
+    },
+    "VisitorSession": {
+      "title": "VisitorSession",
+      "description": "Per-user presence and visit summary for active and past visitors of Griyo Kangbas.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "Firebase Auth UID of the visitor.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "description": "Google account display name.",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "email": {
+          "type": "string",
+          "description": "Verified Google email address.",
+          "minLength": 3,
+          "maxLength": 160
+        },
+        "photoURL": {
+          "type": "string",
+          "description": "Optional Google profile picture URL.",
+          "minLength": 0,
+          "maxLength": 500
+        },
+        "status": {
+          "type": "string",
+          "description": "Current session state.",
+          "enum": ["online", "offline"]
+        },
+        "lastPage": {
+          "type": "string",
+          "description": "Last viewed page or room inside Griyo Kangbas.",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "loginCount": {
+          "type": "integer",
+          "description": "Cumulative login/visit counter for this visitor."
+        },
+        "firstEnteredAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of the user's first entry."
+        },
+        "lastSeenAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of the most recent heartbeat or visit."
+        }
+      },
+      "required": [
+        "uid",
+        "displayName",
+        "email",
+        "photoURL",
+        "status",
+        "lastPage",
+        "loginCount",
+        "firstEnteredAt",
+        "lastSeenAt"
+      ]
+    },
+    "ActivityLog": {
+      "title": "ActivityLog",
+      "description": "Immutable chronological log of user logins, room opens, and exits inside Griyo Kangbas.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "Firebase Auth UID of the actor.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "description": "Google display name of the actor.",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "email": {
+          "type": "string",
+          "description": "Verified Google email of the actor.",
+          "minLength": 3,
+          "maxLength": 160
+        },
+        "action": {
+          "type": "string",
+          "description": "Type of activity event.",
+          "enum": ["login", "visit_portal", "open_room", "logout"]
+        },
+        "target": {
+          "type": "string",
+          "description": "Target room or portal entry label.",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server-assigned timestamp when the event was logged."
+        }
+      },
+      "required": [
+        "uid",
+        "displayName",
+        "email",
+        "action",
+        "target",
+        "createdAt"
+      ]
     }
   },
   "firestore": {
     "/comments/{commentId}": {
       "schema": { "$ref": "#/entities/Comment" },
       "description": "Publicly readable visitor comments with authenticated author creation and author/admin deletion."
+    },
+    "/site_config/{configId}": {
+      "schema": { "$ref": "#/entities/SiteConfig" },
+      "description": "Publicly readable portal configuration doc ('portal') editable solely by admins."
+    },
+    "/visitor_sessions/{sessionUid}": {
+      "schema": { "$ref": "#/entities/VisitorSession" },
+      "description": "Per-user presence & login history readable by the user themselves or admins."
+    },
+    "/activity_logs/{logId}": {
+      "schema": { "$ref": "#/entities/ActivityLog" },
+      "description": "Activity log entries writable by verified signed-in users for themselves and readable only by admins."
     }
   }
 }
