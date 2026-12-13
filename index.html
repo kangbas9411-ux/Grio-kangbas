@@ -62,7 +62,8 @@
           "Studio Musik & Lagu AI Kangbas — komposer musik AI untuk buat lagu baru dan musik latar",
           "Kangbas Text to Video — buat video AI dari teks, gambar ke video, animasi foto, dan teks otomatis",
           "KisahLayar Studio — penyusun prompt cerita sejarah ke Gemini dengan rasio 9:16 atau 16:9 dan musik latar",
-          "Kangbas Chat AI — ruang chat cerdas Gemini AI dengan 4 persona asisten dan analisis gambar multimodal"
+          "Kangbas Chat AI — ruang chat cerdas Gemini AI dengan 4 persona asisten dan analisis gambar multimodal",
+          "Live YouTube 2 Lebih Stabil — mesin live streaming YouTube Kangbas versi lebih stabil"
         ],
         "offers": {
           "@type": "Offer",
@@ -102,7 +103,7 @@
             "name": "Alat kreator YouTube apa saja yang tersedia secara gratis?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Tersedia alat riset konten YouTube di Kamar 04 (Mesin Konten YT), ruang khusus dakwah di Kamar 05 (Kusus Konten Ngaji), komposer lagu di Kamar 06 (Studio Musik & Lagu AI), pembuat video AI di Kamar 07 (Text to Video), penyusun prompt cerita di Kamar 08 (KisahLayar Studio), serta ruang chat cerdas Gemini di Kamar 09 (Kangbas Chat AI)."
+              "text": "Tersedia alat riset konten YouTube di Kamar 04 (Mesin Konten YT), ruang khusus dakwah di Kamar 05 (Kusus Konten Ngaji), komposer lagu di Kamar 06 (Studio Musik & Lagu AI), pembuat video AI di Kamar 07 (Text to Video), penyusun prompt cerita di Kamar 08 (KisahLayar Studio), ruang chat cerdas Gemini di Kamar 09 (Kangbas Chat AI), serta mesin streaming di Kamar 10 (Live YouTube 2 Lebih Stabil)."
             }
           }
         ]
@@ -2650,6 +2651,7 @@
         <button type="button" class="nav-link" id="nav-text-video">Text to Video</button>
         <button type="button" class="nav-link" id="nav-kisahlayar">KisahLayar AI</button>
         <button type="button" class="nav-link" id="nav-kangbas-chat">Kangbas Chat AI</button>
+        <button type="button" class="nav-link" id="nav-live-yt-2">Live YouTube 2</button>
       </nav>
 
       <div id="topbar-user-area" class="topbar-actions"></div>
@@ -2970,6 +2972,35 @@
           </button>
         </div>
       </section>
+
+      <!-- KAMAR KESEPULUH -->
+      <section class="card card-live-drive" data-room-id="kamar-10" aria-labelledby="judul-kamar-10">
+        <img
+          src="/src/assets/images/alat_live_gratis_bg_1796261226291.jpg"
+          alt="Live YouTube 2 Lebih Stabil Kangbas"
+          class="card-bg-img"
+          referrerpolicy="no-referrer"
+        >
+        <div class="card-top">
+          <div class="card-header-row">
+            <div class="card-icon-wrap" aria-hidden="true">📺</div>
+            <div class="card-room-num">Kamar 10</div>
+          </div>
+          <h2 id="judul-kamar-10" class="card-title">
+            📺 LIVE YOUTUBE 2 LEBIH STABIL
+          </h2>
+          <div class="card-author">BY KANGBAS · LIVE STREAMING STABIL</div>
+          <p class="card-desc">
+            Mesin live streaming YouTube versi kedua yang lebih stabil untuk siaran langsung
+            praktis dan lancar dari perangkat Anda.
+          </p>
+        </div>
+        <div class="card-bottom">
+          <button type="button" id="buka-live-yt-2" class="btn btn-merah">
+            BUKA LIVE YOUTUBE 2 →
+          </button>
+        </div>
+      </section>
     </main>
 
     <!-- Kolom Komentar Pengunjung (Setelah Kamar Terakhir) -->
@@ -3009,6 +3040,7 @@
               <option value="Kamar 07">Kamar 07 — Text to Video AI</option>
               <option value="Kamar 08">Kamar 08 — KisahLayar Studio</option>
               <option value="Kamar 09">Kamar 09 — Kangbas Chat AI</option>
+              <option value="Kamar 10">Kamar 10 — Live YouTube 2 Lebih Stabil</option>
             </select>
           </div>
         </div>
@@ -3306,6 +3338,19 @@
       </div>
     </section>
 
+    <!-- PANEL KAMAR KESEPULUH: LIVE YOUTUBE 2 LEBIH STABIL -->
+    <section id="live-yt-2-panel" class="ruang-panel panel-webview panel-live-yt-2" aria-live="polite" aria-label="Live YouTube 2 Lebih Stabil">
+      <div class="drive-frame-wrap">
+        <iframe
+          id="live-yt-2-iframe"
+          class="drive-frame"
+          title="Live YouTube 2 Lebih Stabil"
+          loading="lazy"
+          allow="clipboard-read; clipboard-write; fullscreen">
+        </iframe>
+      </div>
+    </section>
+
     <!-- PANEL KHUSUS ADMIN: TATA LETAK, NAMA & LOG AKTIVITAS -->
     <section id="admin-panel" class="ruang-panel panel-admin" aria-live="polite" aria-labelledby="judul-panel-admin">
       <div class="admin-panel-inner">
@@ -3505,6 +3550,7 @@ Mugo-mugo berkah... Aamiin. 🤲</p>
     var navTextVideo = document.getElementById("nav-text-video");
     var navKisahLayar = document.getElementById("nav-kisahlayar");
     var navKangbasChat = document.getElementById("nav-kangbas-chat");
+    var navLiveYt2 = document.getElementById("nav-live-yt-2");
 
     // URL layanan internal (disembunyikan dari tampilan halaman utama)
     var URL_ALAT_KONTEN = "https://alat-konten-yt-kangbas.kangbas9411.workers.dev";
@@ -3514,6 +3560,7 @@ Mugo-mugo berkah... Aamiin. 🤲</p>
     var URL_TEXT_VIDEO = "https://dark-union-6cfc.kangbas9411.workers.dev";
     var URL_KISAHLAYAR = "https://alat-bembuat-cerita.kangbas9411.workers.dev";
     var URL_KANGBAS_CHAT = "https://alat-prom-musik.kangbas9411.workers.dev";
+    var URL_LIVE_YT_2 = "https://mesin-live-yt.kangbas9411.workers.dev";
 
     var bukaAlatKonten = document.getElementById("buka-alat-konten");
     var alatKontenPanel = document.getElementById("alat-konten-panel");
@@ -3548,6 +3595,10 @@ Mugo-mugo berkah... Aamiin. 🤲</p>
     var bukaKangbasChat = document.getElementById("buka-kangbas-chat");
     var kangbasChatPanel = document.getElementById("kangbas-chat-panel");
     var kangbasChatIframe = document.getElementById("kangbas-chat-iframe");
+
+    var bukaLiveYt2 = document.getElementById("buka-live-yt-2");
+    var liveYt2Panel = document.getElementById("live-yt-2-panel");
+    var liveYt2Iframe = document.getElementById("live-yt-2-iframe");
 
     var adminPanelEl = document.getElementById("admin-panel");
 
@@ -3772,7 +3823,8 @@ Mugo-mugo berkah... Aamiin. 🤲</p>
         navStudioMusik,
         navTextVideo,
         navKisahLayar,
-        navKangbasChat
+        navKangbasChat,
+        navLiveYt2
       ].forEach(function (btn) {
         if (btn) btn.classList.remove("aktif");
       });
@@ -3792,6 +3844,7 @@ Mugo-mugo berkah... Aamiin. 🤲</p>
       textVideoPanel,
       kisahLayarPanel,
       kangbasChatPanel,
+      liveYt2Panel,
       adminPanelEl
     ];
     var scrollDasborTerakhir = 0;
@@ -3930,6 +3983,13 @@ Mugo-mugo berkah... Aamiin. 🤲</p>
       }
     }
 
+    function tampilkanLiveYt2(skipHistory) {
+      masukModeKamar(liveYt2Panel, navLiveYt2, skipHistory);
+      if (liveYt2Iframe && !liveYt2Iframe.getAttribute("src")) {
+        liveYt2Iframe.setAttribute("src", URL_LIVE_YT_2);
+      }
+    }
+
     bukaAlatKonten.addEventListener("click", function () { tampilkanAlatKonten(false); });
     navAlatKonten.addEventListener("click", function () { tampilkanAlatKonten(false); });
 
@@ -3956,6 +4016,9 @@ Mugo-mugo berkah... Aamiin. 🤲</p>
 
     bukaKangbasChat.addEventListener("click", function () { tampilkanKangbasChat(false); });
     navKangbasChat.addEventListener("click", function () { tampilkanKangbasChat(false); });
+
+    bukaLiveYt2.addEventListener("click", function () { tampilkanLiveYt2(false); });
+    navLiveYt2.addEventListener("click", function () { tampilkanLiveYt2(false); });
 
     navBrand.addEventListener("click", function (e) {
       e.preventDefault();
@@ -3987,6 +4050,8 @@ Mugo-mugo berkah... Aamiin. 🤲</p>
         tampilkanKisahLayar(true);
       } else if (panelId === "kangbas-chat-panel") {
         tampilkanKangbasChat(true);
+      } else if (panelId === "live-yt-2-panel") {
+        tampilkanLiveYt2(true);
       } else if (panelId === "admin-panel") {
         if (adminPanelEl && document.body.classList.contains("is-admin-user")) {
           masukModeKamar(adminPanelEl, null, true);
